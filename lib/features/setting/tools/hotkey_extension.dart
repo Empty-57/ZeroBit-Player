@@ -199,12 +199,10 @@ extension SettingControllerHotKey on SettingController {
                 return;
               }
               unawaited(
-                Future<void>.sync(binding.action).catchError((
-                  Object e,
-                  StackTrace stackTrace,
-                ) {
-                  LoggerUni.w('执行快捷键失败：${entry.key}', e, stackTrace);
-                }),
+                Future<void>.sync(binding.action)
+                    .catchError((Object e, StackTrace stackTrace) {
+                      LoggerUni.w('执行快捷键失败：${entry.key}', e, stackTrace);
+                    }),
               );
             },
           );

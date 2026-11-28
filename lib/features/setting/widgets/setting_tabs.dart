@@ -649,6 +649,14 @@ class HotkeysSetTab extends StatelessWidget {
           title: '快捷键',
           children: [
             SettingRow(
+              label: '启用全局快捷键',
+              description: '启用时，建议每个快捷键搭配组合键使用',
+              control: SettingSwitch(
+                value: _setting.hotKeyScope,
+                onChanged: (value) => _setting.setHotKeyScope(value: value),
+              ),
+            ),
+            SettingRow(
               label: '播放 / 暂停',
               control: SettingHotkeyField(
                 hotKey: _setting.hotKeyToggle,

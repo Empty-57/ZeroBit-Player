@@ -472,7 +472,6 @@ class SettingController {
   void setShowKana() => _setBoolPref(SharedPreferencesKey.showKana, showKana);
 
   void setHotKeyScope({required bool value}) {
-    // 暂不使用，目前只支持应用内快捷键
     _setBoolPref(
       SharedPreferencesKey.hotKeyScope,
       hotKeyScope,
