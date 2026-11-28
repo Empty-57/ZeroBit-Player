@@ -418,7 +418,7 @@ class _FontPickerDialogState extends State<_FontPickerDialog> {
             height: AppDialogSpec.searchFieldHeight,
             child: AppTextField(
               controller: _searchController,
-              hintText: '搜索曲名、艺术家或专辑',
+              hintText: '搜索字体',
               onChanged: (value) => _query.value = value.trim().toLowerCase(),
               icon: PhosphorIconsLight.magnifyingGlass,
             ),
