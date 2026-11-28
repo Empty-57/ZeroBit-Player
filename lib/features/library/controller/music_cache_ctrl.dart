@@ -41,6 +41,16 @@ class MusicCacheController with DetailsPageControllerBase {
     return fuzzySearch(items, query);
   });
 
+  late final searchArtists = computed(
+    () => searchResult.value.expand(_artistNames).toSet().toList(),
+  );
+  late final searchAlbums = computed(
+    () => searchResult.value
+        .map((song) => _groupName(song.album))
+        .toSet()
+        .toList(),
+  );
+
   static final _alphaRegex = RegExp(r'[A-Z]');
 
   // 用于通知  DetailsPageBaseController 进行数据更改
@@ -57,6 +67,8 @@ class MusicCacheController with DetailsPageControllerBase {
   void dispose() {
     currentScanAudio.dispose();
     _searchText.dispose();
+    searchArtists.dispose();
+    searchAlbums.dispose();
     searchResult.dispose();
     songUpdatedSignal.dispose();
     items.dispose();
@@ -83,6 +95,14 @@ class MusicCacheController with DetailsPageControllerBase {
     return pinyin[0].toUpperCase();
   }
 
+  static String _groupName(String raw) {
+    final name = raw.trim();
+    return name.isEmpty ? 'UNKNOWN' : name;
+  }
+
+  static Iterable<String> _artistNames(MusicCache song) =>
+      song.artist.split('/').map(_groupName);
+
   void _groupItems() {
     artistItemsDict.clear(); // 每次都清除旧数据
     albumItemsDict.clear();
@@ -90,9 +110,7 @@ class MusicCacheController with DetailsPageControllerBase {
     albumHasLetter.clear();
     for (final v in items) {
       // 处理艺术家
-      final artists = v.artist.split('/');
-      for (final artistName in artists) {
-        final name = artistName.trim().isEmpty ? 'UNKNOWN' : artistName.trim();
+      for (final name in _artistNames(v)) {
         final letter = getLetter(str: name);
         final key = letter + name;
 
@@ -103,7 +121,7 @@ class MusicCacheController with DetailsPageControllerBase {
       }
 
       // 处理专辑
-      final album = v.album.trim().isEmpty ? 'UNKNOWN' : v.album.trim();
+      final album = _groupName(v.album);
       final albumLetter = getLetter(str: album);
       final albumKey = albumLetter + album;
 
