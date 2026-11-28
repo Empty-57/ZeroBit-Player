@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/core/theme/theme_manager.dart';
 import 'package:zerobit_player/core/widgets/covers.dart';

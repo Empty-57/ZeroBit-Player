@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/src/rust/frb_generated.dart';
 
 import 'app/app.dart';

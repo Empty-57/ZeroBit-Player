@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/constants/operate_area.dart';
 import 'package:zerobit_player/features/library/pages/album_preview_page.dart';
 import 'package:zerobit_player/features/library/pages/artist_preview_page.dart';

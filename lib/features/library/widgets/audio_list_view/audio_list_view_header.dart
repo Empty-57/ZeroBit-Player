@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/core/constants/operate_area.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';

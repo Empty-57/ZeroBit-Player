@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/features/lyrics/controller/lyric_ctrl.dart';
 import 'package:zerobit_player/features/lyrics/widgets/blur_widget.dart';
 import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart';

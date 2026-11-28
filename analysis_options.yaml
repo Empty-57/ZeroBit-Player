@@ -1,17 +1,15 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-  plugins:
-    - signals_lint
   exclude:
     - build/**
     - lib/src/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
-
+    - windows/**
 
   language:
-    strict-casts: false       # 禁止隐式向下类型转换（杜绝把 dynamic 乱赋给有类型的变量）
+    strict-casts: false      # 允许从 dynamic 隐式向下转换
     strict-inference: true   # 禁止隐式推导为 dynamic（类型必须明确）
     strict-raw-types: true   # 禁止裸泛型（例如：必须写 List<String>，不能只写 List）
 
@@ -21,6 +19,9 @@ analyzer:
     missing_return: error
     todo: ignore             # 允许写 TODO 注释不报错
     invalid_annotation_target: ignore
+
+plugins:
+  signals_lint: ^7.1.0
 
 linter:
   rules:

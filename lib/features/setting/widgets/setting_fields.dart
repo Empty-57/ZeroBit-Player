@@ -1,11 +1,10 @@
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:signals/signals_flutter.dart';
@@ -68,10 +67,10 @@ class _FolderManagerDialog extends StatelessWidget {
   const _FolderManagerDialog();
 
   Future<void> _addFolder() async {
-    final selected = await FilePicker.getDirectoryPath();
+    final selected = await FilePicker.pickDirectory();
     if (selected == null) return;
-    if (_settingController.folders.contains(selected)) return;
-    _settingController.folders.add(selected);
+    if (_settingController.folders.contains(selected.path)) return;
+    _settingController.folders.add(selected.path);
   }
 
   Future<void> _confirm(BuildContext context) async {

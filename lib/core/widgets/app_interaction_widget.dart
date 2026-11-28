@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 使 [builder] 能便捷地响应 hover 和 tap 事件的包装器
 class HoverBuilder extends StatefulWidget {

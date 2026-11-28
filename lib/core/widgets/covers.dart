@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 import 'package:zerobit_player/core/network/apis.dart';
 import 'package:zerobit_player/src/rust/api/music_tag_tool.dart';

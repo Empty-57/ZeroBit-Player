@@ -109,7 +109,7 @@ mixin DetailsPageControllerBase {
         getTime: (File file) async {
           try {
             if (type == SortType.editTime) {
-              return file.lastModified();
+              return await file.lastModified();
             } else {
               return (await file.stat()).changed;
             }

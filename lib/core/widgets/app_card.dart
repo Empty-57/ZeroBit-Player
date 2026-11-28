@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 
 import 'app_button/app_tappable.dart';

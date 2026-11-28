@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 
 /// 卡片 / 区块的标题行

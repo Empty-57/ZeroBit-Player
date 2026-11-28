@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/core/constants/app_routes.dart';
 import 'package:zerobit_player/core/constants/operate_area.dart';

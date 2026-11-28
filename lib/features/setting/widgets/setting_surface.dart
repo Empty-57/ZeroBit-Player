@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/widgets/app_card.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_constant.dart';

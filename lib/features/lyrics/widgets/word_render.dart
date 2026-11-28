@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart';
 import 'package:zerobit_player/features/lyrics/widgets/progress_shader_mask.dart';
 
