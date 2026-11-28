@@ -579,11 +579,8 @@ class _AudioInfoEditorPageState extends State<AudioInfoEditorPage> {
         CoverLRUCache.put(_metadata.path, bytes);
       }
 
-      final newCache = _musicCacheController.putMetadata(
+      final newCache = await _musicCacheController.putMetadata(
         path: _metadata.path,
-        index: _musicCacheController.items.indexWhere(
-          (v) => v.path == _metadata.path,
-        ),
         data: EditableMetadata(
           title: _titleCtrl.text.trim(),
           artist: _artistCtrl.text.trim(),

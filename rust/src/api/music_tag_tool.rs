@@ -1,3 +1,5 @@
+mod dsd;
+
 use image::codecs::jpeg::JpegEncoder;
 use image::{load_from_memory, ImageFormat};
 use lofty::config::{ParseOptions, ParsingMode, WriteOptions};
@@ -113,62 +115,35 @@ impl AudioMetadata {
         }
     }
 
-    fn get_tag(path: &String, err_msg: &str) -> Option<Tag> {
-        let path_ = Path::new(&path);
-
-        let metadata = fs::metadata(path).expect("Unable to get file metadata");
-        let mut permissions = metadata.permissions();
-
-        //检查文件是否为只读
+    fn get_tag(path: &Path) -> anyhow::Result<Tag> {
+        let mut permissions = fs::metadata(path)?.permissions();
         if permissions.readonly() {
             #[allow(clippy::permissions_set_readonly_false)]
             permissions.set_readonly(false);
-            fs::set_permissions(path, permissions).expect("File permissions cannot be modified");
+            fs::set_permissions(path, permissions)?;
         }
+        let tagged = Probe::open(path)?
+            .options(ParseOptions::new().parsing_mode(ParsingMode::Relaxed))
+            .guess_file_type()?
+            .read()?;
+        Ok(tagged
+            .primary_tag()
+            .or_else(|| tagged.first_tag())
+            .cloned()
+            .unwrap_or_else(|| Tag::new(tagged.primary_tag_type())))
+    }
 
-        let mut tagged_file = match Probe::open(path_) {
-            Ok(v) => match v
-                .options(
-                    ParseOptions::new()
-                        .parsing_mode(ParsingMode::Relaxed)
-                        .read_cover_art(true)
-                        .read_properties(true)
-                        .read_tags(true),
-                )
-                .guess_file_type()
-            {
-                Ok(f) => match f.read() {
-                    Ok(v) => v,
-                    Err(err) => {
-                        println!("{}: {:?}", err_msg, err.kind());
-                        return None;
-                    }
-                },
-                Err(err) => {
-                    println!("{}: {:?}", err_msg, err.kind());
-                    return None;
-                }
-            },
-            Err(err) => {
-                println!("{}: {:?}", err_msg, err.kind());
-                return None;
-            }
-        };
-
-        let tag: Tag = if let Some(primary) = tagged_file.primary_tag() {
-            primary.clone()
-        } else if let Some(first) = tagged_file.first_tag() {
-            first.clone()
-        } else {
-            let ttype = tagged_file.primary_tag_type();
-            eprintln!(
-                "WARN: no tags found, creating a new one of type {:?}",
-                ttype
-            );
-            tagged_file.insert_tag(Tag::new(ttype));
-            tagged_file.primary_tag().unwrap().clone()
-        };
-        Some(tag)
+    fn save_edit(
+        path: &Path,
+        edit_id3: impl FnOnce(&mut id3::Tag),
+        edit_other: impl FnOnce(&mut Tag),
+    ) -> anyhow::Result<()> {
+        if !dsd::edit(path, edit_id3)? {
+            let mut tag = Self::get_tag(path)?;
+            edit_other(&mut tag);
+            tag.save_to_path(path, WriteOptions::default())?;
+        }
+        Ok(())
     }
 
     fn render_tags(path: String) -> Self {
@@ -186,6 +161,15 @@ impl AudioMetadata {
                 return Self::new(path);
             }
         };
+
+        match dsd::read(&mut file) {
+            Ok(Some(audio)) => return audio.metadata(path),
+            Ok(None) => {}
+            Err(err) => {
+                eprintln!("读取 DSD 元数据失败：{err}");
+                return Self::new(path);
+            }
+        }
 
         let tagged_file = match Probe::new(&mut file).options(options).guess_file_type() {
             Ok(v) => match v.read() {
@@ -304,6 +288,10 @@ impl AudioMetadata {
             Err(_) => return None,
         };
 
+        if let Some(audio) = dsd::read(&mut file).ok()? {
+            return audio.cover();
+        }
+
         let tagged_file = match Probe::new(&mut file).options(options).guess_file_type() {
             Ok(v) => match v.read() {
                 Ok(f) => f,
@@ -323,60 +311,77 @@ impl AudioMetadata {
         None
     }
 
-    fn edit_tags(path: String, data: EditableMetadata) {
-        if let Some(mut tag) = Self::get_tag(&path, "Error Edit Tags") {
-            if let Some(title) = data.title {
-                tag.set_title(title);
-            }
-            if let Some(artist) = data.artist {
-                tag.set_artist(artist);
-            }
-            if let Some(album) = data.album {
-                tag.set_album(album);
-            }
-            if let Some(genre) = data.genre {
-                tag.set_genre(genre);
-            }
-            tag.save_to_path(path, WriteOptions::default())
-                .unwrap_or_else(|e| println!("ERROR: Save Metadata ERR! | {:?}", e));
-        }
+    fn edit_tags(path: String, data: EditableMetadata) -> anyhow::Result<()> {
+        Self::save_edit(
+            Path::new(&path),
+            |tag| {
+                use id3::TagLike;
+                if let Some(value) = &data.title {
+                    tag.set_title(value.as_str());
+                }
+                if let Some(value) = &data.artist {
+                    tag.set_artist(value.as_str());
+                }
+                if let Some(value) = &data.album {
+                    tag.set_album(value.as_str());
+                }
+                if let Some(value) = &data.genre {
+                    tag.set_genre(value.as_str());
+                }
+            },
+            |tag| {
+                if let Some(value) = &data.title {
+                    tag.set_title(value.clone());
+                }
+                if let Some(value) = &data.artist {
+                    tag.set_artist(value.clone());
+                }
+                if let Some(value) = &data.album {
+                    tag.set_album(value.clone());
+                }
+                if let Some(value) = &data.genre {
+                    tag.set_genre(value.clone());
+                }
+            },
+        )
     }
 
-    fn edit_cover(path: String, src: Vec<u8>) {
-        if let Some(mut tag) = Self::get_tag(&path, "Error Edit Cover") {
-            let image_data = match load_from_memory(src.as_slice()) {
-                Ok(v) => v,
-                Err(err) => {
-                    println!("Error Edit cover: {}", err);
-                    return;
-                }
-            };
-
-            let image_data = if image_data.width() <= 1000 && image_data.height() <= 1000 {
-                image_data
-            } else {
-                image_data.thumbnail(1000, 1000)
-            };
-
-            let mut output_bytes = Vec::new();
-            image_data
-                .write_to(&mut Cursor::new(&mut output_bytes), ImageFormat::Jpeg)
-                .unwrap_or_else(|err| {
-                    println!("Error resize cover: {}", err);
+    fn edit_cover(path: String, src: Vec<u8>) -> anyhow::Result<()> {
+        let image = load_from_memory(&src)?;
+        let image = if image.width() > 1000 || image.height() > 1000 {
+            image.thumbnail(1000, 1000)
+        } else {
+            image
+        };
+        let mut jpeg = Vec::new();
+        image
+            .into_rgb8()
+            .write_to(&mut Cursor::new(&mut jpeg), ImageFormat::Jpeg)?;
+        Self::save_edit(
+            Path::new(&path),
+            |tag| {
+                use id3::frame::{Picture, PictureType};
+                use id3::TagLike;
+                tag.remove_picture_by_type(PictureType::CoverFront);
+                tag.add_frame(Picture {
+                    picture_type: PictureType::CoverFront,
+                    mime_type: "image/jpeg".into(),
+                    description: String::new(),
+                    data: jpeg.clone(),
                 });
-
-            tag.set_picture(
-                0,
-                Picture::new_unchecked(
-                    PictureType::CoverFront,
-                    Some(MimeType::Jpeg),
-                    None,
-                    output_bytes,
-                ),
-            );
-            tag.save_to_path(path, WriteOptions::default())
-                .unwrap_or_else(|e| println!("ERROR: Save Cover ERR! | {:?}", e));
-        }
+            },
+            |tag| {
+                tag.set_picture(
+                    0,
+                    Picture::new_unchecked(
+                        PictureType::CoverFront,
+                        Some(MimeType::Jpeg),
+                        None,
+                        jpeg.clone(),
+                    ),
+                );
+            },
+        )
     }
 
     fn get_embedded_lyric(path: String) -> Option<String> {
@@ -394,6 +399,10 @@ impl AudioMetadata {
                 return None;
             }
         };
+
+        if let Some(audio) = dsd::read(&mut file).ok()? {
+            return audio.lyric();
+        }
 
         let tagged_file = match Probe::new(&mut file).options(options).guess_file_type() {
             Ok(v) => match v.read() {
@@ -423,12 +432,40 @@ impl AudioMetadata {
         None
     }
 
-    fn edit_embedded_lyric(path: String, lyric: String) {
-        if let Some(mut tag) = Self::get_tag(&path, "Error Edit Lyric") {
-            tag.insert_text(ItemKey::Lyrics, lyric);
-            tag.save_to_path(path, WriteOptions::default())
-                .unwrap_or_else(|e| println!("ERROR: Save Lyrics ERR! | {:?}", e));
-        }
+    fn edit_embedded_lyric(path: String, lyric: String) -> anyhow::Result<()> {
+        Self::save_edit(
+            Path::new(&path),
+            |tag| {
+                use id3::frame::Lyrics;
+                use id3::TagLike;
+                if lyric.trim().is_empty() {
+                    tag.remove_all_lyrics();
+                }
+                // 保留正在编辑的歌词语言和描述，以及其他译文的顺序。
+                if let Some(frame) = tag
+                    .frames_vec_mut()
+                    .iter_mut()
+                    .find(|f| f.content().lyrics().is_some())
+                {
+                    let old = frame.content().lyrics().unwrap();
+                    *frame = Lyrics {
+                        lang: old.lang.clone(),
+                        description: old.description.clone(),
+                        text: lyric.clone(),
+                    }
+                    .into();
+                } else {
+                    tag.add_frame(Lyrics {
+                        lang: "und".into(),
+                        description: String::new(),
+                        text: lyric.clone(),
+                    });
+                }
+            },
+            |tag| {
+                tag.insert_text(ItemKey::Lyrics, lyric.clone());
+            },
+        )
     }
 }
 
@@ -483,12 +520,12 @@ pub fn get_cover(path: String, size_flag: CoverQuality) -> Option<Vec<u8>> {
 }
 
 #[flutter_rust_bridge::frb]
-pub fn edit_tags(path: String, data: EditableMetadata) {
+pub fn edit_tags(path: String, data: EditableMetadata) -> anyhow::Result<()> {
     AudioMetadata::edit_tags(path, data)
 }
 
 #[flutter_rust_bridge::frb]
-pub fn edit_cover(path: String, src: Vec<u8>) {
+pub fn edit_cover(path: String, src: Vec<u8>) -> anyhow::Result<()> {
     AudioMetadata::edit_cover(path, src)
 }
 
@@ -498,6 +535,6 @@ pub fn get_embedded_lyric(path: String) -> Option<String> {
 }
 
 #[flutter_rust_bridge::frb]
-pub fn edit_embedded_lyric(path: String, lyric: String) {
+pub fn edit_embedded_lyric(path: String, lyric: String) -> anyhow::Result<()> {
     AudioMetadata::edit_embedded_lyric(path, lyric)
 }

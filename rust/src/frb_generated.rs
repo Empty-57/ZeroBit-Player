@@ -177,12 +177,12 @@ fn wire__crate__api__music_tag_tool__edit_cover_impl(
             let api_src = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok({
-                        crate::api::music_tag_tool::edit_cover(api_path, api_src);
-                    })?;
-                    Ok(output_ok)
-                })())
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let output_ok = crate::api::music_tag_tool::edit_cover(api_path, api_src)?;
+                        Ok(output_ok)
+                    })(),
+                )
             }
         },
     )
@@ -213,12 +213,13 @@ fn wire__crate__api__music_tag_tool__edit_embedded_lyric_impl(
             let api_lyric = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok({
-                        crate::api::music_tag_tool::edit_embedded_lyric(api_path, api_lyric);
-                    })?;
-                    Ok(output_ok)
-                })())
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let output_ok =
+                            crate::api::music_tag_tool::edit_embedded_lyric(api_path, api_lyric)?;
+                        Ok(output_ok)
+                    })(),
+                )
             }
         },
     )
@@ -250,12 +251,12 @@ fn wire__crate__api__music_tag_tool__edit_tags_impl(
                 <crate::api::music_tag_tool::EditableMetadata>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok({
-                        crate::api::music_tag_tool::edit_tags(api_path, api_data);
-                    })?;
-                    Ok(output_ok)
-                })())
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || {
+                        let output_ok = crate::api::music_tag_tool::edit_tags(api_path, api_data)?;
+                        Ok(output_ok)
+                    })(),
+                )
             }
         },
     )

@@ -158,31 +158,35 @@ class MusicCacheController with DetailsPageControllerBase {
     }
   }
 
-  MusicCache putMetadata({
+  Future<MusicCache> putMetadata({
     required String path,
-    required int index,
     required EditableMetadata data,
-  }) {
-    editTags(path: path, data: data);
-    final oldCache = items[index];
+  }) async {
+    await editTags(path: path, data: data);
+    final saved = await getMetadata(path: path);
     final newCache = MusicCache(
-      title: data.title ?? path,
-      artist: data.artist ?? "UNKNOWN",
-      album: data.album ?? "UNKNOWN",
-      trackNumber: oldCache.trackNumber,
-      genre: data.genre ?? "UNKNOWN",
-      duration: oldCache.duration,
-      bitrate: oldCache.bitrate,
-      sampleRate: oldCache.sampleRate,
-      bitDepth: oldCache.bitDepth,
-      channels: oldCache.channels,
-      trackGain: oldCache.trackGain,
-      trackPeak: oldCache.trackPeak,
-      path: oldCache.path,
+      title: saved.title,
+      artist: saved.artist,
+      album: saved.album,
+      trackNumber: saved.trackNumber,
+      genre: saved.genre,
+      duration: saved.duration,
+      bitrate: saved.bitrate,
+      sampleRate: saved.sampleRate,
+      bitDepth: saved.bitDepth,
+      channels: saved.channels,
+      trackGain: saved.trackGain,
+      trackPeak: saved.trackPeak,
+      path: path,
     );
 
-    _musicCacheBox.put(data: newCache, key: path.hashHex);
-    items[index] = newCache;
+    await _musicCacheBox.put(data: newCache, key: path.hashHex);
+    final index = items.indexWhere((item) => item.path == path);
+    if (index < 0) {
+      items.add(newCache);
+    } else {
+      items[index] = newCache;
+    }
     itemsMap[path] = newCache;
 
     _groupItems(); // 数据修改后重新分组
