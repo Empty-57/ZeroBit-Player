@@ -414,7 +414,12 @@ class _PlayPageState extends State<PlayPage> {
     required IconData icon,
     required VoidCallback fn,
   }) {
-    return AppButton.icon(onPressed: fn, tooltip: toolTip, icon: icon);
+    return AppButton.icon(
+      onPressed: fn,
+      tooltip: toolTip,
+      icon: icon,
+      foregroundColor: _themeService.darkTheme.colorScheme.onSecondaryContainer,
+    );
   }
 
   Widget _createMenuBtn({
@@ -435,6 +440,7 @@ class _PlayPageState extends State<PlayPage> {
       spacing: AppSpacing.md,
       alignment: MainAxisAlignment.start,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+      foregroundColor: _themeService.darkTheme.colorScheme.onSecondaryContainer,
     );
   }
 
@@ -519,6 +525,12 @@ class _PlayPageState extends State<PlayPage> {
       thickness: 0.5,
     );
     final iconSize = context.getIconSize(AppIconSize.md);
+    final iconColor = _themeService.darkTheme.colorScheme.onSecondaryContainer;
+
+    final itemTextStyle = context.createTextStyle(
+      size: AppFontSize.sm,
+      color: _themeService.darkTheme.colorScheme.onSecondaryContainer,
+    );
 
     return [
       SignalBuilder(
@@ -598,7 +610,11 @@ class _PlayPageState extends State<PlayPage> {
           return _createdSubmenuBtn(
             text: '查看艺术家',
             darkColorScheme: darkColorScheme,
-            leadingIcon: Icon(PhosphorIconsLight.userFocus, size: iconSize),
+            leadingIcon: Icon(
+              PhosphorIconsLight.userFocus,
+              size: iconSize,
+              color: iconColor,
+            ),
             menuChildren: artistList.map((v) {
               return MenuItemButton(
                 onPressed: () {
@@ -619,7 +635,7 @@ class _PlayPageState extends State<PlayPage> {
                     );
                   });
                 },
-                child: Center(child: Text(v)),
+                child: Center(child: Text(v, style: itemTextStyle)),
               );
             }).toList(),
           );
@@ -659,7 +675,11 @@ class _PlayPageState extends State<PlayPage> {
         builder: (_) => _createdSubmenuBtn(
           text: '调整倍速',
           darkColorScheme: darkColorScheme,
-          leadingIcon: Icon(PhosphorIconsLight.waveform, size: iconSize),
+          leadingIcon: Icon(
+            PhosphorIconsLight.waveform,
+            size: iconSize,
+            color: iconColor,
+          ),
           menuChildren: List.generate(16, (index) => index + 5).map((i) {
             final speed = i / 10;
             return MenuItemButton(
@@ -674,7 +694,9 @@ class _PlayPageState extends State<PlayPage> {
                 unawaited(setSpeed(speed: speed));
                 _audioController.currentSpeed.value = speed;
               },
-              child: Center(child: Text(speed.toString())),
+              child: Center(
+                child: Text(speed.toString(), style: itemTextStyle),
+              ),
             );
           }).toList(),
         ),
@@ -683,7 +705,11 @@ class _PlayPageState extends State<PlayPage> {
         builder: (_) => _createdSubmenuBtn(
           text: '频谱图样式',
           darkColorScheme: darkColorScheme,
-          leadingIcon: Icon(PhosphorIconsLight.waveTriangle, size: iconSize),
+          leadingIcon: Icon(
+            PhosphorIconsLight.waveTriangle,
+            size: iconSize,
+            color: iconColor,
+          ),
           menuChildren: SettingController.spectrogramStyleMap.entries.map((v) {
             return MenuItemButton(
               closeOnActivate: false,
@@ -695,7 +721,7 @@ class _PlayPageState extends State<PlayPage> {
               ),
               onPressed: () =>
                   _settingController.setSpectrogramStyle(value: v.key),
-              child: Center(child: Text(v.value)),
+              child: Center(child: Text(v.value, style: itemTextStyle)),
             );
           }).toList(),
         ),
@@ -704,7 +730,11 @@ class _PlayPageState extends State<PlayPage> {
       _createdSubmenuBtn(
         text: '添加到歌单',
         darkColorScheme: darkColorScheme,
-        leadingIcon: Icon(PhosphorIconsLight.plus, size: iconSize),
+        leadingIcon: Icon(
+          PhosphorIconsLight.plus,
+          size: iconSize,
+          color: iconColor,
+        ),
         menuChildren: _userPlayListController.allUserKey.map((v) {
           return MenuItemButton(
             onPressed: () {
@@ -713,7 +743,12 @@ class _PlayPageState extends State<PlayPage> {
                 userKey: v,
               );
             },
-            child: Center(child: Text(UserPlayListController.displayNameOf(v))),
+            child: Center(
+              child: Text(
+                UserPlayListController.displayNameOf(v),
+                style: itemTextStyle,
+              ),
+            ),
           );
         }).toList(),
       ),

@@ -73,6 +73,7 @@ class AppButton extends StatelessWidget {
   final bool tabularFigures;
   final BorderRadius borderRadius;
   final double spacing;
+  final Color? foregroundColor;
 
   const AppButton({
     super.key,
@@ -97,6 +98,7 @@ class AppButton extends StatelessWidget {
     this.borderRadius = AppRadius.xsAll,
     this.spacing = AppSpacing.xs,
     this.minWidth,
+    this.foregroundColor,
   });
 
   const AppButton.filled({
@@ -118,6 +120,7 @@ class AppButton extends StatelessWidget {
     this.height,
     this.borderRadius = AppRadius.xsAll,
     this.spacing = AppSpacing.xs,
+    this.foregroundColor,
   }) : style = AppButtonType.filled,
        danger = false,
        selected = false,
@@ -144,6 +147,7 @@ class AppButton extends StatelessWidget {
     this.borderRadius = AppRadius.xsAll,
     this.spacing = AppSpacing.xs,
     this.child,
+    this.foregroundColor,
   }) : style = AppButtonType.secondary,
        danger = false;
 
@@ -169,6 +173,7 @@ class AppButton extends StatelessWidget {
     this.spacing = AppSpacing.xs,
     this.child,
     this.danger = false,
+    this.foregroundColor,
   }) : style = AppButtonType.ghost;
 
   const AppButton.danger({
@@ -190,6 +195,7 @@ class AppButton extends StatelessWidget {
     this.height,
     this.borderRadius = AppRadius.xsAll,
     this.spacing = AppSpacing.xs,
+    this.foregroundColor,
   }) : style = AppButtonType.filled,
        danger = true,
        selected = false,
@@ -207,6 +213,7 @@ class AppButton extends StatelessWidget {
     this.loading = false,
     this.height,
     this.borderRadius = AppRadius.xsAll,
+    this.foregroundColor,
   }) : label = null,
        leading = null,
        trailing = null,
@@ -240,6 +247,8 @@ class AppButton extends StatelessWidget {
 
     final hasBoundedWidth = width != null || maxWidth != null;
 
+    final foregroundColor_ = foregroundColor ?? colors.foreground;
+
     Widget body =
         child ??
         Row(
@@ -253,20 +262,20 @@ class AppButton extends StatelessWidget {
                 dimension: size.iconSize,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: colors.foreground,
+                  color: foregroundColor_,
                 ),
               )
             else if (leading != null)
               leading!
             else if (icon != null)
-              Icon(icon, size: size.iconSize, color: colors.foreground),
+              Icon(icon, size: size.iconSize, color: foregroundColor_),
             if (label != null)
               Flexible(
                 child: Text(
                   label!,
                   style: context.createTextStyle(
                     size: size.fontSize,
-                    color: colors.foreground,
+                    color: foregroundColor_,
                     weight: style == AppButtonType.filled
                         ? FontWeight.w600
                         : FontWeight.w500,
@@ -285,10 +294,10 @@ class AppButton extends StatelessWidget {
     body = DefaultTextStyle(
       style: context.createTextStyle(
         size: size.fontSize,
-        color: colors.foreground,
+        color: foregroundColor_,
       ),
       child: IconTheme(
-        data: IconThemeData(color: colors.foreground, size: size.iconSize),
+        data: IconThemeData(color: foregroundColor_, size: size.iconSize),
         child: body,
       ),
     );
