@@ -6,10 +6,10 @@ import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:transparent_image/transparent_image.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:zerobit_player/core/constants/audio_source.dart';
 import 'package:zerobit_player/core/network/apis.dart';
 import 'package:zerobit_player/core/platform/tray.dart';
+import 'package:zerobit_player/core/platform/window_ctrl.dart';
 import 'package:zerobit_player/core/widgets/get_snack_bar.dart';
 import 'package:zerobit_player/features/lyrics/controller/lyric_ctrl.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
@@ -195,7 +195,7 @@ class AudioController {
           ? ' - ${metadata.artist}'
           : '';
       final fullTitle = title + artist;
-      unawaited(windowManager.setTitle(fullTitle).catchError((_) {}));
+      WindowController.instance.window.title = fullTitle;
       TrayManagerService.instance.setTooltip(fullTitle);
 
       ParsedLyricModel? lyrics = await getParsedLyric(filePath: metadata.path);

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:signals/signals.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/window_manager.dart' show Window;
 import 'package:zerobit_player/core/utils/paint_cache.dart';
 
 import '../../src/rust/api/trim_memory.dart' as rust_api;
@@ -16,7 +16,6 @@ class MemoryManager {
   static Timer? _trimTimer;
   static Timer? _loopTrimTimer;
   static Timer? _disableTickerTimer;
-  static int _tickerCheckGeneration = 0;
   static const int _baseDuration = 30;
   static const Duration _maxDisableTickerWaitDuration = Duration(
     seconds: _baseDuration,
@@ -66,34 +65,26 @@ class MemoryManager {
   }
 
   /// 会在 [_maxDisableTickerWaitDuration] s 之后禁用主要动画资源
-  static void startDisableTicker() {
-    final generation = ++_tickerCheckGeneration;
+  static void startDisableTicker(Window window) {
     _disableTickerTimer?.cancel();
-    _disableTickerTimer = Timer(_maxDisableTickerWaitDuration, () async {
+    _disableTickerTimer = Timer(_maxDisableTickerWaitDuration, () {
       _disableTickerTimer = null;
-      final minimized = await windowManager.isMinimized();
-      if (generation != _tickerCheckGeneration) return;
-      final visible = await windowManager.isVisible();
-      if (generation != _tickerCheckGeneration) return;
-      tickerEnable.value = !minimized && visible;
+      tickerEnable.value = !window.isMinimized && window.isVisible;
     });
   }
 
   /// 立即取消 [startDisableTicker]
   static void cancelDisableTicker() {
-    _tickerCheckGeneration++;
     _disableTickerTimer?.cancel();
     _disableTickerTimer = null;
     tickerEnable.value = true;
   }
 
   /// 启动循环修剪 每 [_maxLoopTrimCycleDuration] s 尝试修剪一次
-  static void startLoopTrim([String label = 'Status']) {
+  static void startLoopTrim(Window window, [String label = 'Status']) {
     _loopTrimTimer?.cancel();
-    _loopTrimTimer = Timer.periodic(_maxLoopTrimCycleDuration, (_) async {
-      final limit = await windowManager.isFocused()
-          ? _trimLimitOnFocus
-          : _trimLimitOnBlur;
+    _loopTrimTimer = Timer.periodic(_maxLoopTrimCycleDuration, (_) {
+      final limit = window.isFocused ? _trimLimitOnFocus : _trimLimitOnBlur;
       if (_toMB(_currentRss) < limit) {
         _printUsage('$label Trim Canceled');
         return;

@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:signals/signals_flutter.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/window_manager.dart' show DragToMoveArea;
 import 'package:zerobit_player/core/platform/window_ctrl.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/theme/theme_manager.dart';
@@ -64,7 +64,8 @@ class WindowControllerBar extends StatelessWidget {
             },
           ),
           Expanded(
-            child: _DragArea(
+            child: DragToMoveArea(
+              window: WindowController.instance.window,
               child: showLogo
                   ? _AppIdentity(onlyDarkMode: onlyDarkMode)
                   : const SizedBox.expand(),
@@ -108,23 +109,6 @@ class WindowControllerBar extends StatelessWidget {
           child: content,
         ),
       ),
-    );
-  }
-}
-
-/// 可拖拽窗口的空白区
-class _DragArea extends StatelessWidget {
-  final Widget child;
-
-  const _DragArea({required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onPanStart: (_) => windowManager.startDragging(),
-      onDoubleTap: WindowController.instance.toggleMaximize,
-      child: child,
     );
   }
 }
@@ -191,7 +175,7 @@ class _WindowButtons extends StatelessWidget {
                 icon: PhosphorIconsLight.minus,
                 tooltip: '最小化',
                 onlyDarkMode: onlyDarkMode,
-                onTap: windowManager.minimize,
+                onTap: windowController.window.minimize,
               ),
               _BarButton(
                 icon: isMaximized
@@ -217,7 +201,7 @@ class _WindowButtons extends StatelessWidget {
               danger: true,
               onTap: () async {
                 if (settingController.close2Tray.value) {
-                  await windowManager.hide();
+                  windowController.window.hide();
                   return;
                 }
                 await windowController.closeAndClean();

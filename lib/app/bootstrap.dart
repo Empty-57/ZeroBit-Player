@@ -3,16 +3,13 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:leak_tracker/leak_tracker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:window_manager/window_manager.dart';
 
 import '../core/platform/tray.dart';
-import '../core/platform/window_ctrl.dart';
 import '../core/platform/windows_taskbar_thumbnail.dart';
 import '../core/storage/adapters/daily_stat_cache_adapter.dart';
 import '../core/storage/adapters/monthly_song_cache_adapter.dart';
@@ -260,57 +257,6 @@ Future<void> initDependency() async {
   AudioController.instance.init();
   DesktopLyricsSever.instance.init();
   TrayManagerService.instance.init();
-  WindowController.instance.init();
-}
-
-Future<void> initWindow() async {
-  final SettingController settingController = SettingController.instance;
-
-  double w = 1200;
-  double h = 800;
-  double x = 0;
-  double y = 0;
-
-  final rawLastSize =
-      settingController.lastWindowInfo[SettingController.lastWindowSizeKey];
-  if (rawLastSize is List && rawLastSize.length >= 2) {
-    w = (rawLastSize[0] as num).toDouble();
-    h = (rawLastSize[1] as num).toDouble();
-  }
-
-  final WindowOptions windowOptions = WindowOptions(
-    minimumSize: const Size(1000, 750),
-    size: Size(w, h),
-    backgroundColor: Colors.transparent,
-    skipTaskbar: false,
-    titleBarStyle: TitleBarStyle.hidden,
-    title: 'ZeroBit Player',
-  );
-  await windowManager.waitUntilReadyToShow(windowOptions, () async {
-    unawaited(windowManager.setHasShadow(true));
-    final rawLastPos = settingController
-        .lastWindowInfo[SettingController.lastWindowPositonKey];
-    if (rawLastPos is List && rawLastPos.length >= 2) {
-      x = (rawLastPos[0] as num).toDouble();
-      y = (rawLastPos[1] as num).toDouble();
-      await windowManager.setPosition(Offset(x, y));
-    }
-
-    final lastIsMaximized =
-        settingController.lastWindowInfo[SettingController
-                .lastWindowIsMaximizedKey]
-            as bool?;
-    if (lastIsMaximized != null) {
-      if (lastIsMaximized) {
-        await windowManager.maximize();
-      } else {
-        await windowManager.unmaximize();
-      }
-    }
-
-    await windowManager.show();
-    await windowManager.focus();
-  });
 }
 
 void _initLeakTracking() {
@@ -359,13 +305,6 @@ void _initLeakTracking() {
 void initDebugOption() {
   debugRepaintRainbowEnabled = false;
   // _initLeakTracking();
-}
-
-Future<void> checkInstance() async {
-  if (!await FlutterSingleInstance().isFirstInstance()) {
-    await FlutterSingleInstance().focus();
-    exit(0);
-  }
 }
 
 void initResourceLimit() {

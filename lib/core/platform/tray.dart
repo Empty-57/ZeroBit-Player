@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:signals/signals.dart';
 import 'package:tray_manager/tray_manager.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:zerobit_player/core/platform/window_ctrl.dart';
 import 'package:zerobit_player/features/player/controller/audio_ctrl.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
@@ -43,12 +42,9 @@ class TrayManagerService {
         image.dispose();
       }
       tray.setTooltip(_tooltip);
-      _trayListener = tray.addListener((event) async {
-        if (event is! TrayIconClickedEvent) return;
-        if (await windowManager.isVisible()) {
-          await windowManager.focus();
-        } else {
-          await windowManager.show();
+      _trayListener = tray.addListener((event) {
+        if (event is TrayIconClickedEvent) {
+          WindowController.instance.show();
         }
       });
 

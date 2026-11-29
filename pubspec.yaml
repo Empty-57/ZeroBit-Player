@@ -33,7 +33,7 @@ dependencies:
   signals: ^7.1.0
   go_router: ^18.1.4
   flutter_animate: ^4.5.2
-  window_manager: ^0.5.2
+  window_manager: ^0.7.1
   phosphoricons_flutter: ^1.1.1
   transparent_image: ^2.0.1
   file_picker: ^13.4.1
@@ -44,7 +44,7 @@ dependencies:
   convert: ^3.1.2
   path_provider: ^2.1.5
   flutter_colorpicker: ^1.1.0
-  flutter_single_instance: ^1.5.1
+  windows_single_instance: ^1.2.0
   pinyin: ^3.3.0
   path: ^1.9.1
   fl_charset: ^1.0.2

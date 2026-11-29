@@ -13,7 +13,7 @@
 | file_picker             | [项目主页](https://pub.dev/packages/file_picker)                     |
 | phosphoricons_flutter   | [项目主页](https://github.com/lucaszafret/phosphoricons_flutter)     |
 | hive_ce                 | [项目主页](https://github.com/IO-Design-Team/hive_ce/tree/main/hive) |
-| flutter_single_instance | [项目主页](https://pub.dev/packages/flutter_single_instance)         |
+| windows_single_instance | [项目主页](https://pub.dev/packages/windows_single_instance)         |
 | pinyin                  | [项目主页](https://pub.dev/packages/pinyin)                          |
 | fl_charset              | [项目主页](https://pub.dev/packages/fl_charset)                      |
 
