@@ -259,7 +259,7 @@ Future<void> initDependency() async {
   await SettingController.instance.init();
   AudioController.instance.init();
   DesktopLyricsSever.instance.init();
-  await TrayManagerService.instance.init();
+  TrayManagerService.instance.init();
   WindowController.instance.init();
 }
 
