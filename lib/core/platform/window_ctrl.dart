@@ -10,9 +10,7 @@ import 'package:zerobit_player/src/rust/api/smtc.dart';
 import '../utils/logger.dart';
 import '../utils/memory_manager.dart';
 
-class WindowController {
-  WindowController._();
-
+class WindowController._() {
   static final WindowController instance = WindowController._();
 
   // 启动时绑定主窗口，隐藏到托盘后仍使用同一个窗口对象。
