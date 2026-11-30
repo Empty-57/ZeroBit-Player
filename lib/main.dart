@@ -9,7 +9,7 @@ import 'app/bootstrap.dart';
 import 'core/platform/window_ctrl.dart';
 import 'core/utils/memory_manager.dart';
 
-class CustomHttpOverrides extends HttpOverrides {
+class CustomHttpOverrides() extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {
     return super.createHttpClient(context)
