@@ -842,7 +842,7 @@ class _AudioInfoEditorPageState() extends State<AudioInfoEditorPage> {
                   ),
                   ('文件大小', info.$1),
                   ('修改时间', info.$2),
-                  ('变更时间', info.$3),
+                  ('创建时间', info.$3),
                   ('完整路径', _metadata.path),
                 ],
                 lastEntryMaxLines: 4,
