@@ -13,14 +13,13 @@ import 'package:zerobit_player/features/player/widgets/play_page_constant.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 
 import '../../../core/utils/format_time.dart';
-import '../../../core/utils/func_extension.dart';
 import 'play_queue_menu_anchor.dart';
 
 class const _GradientSliderTrackShape({
-    final double activeTrackHeight = 6.0,
-    final double inactiveTrackHeight = 4.0,
-    required final Color activeColor,
-  }) extends SliderTrackShape {
+  final double activeTrackHeight = 6.0,
+  final double inactiveTrackHeight = 4.0,
+  required final Color activeColor,
+}) extends SliderTrackShape {
   static final Paint _inactivePaint = Paint()..style = PaintingStyle.fill;
   static final Paint _activePaint = Paint()..style = PaintingStyle.fill;
   static const List<double> _stops = <double>[0.0, 0.1];
@@ -119,16 +118,16 @@ class const _GradientSliderTrackShape({
 }
 
 class const ControlBar({
-    super.key,
-    required final Color? mixColor,
-    required final Color activeTrackCover,
-    required final Color inactiveTrackCover,
-    required final TextStyle timeCurrentStyle,
-    required final TextStyle timeTotalStyle,
-    required final ScrollController playQueueScrollController,
-    required final MenuController playQueueMenuController,
-    required final Signal<bool> isBarHover,
-  }) extends StatelessWidget {
+  super.key,
+  required final Color? mixColor,
+  required final Color activeTrackCover,
+  required final Color inactiveTrackCover,
+  required final TextStyle timeCurrentStyle,
+  required final TextStyle timeTotalStyle,
+  required final ScrollController playQueueScrollController,
+  required final MenuController playQueueMenuController,
+  required final Signal<bool> isBarHover,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -154,10 +153,6 @@ class const ControlBar({
       color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
     );
     final width = MediaQuery.sizeOf(context).width;
-
-    final void Function() toggleShowDesktopThrottle = settingController
-        .setShowDesktopLyrics
-        .throttle();
 
     return MouseRegion(
       onEnter: (_) => isBarHover.value = true,
@@ -315,7 +310,7 @@ class const ControlBar({
                                   : PhosphorIconsLight.creditCard,
                               size: PlayPageConstant.ctrlBtnMinSize,
                               color: mixColor,
-                              fn: toggleShowDesktopThrottle,
+                              fn: settingController.toggleShowDesktopThrottle,
                             ),
                           ),
                         ],

@@ -676,6 +676,41 @@ class const HotkeysSetTab({super.key}) extends StatelessWidget {
               ),
             ),
             SettingRow(
+              label: '音量 +',
+              description: '每次增加5',
+              control: SettingHotkeyField(
+                hotKey: _setting.hotKeyVolumeAdd,
+                prefKey: SharedPreferencesKey.volumeAddHidString,
+                onRecorded: (key) {
+                  _setting.hotKeyVolumeAdd.value = key;
+                  _setting.setVolumeAddHid(key: key);
+                },
+              ),
+            ),
+            SettingRow(
+              label: '音量 -',
+              description: '每次减小5',
+              control: SettingHotkeyField(
+                hotKey: _setting.hotKeyVolumeDec,
+                prefKey: SharedPreferencesKey.volumeDecHidString,
+                onRecorded: (key) {
+                  _setting.hotKeyVolumeDec.value = key;
+                  _setting.setVolumeDecHid(key: key);
+                },
+              ),
+            ),
+            SettingRow(
+              label: '开关桌面歌词',
+              control: SettingHotkeyField(
+                hotKey: _setting.hotKeySwitchDeskTopLyric,
+                prefKey: SharedPreferencesKey.switchDeskTopLyricHidString,
+                onRecorded: (key) {
+                  _setting.hotKeySwitchDeskTopLyric.value = key;
+                  _setting.setSwitchDeskTopLyricHid(key: key);
+                },
+              ),
+            ),
+            SettingRow(
               label: '切换全屏',
               control: SettingHotkeyField(
                 hotKey: _setting.hotKeyFullScreen,
@@ -703,7 +738,10 @@ Future<void> _launchUrl(String url) async {
 }
 
 /// 关于
-class const AboutTab({super.key, required final Future<PackageInfo> packageInfoFuture}) extends StatelessWidget {
+class const AboutTab({
+  super.key,
+  required final Future<PackageInfo> packageInfoFuture,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -774,7 +812,8 @@ class const _CheckUpdateButton() extends StatefulWidget {
   State<_CheckUpdateButton> createState() => _CheckUpdateButtonState();
 }
 
-class _CheckUpdateButtonState() extends State<_CheckUpdateButton>
+class _CheckUpdateButtonState()
+    extends State<_CheckUpdateButton>
     with SingleTickerProviderStateMixin {
   static const Duration _spinPeriod = Duration(milliseconds: 1000);
 

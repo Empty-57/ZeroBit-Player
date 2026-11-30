@@ -2,6 +2,9 @@ abstract class SharedPreferencesKey() {
   static const toggleHidString = 'toggleHidString';
   static const nextHidString = 'nextHidString';
   static const previousHidString = 'previousHidString';
+  static const volumeDecHidString = 'volumeDecHidString';
+  static const volumeAddHidString = 'volumeAddHidString';
+  static const switchDeskTopLyricHidString = 'switchDeskTopLyricHidString';
   static const fullScreenHidString = 'fullScreenHidString';
   static const showTranslate = 'showTranslate';
   static const showRoma = 'showRoma';

@@ -220,6 +220,15 @@ class SettingController._() {
   final hotKeyPrevious = signal(
     HotKey(key: PhysicalKeyboardKey.arrowLeft, scope: HotKeyScope.inapp),
   );
+  final hotKeyVolumeDec = signal(
+    HotKey(key: PhysicalKeyboardKey.arrowUp, scope: HotKeyScope.inapp),
+  );
+  final hotKeyVolumeAdd = signal(
+    HotKey(key: PhysicalKeyboardKey.arrowDown, scope: HotKeyScope.inapp),
+  );
+  final hotKeySwitchDeskTopLyric = signal(
+    HotKey(key: PhysicalKeyboardKey.f2, scope: HotKeyScope.inapp),
+  );
   final hotKeyFullScreen = signal(
     HotKey(key: PhysicalKeyboardKey.f1, scope: HotKeyScope.inapp),
   );
@@ -240,6 +249,21 @@ class SettingController._() {
       defaultKey: PhysicalKeyboardKey.arrowLeft,
       action: _audioController.audioToPreviousThrottled,
     ),
+    SharedPreferencesKey.volumeAddHidString: (
+      key: hotKeyVolumeAdd,
+      defaultKey: PhysicalKeyboardKey.arrowUp,
+      action: () => _volumeAdjust(1),
+    ),
+    SharedPreferencesKey.volumeDecHidString: (
+      key: hotKeyVolumeDec,
+      defaultKey: PhysicalKeyboardKey.arrowDown,
+      action: () => _volumeAdjust(-1),
+    ),
+    SharedPreferencesKey.switchDeskTopLyricHidString: (
+      key: hotKeySwitchDeskTopLyric,
+      defaultKey: PhysicalKeyboardKey.f2,
+      action: toggleShowDesktopThrottle,
+    ),
     SharedPreferencesKey.fullScreenHidString: (
       key: hotKeyFullScreen,
       defaultKey: PhysicalKeyboardKey.f1,
@@ -256,6 +280,17 @@ class SettingController._() {
   SharedPreferences? prefs;
 
   late final void Function() putCacheDebounce = putCache.debounce();
+
+  late final void Function() toggleShowDesktopThrottle = setShowDesktopLyrics
+      .throttle();
+
+  static const double _volumeAdjustStep = 0.05;
+
+  Future<void> _volumeAdjust(int dy) async {
+    volume.value = (volume.value + dy * _volumeAdjustStep).clamp(0.0, 1.0);
+    unawaited(bass.setVolume(vol: volume.value));
+    putCacheDebounce();
+  }
 
   Future<void> init() async {
     await _initHive();

@@ -262,6 +262,15 @@ extension SettingControllerHotKey on SettingController {
   void setPreviousHid({required HotKey key}) =>
       _saveHotKeyPref(SharedPreferencesKey.previousHidString, key);
 
+  void setVolumeAddHid({required HotKey key}) =>
+      _saveHotKeyPref(SharedPreferencesKey.volumeAddHidString, key);
+
+  void setVolumeDecHid({required HotKey key}) =>
+      _saveHotKeyPref(SharedPreferencesKey.volumeDecHidString, key);
+
+  void setSwitchDeskTopLyricHid({required HotKey key}) =>
+      _saveHotKeyPref(SharedPreferencesKey.switchDeskTopLyricHidString, key);
+
   void setFullScreenHid({required HotKey key}) =>
       _saveHotKeyPref(SharedPreferencesKey.fullScreenHidString, key);
 }
