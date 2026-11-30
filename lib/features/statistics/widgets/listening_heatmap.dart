@@ -6,7 +6,10 @@ import '../../../core/utils/format_time.dart';
 import '../models/statistics_models.dart';
 
 /// 收听热力图的单色相色阶。
-class const HeatmapPalette({required final Color emptyCell, required final List<Color> levels}) {
+class const HeatmapPalette({
+  required final Color emptyCell,
+  required final List<Color> levels,
+}) {
   factory of(ColorScheme scheme) {
     final isDark = scheme.brightness == Brightness.dark;
     final base = scheme.primary;
@@ -33,7 +36,8 @@ class const HeatmapPalette({required final Color emptyCell, required final List<
 }
 
 /// 收听热力图
-class const ListeningHeatmap({super.key, required final HeatmapData data}) extends StatelessWidget {
+class const ListeningHeatmap({super.key, required final HeatmapData data})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (data.weeks.isEmpty) return const SizedBox.shrink();
@@ -106,7 +110,10 @@ class const ListeningHeatmap({super.key, required final HeatmapData data}) exten
   }
 }
 
-class const _HeatmapCellTile({required final HeatmapCell cell, required final HeatmapPalette palette}) extends StatelessWidget {
+class const _HeatmapCellTile({
+  required final HeatmapCell cell,
+  required final HeatmapPalette palette,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 未来的格子只占位，不画色块，避免读成「那天没听」

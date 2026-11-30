@@ -47,7 +47,8 @@ class const ListeningHabitsView({super.key}) extends StatelessWidget {
 }
 
 /// 本月最常听的歌与艺术家
-class const _MonthlyHighlightRow({required final MonthlyHighlight highlight}) extends StatelessWidget {
+class const _MonthlyHighlightRow({required final MonthlyHighlight highlight})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final song = highlight.topSong;
@@ -74,7 +75,8 @@ class const _MonthlyHighlightRow({required final MonthlyHighlight highlight}) ex
   }
 }
 
-class const _TopSongCard({required final MonthlyTopSong song}) extends StatelessWidget {
+class const _TopSongCard({required final MonthlyTopSong song})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final metadata = song.metadata;
@@ -102,7 +104,8 @@ class const _TopSongCard({required final MonthlyTopSong song}) extends Stateless
   }
 }
 
-class const _TopArtistCard({required final MonthlyTopArtist artist}) extends StatelessWidget {
+class const _TopArtistCard({required final MonthlyTopArtist artist})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -153,14 +156,14 @@ class const _TopArtistCard({required final MonthlyTopArtist artist}) extends Sta
 
 /// 两张强调卡共用的外壳
 class const _HighlightShell({
-    required final String badge,
-    required final IconData badgeIcon,
-    required final Widget leading,
-    required final String title,
-    required final String subtitle,
-    required final Widget trailing,
-    final VoidCallback? onTap,
-  }) extends StatelessWidget {
+  required final String badge,
+  required final IconData badgeIcon,
+  required final Widget leading,
+  required final String title,
+  required final String subtitle,
+  required final Widget trailing,
+  final VoidCallback? onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -213,7 +216,10 @@ class const _HighlightShell({
   }
 }
 
-class const _CountBadge({required final int count, required final String detail}) extends StatelessWidget {
+class const _CountBadge({
+  required final int count,
+  required final String detail,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -244,7 +250,8 @@ class const _CountBadge({required final int count, required final String detail}
   }
 }
 
-class const _FallbackSquare({required final IconData icon}) extends StatelessWidget {
+class const _FallbackSquare({required final IconData icon})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -269,7 +276,8 @@ class const _FallbackSquare({required final IconData icon}) extends StatelessWid
 }
 
 /// 热力图卡
-class const _HeatmapCard({required final HeatmapData data}) extends StatelessWidget {
+class const _HeatmapCard({required final HeatmapData data})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -297,7 +305,8 @@ class const _HeatmapCard({required final HeatmapData data}) extends StatelessWid
 }
 
 /// 习惯指标
-class const _HabitMetricsRow({required final ListeningHabits habits}) extends StatelessWidget {
+class const _HabitMetricsRow({required final ListeningHabits habits})
+    extends StatelessWidget {
   static String _formatHourRange(int hour) {
     if (hour < 0) return '—';
     final from = hour.toString().padLeft(2, '0');
@@ -366,11 +375,11 @@ class const _HabitMetricsRow({required final ListeningHabits habits}) extends St
 
 /// 指标卡
 class const _MetricTile({
-    required final String label,
-    required final String value,
-    required final String hint,
-    required final IconData icon,
-  }) extends StatelessWidget {
+  required final String label,
+  required final String value,
+  required final String hint,
+  required final IconData icon,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

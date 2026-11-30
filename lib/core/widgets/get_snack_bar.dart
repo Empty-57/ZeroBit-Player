@@ -8,10 +8,18 @@ import 'package:zerobit_player/features/player/widgets/play_bar_constant.dart';
 import '../../app/router.dart';
 
 /// 提示条的弹出位置
-enum SnackPosition() { top, bottom }
+enum SnackPosition() {
+  top,
+  bottom,
+}
 
 /// 提示语义
-enum SnackType() { info, success, warning, error }
+enum SnackType() {
+  info,
+  success,
+  warning,
+  error,
+}
 
 const double _edgeInset = AppSpacing.md;
 
@@ -148,19 +156,20 @@ _SnackStyle _styleOf(SnackType type, ColorScheme scheme) => switch (type) {
 };
 
 class const _SnackBarView({
-    super.key,
-    required final String title,
-    required final String msg,
-    required final SnackType type,
-    required final SnackPosition position,
-    required final Duration duration,
-    required final VoidCallback onDismissed,
-  }) extends StatefulWidget {
+  super.key,
+  required final String title,
+  required final String msg,
+  required final SnackType type,
+  required final SnackPosition position,
+  required final Duration duration,
+  required final VoidCallback onDismissed,
+}) extends StatefulWidget {
   @override
   State<_SnackBarView> createState() => _SnackBarViewState();
 }
 
-class _SnackBarViewState() extends State<_SnackBarView>
+class _SnackBarViewState()
+    extends State<_SnackBarView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -250,11 +259,11 @@ class _SnackBarViewState() extends State<_SnackBarView>
 }
 
 class const _SnackCard({
-    required final _SnackStyle style,
-    required final String? title,
-    required final String msg,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final _SnackStyle style,
+  required final String? title,
+  required final String msg,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(

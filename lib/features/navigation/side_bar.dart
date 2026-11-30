@@ -46,11 +46,11 @@ bool sideBarCanExpand(BuildContext context) =>
 
 /// 侧栏导航项。
 class const SideBarBtn({
-    super.key,
-    required final String label,
-    required final IconData icon,
-    required final int localIndex,
-  }) extends SignalWidget {
+  super.key,
+  required final String label,
+  required final IconData icon,
+  required final int localIndex,
+}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final selected = SidebarNavState.currentNavigationIndex.value == localIndex;
@@ -67,15 +67,16 @@ class const SideBarBtn({
 
 /// 侧栏项
 class const SideBarItem({
-    super.key,
-    required final IconData icon,
-    required final String label,
-    required final bool expanded,
-    final bool selected = false,
-    final VoidCallback? onTap,
-    /// 覆盖默认提示语。默认收起态提示 [label]、展开态不提示
+  super.key,
+  required final IconData icon,
+  required final String label,
+  required final bool expanded,
+  final bool selected = false,
+  final VoidCallback? onTap,
+
+  /// 覆盖默认提示语。默认收起态提示 [label]、展开态不提示
   final String? tooltip,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -122,7 +123,8 @@ class const SideBarItem({
   }
 }
 
-class const SideBar({super.key, required final List<Widget> btnList}) extends SignalWidget {
+class const SideBar({super.key, required final List<Widget> btnList})
+    extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -196,7 +198,8 @@ class const SideBar({super.key, required final List<Widget> btnList}) extends Si
 }
 
 /// 播放队列入口
-class const _PlayQueueItem({required final bool expanded}) extends StatelessWidget {
+class const _PlayQueueItem({required final bool expanded})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -226,7 +229,8 @@ class const _PlayQueueItem({required final bool expanded}) extends StatelessWidg
 }
 
 /// 收起 / 展开侧栏
-class const _CollapseItem({required final bool expanded}) extends StatelessWidget {
+class const _CollapseItem({required final bool expanded})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final canExpand = sideBarCanExpand(context);

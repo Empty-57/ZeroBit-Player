@@ -20,14 +20,15 @@ import 'audio_list_view_header.dart';
 
 /// 音乐列表页
 class const AudioListView({
-    super.key,
-    required final String title,
-    required final String operateArea,
-    required final String audioSource,
-    required final DetailsPageControllerBase controller,
-    required final String userKey,
-    final double? Function({required String route, bool rw, double? offset})? rwScrollOffset,
-  }) extends StatefulWidget {
+  super.key,
+  required final String title,
+  required final String operateArea,
+  required final String audioSource,
+  required final DetailsPageControllerBase controller,
+  required final String userKey,
+  final double? Function({required String route, bool rw, double? offset})?
+  rwScrollOffset,
+}) extends StatefulWidget {
   @override
   State<AudioListView> createState() => _AudioListViewState();
 }
@@ -289,18 +290,18 @@ class _AudioListViewState() extends State<AudioListView> {
 }
 
 class const _MusicTile({
-    required final MusicCache metadata,
-    required final TextStyle titleStyle,
-    required final TextStyle highLightTitleStyle,
-    required final TextStyle subStyle,
-    required final TextStyle highLightSubStyle,
-    required final String audioSource,
-    required final String operateArea,
-    required final Signal<bool> isMulSelect,
-    required final ListSignal<MusicCache> selectedList,
-    required final bool viewMode,
-    required final DetailsPageControllerBase baseController,
-  }) extends SignalWidget {
+  required final MusicCache metadata,
+  required final TextStyle titleStyle,
+  required final TextStyle highLightTitleStyle,
+  required final TextStyle subStyle,
+  required final TextStyle highLightSubStyle,
+  required final String audioSource,
+  required final String operateArea,
+  required final Signal<bool> isMulSelect,
+  required final ListSignal<MusicCache> selectedList,
+  required final bool viewMode,
+  required final DetailsPageControllerBase baseController,
+}) extends SignalWidget {
   void _onTileTapped() {
     if (isMulSelect.value) {
       final index = selectedList.indexWhere((v) => v.path == metadata.path);

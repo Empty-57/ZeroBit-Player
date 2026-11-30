@@ -345,11 +345,11 @@ class _FoldersPreviewPageState() extends State<FoldersPreviewPage> {
 
 /// 平铺视图的一行
 class const _FlatFolderTile({
-    required final String folder,
-    required final int songCount,
-    required final FolderTreeStyles styles,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final String folder,
+  required final int songCount,
+  required final FolderTreeStyles styles,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -404,7 +404,10 @@ class const _FlatFolderTile({
   }
 }
 
-class const _ViewToggleButton({required final bool isTreeView, required final VoidCallback onTap}) extends StatelessWidget {
+class const _ViewToggleButton({
+  required final bool isTreeView,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.icon(

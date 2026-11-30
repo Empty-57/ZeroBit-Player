@@ -2,7 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-enum TaskbarButtonAction() { prev, toggle, next }
+enum TaskbarButtonAction() {
+  prev,
+  toggle,
+  next,
+}
 
 class WindowsTaskbarThumbnail() {
   static const MethodChannel _channel = MethodChannel(

@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// 自定义菱形按钮
 class const DiamondSliderThumbShape({
-    /// 水平对角线长度
+  /// 水平对角线长度
   final double horizontalDiagonal = 12,
-    /// 垂直对角线长度
+
+  /// 垂直对角线长度
   final double verticalDiagonal = 24,
-  }) extends SliderComponentShape {
+}) extends SliderComponentShape {
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
     final width = verticalDiagonal;

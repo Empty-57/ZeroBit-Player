@@ -4,7 +4,10 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-class const _TiltData({required final Offset offset, required final double scale}) {
+class const _TiltData({
+  required final Offset offset,
+  required final double scale,
+}) {
   static _TiltData lerp(_TiltData a, _TiltData b, double t) {
     return _TiltData(
       offset: Offset.lerp(a.offset, b.offset, t) ?? Offset.zero,
@@ -27,16 +30,16 @@ class _TiltDataTween({super.begin, super.end}) extends Tween<_TiltData> {
 
 /// 3D 透视倾斜组件
 class const Tilt3D({
-    super.key,
-    required final Widget child,
-    final BorderRadius borderRadius = BorderRadius.zero,
-    final double maxAngle = 0.15,
-    final double scale = 1.04,
-    final bool enableGlare = true,
-    final Color glareColor = Colors.white,
-    required final double width,
-    required final double height,
-  }) extends StatefulWidget {
+  super.key,
+  required final Widget child,
+  final BorderRadius borderRadius = BorderRadius.zero,
+  final double maxAngle = 0.15,
+  final double scale = 1.04,
+  final bool enableGlare = true,
+  final Color glareColor = Colors.white,
+  required final double width,
+  required final double height,
+}) extends StatefulWidget {
   @override
   State<Tilt3D> createState() => _Tilt3DState();
 }

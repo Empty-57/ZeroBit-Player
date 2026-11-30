@@ -42,9 +42,9 @@ const double _inlineSpinnerSize = 16.0;
 const double _inlineSpinnerStroke = 2.0;
 
 class _NetworkCoverSearchController({
-    required final String initialTitle,
-    required final String initialArtist,
-  }) {
+  required final String initialTitle,
+  required final String initialArtist,
+}) {
   this {
     _stopSearchEffect = effect(() {
       final params = _searchParams.value;
@@ -139,7 +139,10 @@ class _NetworkCoverSearchController({
   }
 }
 
-class const _NetworkCoverDialog({required final String title, required final String artist}) extends StatefulWidget {
+class const _NetworkCoverDialog({
+  required final String title,
+  required final String artist,
+}) extends StatefulWidget {
   @override
   State<_NetworkCoverDialog> createState() => _NetworkCoverDialogState();
 }
@@ -854,11 +857,11 @@ class _AudioInfoEditorPageState() extends State<AudioInfoEditorPage> {
 
 /// 封面面板
 class const _CoverPanel({
-    required final Uint8List bytes,
-    required final bool isLoading,
-    required final bool hasCover,
-    required final VoidCallback? onTap,
-  }) extends StatelessWidget {
+  required final Uint8List bytes,
+  required final bool isLoading,
+  required final bool hasCover,
+  required final VoidCallback? onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -981,13 +984,15 @@ class const _CoverPanel({
 
 /// 一张只读信息卡
 class const _InfoCard({
-    required final IconData icon,
-    required final String title,
-    /// 键值对列表
+  required final IconData icon,
+  required final String title,
+
+  /// 键值对列表
   required final List<(String, String)> entries,
-    /// 末项允许的行数
+
+  /// 末项允许的行数
   final int lastEntryMaxLines = 1,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -1054,12 +1059,12 @@ class const _InfoCard({
 }
 
 class const _InfoEntry({
-    required final String label,
-    required final String value,
-    required final TextStyle labelStyle,
-    required final TextStyle valueStyle,
-    required final int maxLines,
-  }) extends StatelessWidget {
+  required final String label,
+  required final String value,
+  required final TextStyle labelStyle,
+  required final TextStyle valueStyle,
+  required final int maxLines,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -1083,11 +1088,11 @@ class const _InfoEntry({
 }
 
 class const _ActionButton({
-    required final String label,
-    required final VoidCallback onPressed,
-    final bool isPrimary = false,
-    final IconData? icon,
-  }) extends StatelessWidget {
+  required final String label,
+  required final VoidCallback onPressed,
+  final bool isPrimary = false,
+  final IconData? icon,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final btn = isPrimary ? AppButton.filled : AppButton.secondary;

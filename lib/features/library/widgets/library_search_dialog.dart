@@ -21,7 +21,11 @@ import '../../../core/widgets/app_text_segmented.dart';
 
 const double _resultRowHeight = 56.0;
 
-enum _SearchCategory() { songs, artists, albums }
+enum _SearchCategory() {
+  songs,
+  artists,
+  albums,
+}
 
 /// 打开曲库搜索对话框
 Future<void> showLibrarySearchDialog(BuildContext context) async {
@@ -160,7 +164,8 @@ class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
   }
 }
 
-class const _SearchResultRow({required final MusicCache metadata}) extends StatefulWidget {
+class const _SearchResultRow({required final MusicCache metadata})
+    extends StatefulWidget {
   @override
   State<_SearchResultRow> createState() => _SearchResultRowState();
 }

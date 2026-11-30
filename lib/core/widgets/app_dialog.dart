@@ -23,18 +23,24 @@ abstract final class AppDialogSpec() {
 
 /// 应用级对话框外壳。
 class const AppDialog({
-    super.key,
-    required final String title,
-    required final Widget content,
-    /// 自定义底部操作区。标准的「取消 / 确定」用 [AppDialogActions]
+  super.key,
+  required final String title,
+  required final Widget content,
+
+  /// 自定义底部操作区。标准的「取消 / 确定」用 [AppDialogActions]
   final Widget? footer,
-    /// 宽度比例，null 时按内容自适应，要求内容有固有宽高
+
+  /// 宽度比例，null 时按内容自适应，要求内容有固有宽高
   final double? widthFactor = AppDialogSpec.widthFactor,
-    /// 高度比例，null 时按内容自适应
+
+  /// 高度比例，null 时按内容自适应
   final double? heightFactor = AppDialogSpec.heightFactor,
-    /// 内容区内边距
-  final EdgeInsetsGeometry contentPadding = const EdgeInsets.only(top: AppSpacing.sm),
-  }) extends StatelessWidget {
+
+  /// 内容区内边距
+  final EdgeInsetsGeometry contentPadding = const EdgeInsets.only(
+    top: AppSpacing.sm,
+  ),
+}) extends StatelessWidget {
   /// 带标准「取消 / 确定」的小对话框，尺寸默认按内容自适应
   factory confirm({
     Key? key,
@@ -104,24 +110,30 @@ class const AppDialog({
 
 /// 对话框底部的标准操作区：左侧可选的附加操作，右侧「取消 / 确定」
 class const AppDialogActions({
-    super.key,
-    /// 为 null 时确定键禁用
+  super.key,
+
+  /// 为 null 时确定键禁用
   final VoidCallback? onConfirm,
-    /// 为 null 时直接关闭对话框
+
+  /// 为 null 时直接关闭对话框
   final VoidCallback? onCancel,
-    final String confirmLabel = '确定',
-    final String cancelLabel = '取消',
-    final IconData? confirmIcon,
-    /// 是否是破坏性动作
+  final String confirmLabel = '确定',
+  final String cancelLabel = '取消',
+  final IconData? confirmIcon,
+
+  /// 是否是破坏性动作
   final bool isDangerous = false,
-    /// 是否执行中
+
+  /// 是否执行中
   final bool loading = false,
-    /// 是否只留取消键
+
+  /// 是否只留取消键
   final bool showConfirm = true,
-    /// 左侧附加组件
+
+  /// 左侧附加组件
   final Widget? leading,
-    final double? width,
-  }) extends StatelessWidget {
+  final double? width,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(

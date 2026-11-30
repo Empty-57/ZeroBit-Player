@@ -19,17 +19,17 @@ import '../models/statistics_models.dart';
 import '../widgets/statistics_constant.dart';
 
 class const ChartBarData({
-    required final String label,
-    required final String fullLabel,
-    required final double duration,
-  });
+  required final String label,
+  required final String fullLabel,
+  required final double duration,
+});
 
 class const ChartData({
-    required final String periodTitle,
-    required final double totalDuration,
-    required final double maxDuration,
-    required final List<ChartBarData> bars,
-  });
+  required final String periodTitle,
+  required final double totalDuration,
+  required final double maxDuration,
+  required final List<ChartBarData> bars,
+});
 
 String _formatMonthDay(DateTime d) =>
     '${d.month.toString().padLeft(2, '0')}.${d.day.toString().padLeft(2, '0')}';
@@ -73,9 +73,8 @@ extension StatisticsControllerChartExtension on StatisticsController {
   /// 获取当前选择的每周视图数据
   ChartData getWeeklyChartData() {
     final offset = StatisticsChartState.weekOffset.value;
-    final targetMonday = StatKeys.mondayOf(
-      DateTime.now(),
-    ).subtract(Duration(days: offset * 7));
+    final targetMonday = StatKeys.mondayOf(DateTime.now())
+        .subtract(Duration(days: offset * 7));
 
     const weekLabels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
     final bars = <ChartBarData>[];
@@ -117,9 +116,8 @@ extension StatisticsControllerChartExtension on StatisticsController {
   /// 获取当前选择的每日视图数据
   ChartData getDailyChartData() {
     final offset = StatisticsChartState.dayOffset.value;
-    final targetDay = StatKeys.atMidnight(
-      DateTime.now(),
-    ).subtract(Duration(days: offset));
+    final targetDay = StatKeys.atMidnight(DateTime.now())
+        .subtract(Duration(days: offset));
 
     final hourTimes =
         dailyStatOf(targetDay)?.hourTimes ??
@@ -502,9 +500,8 @@ class StatisticsController._() {
       _heatmapMaxWeeks,
     );
 
-    final firstMonday = StatKeys.mondayOf(
-      today,
-    ).subtract(Duration(days: (weekCount - 1) * 7));
+    final firstMonday = StatKeys.mondayOf(today)
+        .subtract(Duration(days: (weekCount - 1) * 7));
 
     final weeks = <List<HeatmapCell>>[];
     final counts = <int>[];
@@ -837,11 +834,14 @@ class StatisticsController._() {
   }
 }
 
-class const RankedMusicItem({required final MusicCache metadata, required final StatisticsCache statistics});
+class const RankedMusicItem({
+  required final MusicCache metadata,
+  required final StatisticsCache statistics,
+});
 
 class const RankedArtistItem({
-    required final String artist,
-    required final List<String> pathList,
-    required final int playedCount,
-    required final double playedTime,
-  });
+  required final String artist,
+  required final List<String> pathList,
+  required final int playedCount,
+  required final double playedTime,
+});

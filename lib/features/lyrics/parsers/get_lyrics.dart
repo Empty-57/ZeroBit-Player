@@ -101,10 +101,10 @@ Future<String?> _safeReadFile(String filePath) async {
 }
 
 class const LyricModel({
-    required final String? lyrics,
-    required final String? lyricsTs,
-    required final String type,
-  });
+  required final String? lyrics,
+  required final String? lyricsTs,
+  required final String type,
+});
 
 Future<LyricModel?> _getLocalLyrics({required String filePath}) async {
   if (filePath.isEmpty) return null;

@@ -137,11 +137,11 @@ class const _PlayListView() extends StatelessWidget {
 }
 
 class const _PlayListTile({
-    super.key,
-    required final UserPlayListCache item,
-    required final TextStyle titleStyle,
-    required final TextStyle subStyle,
-  }) extends StatelessWidget {
+  super.key,
+  required final UserPlayListCache item,
+  required final TextStyle titleStyle,
+  required final TextStyle subStyle,
+}) extends StatelessWidget {
   String get _displayName => UserPlayListController.displayNameOf(item.userKey);
 
   void _open(BuildContext context) {
@@ -252,7 +252,10 @@ Future<String?> showPlaylistNameDialog(
 }
 
 /// 输入框所在的对话框
-class const _PlaylistNameDialog({required final String title, required final String initialText}) extends StatefulWidget {
+class const _PlaylistNameDialog({
+  required final String title,
+  required final String initialText,
+}) extends StatefulWidget {
   @override
   State<_PlaylistNameDialog> createState() => _PlaylistNameDialogState();
 }

@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 
 import 'lyric_arg_constants.dart';
 
-class const _ProgressGradientTransform({required final double offset, required final double scale}) extends GradientTransform {
+class const _ProgressGradientTransform({
+  required final double offset,
+  required final double scale,
+}) extends GradientTransform {
   @override
   Matrix4 transform(Rect bounds, {TextDirection? textDirection}) =>
       (Matrix4.diagonal3Values(scale, 1, 1)
@@ -28,12 +31,12 @@ class const _ProgressGradientTransform({required final double offset, required f
 ///
 /// 渲染对象销毁时一并释放。
 class const ProgressShaderMask({
-    super.key,
-    required final ValueListenable<double> progressListenable,
-    required final double scale,
-    required final List<Color> gradientColors,
-    required Widget super.child,
-  }) extends SingleChildRenderObjectWidget {
+  super.key,
+  required final ValueListenable<double> progressListenable,
+  required final double scale,
+  required final List<Color> gradientColors,
+  required Widget super.child,
+}) extends SingleChildRenderObjectWidget {
   @override
   RenderProgressShaderMask createRenderObject(BuildContext context) =>
       RenderProgressShaderMask(
@@ -56,10 +59,10 @@ class const ProgressShaderMask({
 
 /// [ProgressShaderMask] 的渲染对象，负责着色器的复用与释放。
 class RenderProgressShaderMask({
-    required var ValueListenable<double> _progressListenable,
-    required var double _scale,
-    required var List<Color> _gradientColors,
-  }) extends RenderProxyBox {
+  required var ValueListenable<double> _progressListenable,
+  required var double _scale,
+  required var List<Color> _gradientColors,
+}) extends RenderProxyBox {
   double _paintedProgress = 0.0;
 
   set progressListenable(ValueListenable<double> value) {

@@ -4,11 +4,11 @@ import 'package:signals/signals_flutter.dart';
 import 'func_extension.dart';
 
 class const AutoHideCursor({
-    super.key,
-    required final Widget child,
-    final int timeout = 3000,
-    final bool enabled = true,
-  }) extends StatefulWidget {
+  super.key,
+  required final Widget child,
+  final int timeout = 3000,
+  final bool enabled = true,
+}) extends StatefulWidget {
   @override
   State<AutoHideCursor> createState() => _AutoHideCursorState();
 }

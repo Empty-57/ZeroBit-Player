@@ -18,21 +18,19 @@ const String _latestRepoUrl =
 
 /// 版本更新信息模型
 class const AppReleaseInfo({
-    required final String version,
-    required final String title,
-    required final String body,
-    required final String updatedTime,
-    required final String downloadUrl,
-  }) {
-  factory fromJson(
-    Map<String, dynamic> json, {
-    String? customDownloadUrl,
-  }) {
+  required final String version,
+  required final String title,
+  required final String body,
+  required final String updatedTime,
+  required final String downloadUrl,
+}) {
+  factory fromJson(Map<String, dynamic> json, {String? customDownloadUrl}) {
     final rawDate =
         json['updated_at']?.toString() ?? DateTime.now().toIso8601String();
-    final formattedTime = DateTime.parse(
-      rawDate,
-    ).toLocal().toString().substring(0, 19);
+    final formattedTime = DateTime.parse(rawDate)
+        .toLocal()
+        .toString()
+        .substring(0, 19);
 
     return AppReleaseInfo(
       version: json['tag_name']?.toString() ?? '',

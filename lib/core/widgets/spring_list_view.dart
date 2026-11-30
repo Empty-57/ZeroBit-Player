@@ -157,11 +157,11 @@ class SpringListController() {
 }
 
 class const SpringListView({
-    super.key,
-    required final int length,
-    required final Widget Function(int index) itemBuilder,
-    required final SpringListController controller,
-  }) extends StatelessWidget {
+  super.key,
+  required final int length,
+  required final Widget Function(int index) itemBuilder,
+  required final SpringListController controller,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     controller._totalLength = length;
@@ -262,16 +262,17 @@ class const SpringListView({
 }
 
 class const _SpringItem({
-    required final int index,
-    required final Key boxKey,
-    required final Widget child,
-    required final SpringListController controller,
-  }) extends StatefulWidget {
+  required final int index,
+  required final Key boxKey,
+  required final Widget child,
+  required final SpringListController controller,
+}) extends StatefulWidget {
   @override
   State<_SpringItem> createState() => _SpringItemState();
 }
 
-class _SpringItemState() extends State<_SpringItem>
+class _SpringItemState()
+    extends State<_SpringItem>
     with SingleTickerProviderStateMixin {
   AnimationController? _animController;
   int _animTriggerId = 0;

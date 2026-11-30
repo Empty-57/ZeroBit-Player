@@ -3,15 +3,15 @@ import 'package:zerobit_player/core/theme/style_manager.dart';
 
 /// 仅提供 Hover 动画、点击事件与 Tooltip
 class const AppTappable({
-    super.key,
-    required final VoidCallback? onPressed,
-    required final Widget child,
-    final String? tooltip,
-    final BorderRadius borderRadius = AppRadius.xsAll,
-    final Color? background,
-    final Color? hoverBackground,
-    final BoxBorder? border,
-  }) extends StatefulWidget {
+  super.key,
+  required final VoidCallback? onPressed,
+  required final Widget child,
+  final String? tooltip,
+  final BorderRadius borderRadius = AppRadius.xsAll,
+  final Color? background,
+  final Color? hoverBackground,
+  final BoxBorder? border,
+}) extends StatefulWidget {
   @override
   State<AppTappable> createState() => _AppTappableState();
 }

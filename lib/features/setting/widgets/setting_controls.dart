@@ -10,10 +10,10 @@ import '../../../core/widgets/app_button/app_button.dart';
 
 /// 开关
 class const SettingSwitch({
-    super.key,
-    required final Signal<bool> value,
-    required final ValueChanged<bool> onChanged,
-  }) extends SignalWidget {
+  super.key,
+  required final Signal<bool> value,
+  required final ValueChanged<bool> onChanged,
+}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -29,11 +29,11 @@ class const SettingSwitch({
 
 /// 文字分段控件
 class const SettingSegmented({
-    super.key,
-    required final Map<int, String> options,
-    required final Signal<int> value,
-    required final ValueChanged<int> onChanged,
-  }) extends SignalWidget {
+  super.key,
+  required final Map<int, String> options,
+  required final Signal<int> value,
+  required final ValueChanged<int> onChanged,
+}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     return AppTextSegmented<int>(
@@ -46,17 +46,20 @@ class const SettingSegmented({
 
 /// 整数滑块 + 步进器 支持滚轮
 class const SettingIntSlider({
-    super.key,
-    required final Signal<int> value,
-    required final int min,
-    required final int max,
-    /// 值确定下来时调用
+  super.key,
+  required final Signal<int> value,
+  required final int min,
+  required final int max,
+
+  /// 值确定下来时调用
   required final ValueChanged<int> onCommit,
-    /// 显示值的格式化
+
+  /// 显示值的格式化
   final String Function(int)? formatter,
-    /// 拖动过程是否触发 [onCommit]
+
+  /// 拖动过程是否触发 [onCommit]
   final bool live = false,
-  }) extends SignalWidget {
+}) extends SignalWidget {
   void _adjust(int direction) {
     final next = (value.value + direction).clamp(min, max);
     if (next == value.value) return;
@@ -89,15 +92,15 @@ class const SettingIntSlider({
 
 /// 浮点数滑块 步长按 [divisions] 等分 ，功能同 [SettingIntSlider]
 class const SettingSlider({
-    super.key,
-    required final Signal<double> value,
-    required final double min,
-    required final double max,
-    required final ValueChanged<double> onCommit,
-    final int? divisions,
-    final String Function(double)? formatter,
-    final bool live = false,
-  }) extends SignalWidget {
+  super.key,
+  required final Signal<double> value,
+  required final double min,
+  required final double max,
+  required final ValueChanged<double> onCommit,
+  final int? divisions,
+  final String Function(double)? formatter,
+  final bool live = false,
+}) extends SignalWidget {
   /// 没有分段时按百分之一量程步进
   double get _step =>
       divisions != null ? (max - min) / divisions! : (max - min) / 100;
@@ -134,17 +137,17 @@ class const SettingSlider({
 
 /// 两种滑块共用的外壳
 class const _SliderShell({
-    required final String valueText,
-    required final double sliderValue,
-    required final double min,
-    required final double max,
-    required final int? divisions,
-    required final ValueChanged<double> onSliderChanged,
-    required final ValueChanged<double> onSliderCommit,
-    required final VoidCallback? onDecrease,
-    required final VoidCallback? onIncrease,
-    required final ValueChanged<int> onScroll,
-  }) extends StatelessWidget {
+  required final String valueText,
+  required final double sliderValue,
+  required final double min,
+  required final double max,
+  required final int? divisions,
+  required final ValueChanged<double> onSliderChanged,
+  required final ValueChanged<double> onSliderCommit,
+  required final VoidCallback? onDecrease,
+  required final VoidCallback? onIncrease,
+  required final ValueChanged<int> onScroll,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -212,10 +215,10 @@ class const _SliderShell({
 }
 
 class const _StepButton({
-    required final IconData icon,
-    required final String tooltip,
-    required final VoidCallback? onPressed,
-  }) extends StatelessWidget {
+  required final IconData icon,
+  required final String tooltip,
+  required final VoidCallback? onPressed,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
@@ -231,13 +234,14 @@ class const _StepButton({
 
 /// 设置页的操作按钮
 class const SettingActionButton({
-    super.key,
-    required final String label,
-    required final VoidCallback? onPressed,
-    final IconData? icon,
-    /// 自定义前置组件
+  super.key,
+  required final String label,
+  required final VoidCallback? onPressed,
+  final IconData? icon,
+
+  /// 自定义前置组件
   final Widget? leading,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.secondary(
@@ -256,12 +260,12 @@ class const SettingActionButton({
 
 /// 方形图标按钮
 class const SettingIconButton({
-    super.key,
-    required final IconData icon,
-    required final String tooltip,
-    required final VoidCallback? onPressed,
-    final bool danger = false,
-  }) extends StatelessWidget {
+  super.key,
+  required final IconData icon,
+  required final String tooltip,
+  required final VoidCallback? onPressed,
+  final bool danger = false,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.icon(
@@ -275,7 +279,8 @@ class const SettingIconButton({
 }
 
 /// 只读值展示
-class const SettingValueText({super.key, required final String text}) extends StatelessWidget {
+class const SettingValueText({super.key, required final String text})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

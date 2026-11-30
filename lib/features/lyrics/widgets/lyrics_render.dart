@@ -22,15 +22,15 @@ import '../../../core/widgets/nil.dart';
 import '../models/lyric_model.dart';
 
 class const _LyricsStyleData({
-    required final TextStyle lyricStyle,
-    required final TextStyle tsLyricStyle,
-    required final TextStyle romaLyricStyle,
-    required final TextStyle furiganaLyricStyle,
-    required final TextStyle interludeLyricStyle,
-    required final StrutStyle strutStyle,
-    required final Color hoverColor,
-    required final Color? mixColor,
-  });
+  required final TextStyle lyricStyle,
+  required final TextStyle tsLyricStyle,
+  required final TextStyle romaLyricStyle,
+  required final TextStyle furiganaLyricStyle,
+  required final TextStyle interludeLyricStyle,
+  required final StrutStyle strutStyle,
+  required final Color hoverColor,
+  required final Color? mixColor,
+});
 
 class _LyricsStyle() {
   final _styles = computed(_createStyles);
@@ -136,9 +136,8 @@ class _LyricsRenderState() extends State<LyricsRender> {
         child: Stack(
           children: [
             ScrollConfiguration(
-              behavior: ScrollConfiguration.of(
-                context,
-              ).copyWith(scrollbars: false),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: false),
               child: SignalBuilder(
                 // 只订阅歌词和影响排版的设置，颜色由每行独立订阅。
                 dependencies: [
@@ -329,7 +328,8 @@ class _LyricsRenderState() extends State<LyricsRender> {
   }
 }
 
-class const _NoLyricsPlaceholder({required final _LyricsStyle stylePackage}) extends StatelessWidget {
+class const _NoLyricsPlaceholder({required final _LyricsStyle stylePackage})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -353,26 +353,26 @@ class const _NoLyricsPlaceholder({required final _LyricsStyle stylePackage}) ext
 
 /// 独立的歌词行组件
 class const _StaggeredLyricItem({
-    super.key,
-    required final int index,
-    required final LyricController lyricController,
-    required final String lrcType,
-    required final dynamic lineText,
-    required final List<WordEntry>? furiganaWords,
-    required final String translateText,
-    required final String romaText,
-    required final double startTime,
-    required final _LyricsStyle stylePackage,
-    required final int lrcAlignment,
-    required final EdgeInsets lrcPadding,
-    required final TextAlign textAlign,
-    required final bool showTranslate,
-    required final bool showRoma,
-    required final bool useSpringScroll,
-    required final bool useBlur,
-    required final void Function(double) onClick,
-    required final bool showKana,
-  }) extends StatelessWidget {
+  super.key,
+  required final int index,
+  required final LyricController lyricController,
+  required final String lrcType,
+  required final dynamic lineText,
+  required final List<WordEntry>? furiganaWords,
+  required final String translateText,
+  required final String romaText,
+  required final double startTime,
+  required final _LyricsStyle stylePackage,
+  required final int lrcAlignment,
+  required final EdgeInsets lrcPadding,
+  required final TextAlign textAlign,
+  required final bool showTranslate,
+  required final bool showRoma,
+  required final bool useSpringScroll,
+  required final bool useBlur,
+  required final void Function(double) onClick,
+  required final bool showKana,
+}) extends StatelessWidget {
   Widget _createAnimatedScaleWidget({
     required Widget child,
     required bool isCurrent,
@@ -529,11 +529,11 @@ class const _StaggeredLyricItem({
 }
 
 class const _LyricLineContainer({
-    required final VoidCallback onTap,
-    required final EdgeInsets padding,
-    required final Color hoverColor,
-    required final Widget child,
-  }) extends StatelessWidget {
+  required final VoidCallback onTap,
+  required final EdgeInsets padding,
+  required final Color hoverColor,
+  required final Widget child,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HoverBuilder(

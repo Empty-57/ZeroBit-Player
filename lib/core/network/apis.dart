@@ -31,8 +31,7 @@ final _dio = Dio(
     connectTimeout: _defaultConnectTimeout,
     receiveTimeout: _defaultReceiveTimeout,
     headers: {
-      'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
       'Connection': 'keep-alive',
     },
   ),
@@ -44,8 +43,7 @@ final _qmDio = Dio(
     receiveTimeout: _defaultReceiveTimeout,
     headers: {
       "Host": "u.y.qq.com",
-      'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36',
       'Connection': 'keep-alive',
       "Content-Type": "text/plain; charset=utf-8",
     },

@@ -133,7 +133,8 @@ class const _RefreshButton() extends StatefulWidget {
   State<_RefreshButton> createState() => _RefreshButtonState();
 }
 
-class _RefreshButtonState() extends State<_RefreshButton>
+class _RefreshButtonState()
+    extends State<_RefreshButton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _spin = AnimationController(
     vsync: this,

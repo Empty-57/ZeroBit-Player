@@ -14,15 +14,15 @@ const LinearGradient _fadeGradient = LinearGradient(
 final GradientShaderCache _fadeShaderCache = GradientShaderCache(maxSize: 16);
 
 class const ScrollText({
-    super.key,
-    required final String text,
-    required final TextStyle style,
-    final Duration delayBefore = const Duration(milliseconds: 500),
-    final Duration pauseBetween = const Duration(milliseconds: 1000),
-    final double velocity = 50.0,
-    final TextAlign textAlign = TextAlign.left,
-    required final StrutStyle strutStyle,
-  }) extends StatefulWidget {
+  super.key,
+  required final String text,
+  required final TextStyle style,
+  final Duration delayBefore = const Duration(milliseconds: 500),
+  final Duration pauseBetween = const Duration(milliseconds: 1000),
+  final double velocity = 50.0,
+  final TextAlign textAlign = TextAlign.left,
+  required final StrutStyle strutStyle,
+}) extends StatefulWidget {
   @override
   State<ScrollText> createState() => ScrollTextState();
 }

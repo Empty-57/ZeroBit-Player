@@ -18,7 +18,8 @@ final AudioController _audio = AudioController.instance;
 final UserPlayListController _playList = UserPlayListController.instance;
 
 /// 头部操作栏
-class const AudioActionBar({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
+class const AudioActionBar({super.key, required final AudioListViewArgs args})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -48,19 +49,22 @@ class const AudioActionBar({super.key, required final AudioListViewArgs args}) e
 
 /// 操作栏的次要按钮
 class const _ActionButton({
-    final IconData? icon,
-    final String? label,
-    final String? tooltip,
-    required final VoidCallback? onTap,
-    final double width = AudioListViewSpec.actionSquare,
-    /// 覆盖前景色
+  final IconData? icon,
+  final String? label,
+  final String? tooltip,
+  required final VoidCallback? onTap,
+  final double width = AudioListViewSpec.actionSquare,
+
+  /// 覆盖前景色
   final Color? contentColor,
-    /// 自定义内容
+
+  /// 自定义内容
   final Widget? child,
-    /// 是否位于 [_ActionGroup]
+
+  /// 是否位于 [_ActionGroup]
   final bool inGroup = false,
-    final AppButtonSize size = .large,
-  }) extends StatelessWidget {
+  final AppButtonSize size = .large,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final btn = inGroup ? AppButton.ghost : AppButton.secondary;
@@ -83,7 +87,8 @@ class const _ActionButton({
 }
 
 /// 按钮组
-class const _ActionGroup({required final List<Widget> children}) extends StatelessWidget {
+class const _ActionGroup({required final List<Widget> children})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -112,7 +117,8 @@ class const _ActionGroup({required final List<Widget> children}) extends Statele
 }
 
 /// 普通态
-class const _NormalActions({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
+class const _NormalActions({super.key, required final AudioListViewArgs args})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -163,7 +169,10 @@ class const _NormalActions({super.key, required final AudioListViewArgs args}) e
 }
 
 /// 多选态
-class const _MultiSelectActions({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
+class const _MultiSelectActions({
+  super.key,
+  required final AudioListViewArgs args,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -217,7 +226,10 @@ class const _MultiSelectActions({super.key, required final AudioListViewArgs arg
   }
 }
 
-class const _MultiSelectToggle({required final AudioListViewArgs args, final bool inGroup = false}) extends StatelessWidget {
+class const _MultiSelectToggle({
+  required final AudioListViewArgs args,
+  final bool inGroup = false,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -240,7 +252,8 @@ class const _MultiSelectToggle({required final AudioListViewArgs args, final boo
 }
 
 /// 排序选择
-class const _SortButton({required final AudioListViewArgs args}) extends StatefulWidget {
+class const _SortButton({required final AudioListViewArgs args})
+    extends StatefulWidget {
   @override
   State<_SortButton> createState() => _SortButtonState();
 }
@@ -359,7 +372,8 @@ class _SortButtonState() extends State<_SortButton> {
 }
 
 /// 批量添加到歌单
-class const _AddToPlaylistButton({required final AudioListViewArgs args}) extends StatefulWidget {
+class const _AddToPlaylistButton({required final AudioListViewArgs args})
+    extends StatefulWidget {
   @override
   State<_AddToPlaylistButton> createState() => _AddToPlaylistButtonState();
 }

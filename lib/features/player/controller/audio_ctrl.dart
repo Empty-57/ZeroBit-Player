@@ -32,7 +32,12 @@ import '../../lyrics/parsers/get_lyrics.dart';
 import '../../lyrics/parsers/parse_lyrics.dart';
 import '../../lyrics/parsers/save_lyric.dart';
 
-enum AudioState() { stop, playing, pause, ended }
+enum AudioState() {
+  stop,
+  playing,
+  pause,
+  ended,
+}
 
 Future<List<int>> _quantizeCover(Uint8List rgbaBytes) async {
   final pixelCount = rgbaBytes.length >> 2;
@@ -141,15 +146,15 @@ class AudioController._() {
   DesktopLyricsSettingController get _desktopLyricsSettingController =>
       DesktopLyricsSettingController.instance;
 
-  late final void Function(double pos) throttledSeek =
-      ((double pos) => audioSetPositon(pos: pos)).throttleArgs(ms: 500);
+  late final void Function(double pos) throttledSeek = ((
+    double pos,
+  ) => audioSetPositon(pos: pos)).throttleArgs(ms: 500);
   late final VoidCallback audioToPreviousThrottled = audioToPrevious.throttle();
   late final VoidCallback audioToNextThrottled = audioToNext.throttle();
   late final VoidCallback audioToggleThrottled = audioToggle.throttle(ms: 300);
-  late final void Function(MusicCache) audioPlayThrottled =
-      ((MusicCache metadata) => audioPlay(
-        metadata: metadata,
-      )).throttleArgs(ms: 300);
+  late final void Function(MusicCache) audioPlayThrottled = ((
+    MusicCache metadata,
+  ) => audioPlay(metadata: metadata)).throttleArgs(ms: 300);
 
   EffectCleanup? _metadataCleanup;
 

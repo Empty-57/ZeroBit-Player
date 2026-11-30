@@ -6,17 +6,17 @@ import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart'
 import 'package:zerobit_player/features/lyrics/widgets/progress_shader_mask.dart';
 
 class const HighlightedWord({
-    super.key,
-    required final String text,
-    required final ValueListenable<double> progressListenable,
-    required final TextStyle style,
-    required final StrutStyle strutStyle,
-    required final List<Color> gradientColors,
-    required final double duration,
-    required final double ripplesScaleMax,
-    required final double glowAlphaMax,
-    required final double translateGradientScale,
-  }) extends StatefulWidget {
+  super.key,
+  required final String text,
+  required final ValueListenable<double> progressListenable,
+  required final TextStyle style,
+  required final StrutStyle strutStyle,
+  required final List<Color> gradientColors,
+  required final double duration,
+  required final double ripplesScaleMax,
+  required final double glowAlphaMax,
+  required final double translateGradientScale,
+}) extends StatefulWidget {
   @override
   State<HighlightedWord> createState() => HighlightedWordState();
 }

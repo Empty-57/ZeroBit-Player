@@ -142,16 +142,15 @@ const double pixelFactor = 0.7;
 
 /// 柱状频谱图
 class const SpectrogramWidget({
-    super.key,
-    required final LinearGradient gradient,
-    required final double length,
-    required final double barWidth,
-    required final double paddingWidth,
-    final bool isPixelStyle = false,
-  }) extends StatefulWidget {
+  super.key,
+  required final LinearGradient gradient,
+  required final double length,
+  required final double barWidth,
+  required final double paddingWidth,
+  final bool isPixelStyle = false,
+}) extends StatefulWidget {
   final double pixelBlockHeight = barWidth * pixelFactor;
   final double pixelBlockGap = barWidth * 0.25;
-
 
   @override
   State<SpectrogramWidget> createState() => SpectrogramWidgetState();
@@ -246,17 +245,17 @@ class SpectrogramWidgetState() extends State<SpectrogramWidget> {
 }
 
 class _SpectrogramPainter({
-    required Signal<double> frame,
-    required final _SpectrumFeed feed,
-    required final Float32List points,
-    required final ui.Shader shader,
-    required final int length,
-    required final double barWidth,
-    required final double paddingWidth,
-    required final bool isPixelStyle,
-    required final double pixelBlockHeight,
-    required final double pixelBlockGap,
-  }) extends SignalCustomPainter {
+  required Signal<double> frame,
+  required final _SpectrumFeed feed,
+  required final Float32List points,
+  required final ui.Shader shader,
+  required final int length,
+  required final double barWidth,
+  required final double paddingWidth,
+  required final bool isPixelStyle,
+  required final double pixelBlockHeight,
+  required final double pixelBlockGap,
+}) extends SignalCustomPainter {
   this : super(signals: [frame]);
 
   final Paint _paint = Paint()
@@ -353,12 +352,12 @@ const double _waveGlowSigma = 4.0;
 /// 波形图
 // TODO: Memory Leak
 class const WaveSpectrogramWidget({
-    super.key,
-    required final double length,
-    required final double width,
-    final bool isFill = false,
-    required final Color color,
-  }) extends StatefulWidget {
+  super.key,
+  required final double length,
+  required final double width,
+  final bool isFill = false,
+  required final Color color,
+}) extends StatefulWidget {
   @override
   State<WaveSpectrogramWidget> createState() => _WaveSpectrogramWidgetState();
 }

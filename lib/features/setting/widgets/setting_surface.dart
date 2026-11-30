@@ -5,12 +5,13 @@ import 'package:zerobit_player/features/setting/widgets/setting_constant.dart';
 
 /// 一个设置行：左侧标题与说明，右侧控件。
 class const SettingRow({
-    super.key,
-    required final String label,
-    required final Widget control,
-    /// 补充说明
+  super.key,
+  required final String label,
+  required final Widget control,
+
+  /// 补充说明
   final String? description,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -53,7 +54,11 @@ class const SettingRow({
 }
 
 /// 一组设置项：组标题 + 一张卡片，卡片内各行以分隔线隔开
-class const SettingGroup({super.key, required final String title, required final List<Widget> children}) extends StatelessWidget {
+class const SettingGroup({
+  super.key,
+  required final String title,
+  required final List<Widget> children,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -101,7 +106,8 @@ class const SettingGroup({super.key, required final String title, required final
 }
 
 /// Tab 内容的滚动容器
-class const SettingTabBody({super.key, required final List<Widget> groups}) extends StatelessWidget {
+class const SettingTabBody({super.key, required final List<Widget> groups})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(

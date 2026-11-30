@@ -98,12 +98,12 @@ class const LibraryOverview({super.key}) extends StatelessWidget {
 }
 
 class const _OverviewTile({
-    required final String value,
-    required final String label,
-    required final IconData icon,
-    required final TextStyle valueStyle,
-    required final TextStyle labelStyle,
-  }) extends StatelessWidget {
+  required final String value,
+  required final String label,
+  required final IconData icon,
+  required final TextStyle valueStyle,
+  required final TextStyle labelStyle,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

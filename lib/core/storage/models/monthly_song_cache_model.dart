@@ -5,19 +5,24 @@ import '../../utils/func_extension.dart';
 /// key 为 `$monthKey|$path.hashHex`，所以按月查询只需过滤 key 前缀，
 /// 不必把全部历史载入内存。用于统计本月最常听的歌与艺术家。
 class const MonthlySongCache({
-    /// 月份键，格式 `yyyy-MM`（本地时区）
+  /// 月份键，格式 `yyyy-MM`（本地时区）
   required final String monthKey,
-    /// 歌曲路径，同时作为关联曲库元数据的外键
+
+  /// 歌曲路径，同时作为关联曲库元数据的外键
   required final String path,
-    /// 歌曲标题，曲库中已删除该文件时作为兜底显示
+
+  /// 歌曲标题，曲库中已删除该文件时作为兜底显示
   required final String title,
-    /// 原始艺术家字段
+
+  /// 原始艺术家字段
   required final String artist,
-    /// 本月该曲播放次数
+
+  /// 本月该曲播放次数
   required final int playedCount,
-    /// 本月该曲播放时长（秒）
+
+  /// 本月该曲播放时长（秒）
   required final double playedTime,
-  }) {
+}) {
   /// 拼出存储用的复合 key
   static String buildKey({required String monthKey, required String path}) =>
       '$monthKey|${path.hashHex}';

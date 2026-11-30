@@ -10,7 +10,8 @@ import '../../navigation/side_bar.dart';
 import '../../navigation/side_bar_constant.dart';
 import '../../setting/controller/setting_ctrl.dart';
 
-class const HomePage({super.key, required final Widget child}) extends StatefulWidget {
+class const HomePage({super.key, required final Widget child})
+    extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _HomePageState();
 }

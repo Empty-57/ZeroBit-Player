@@ -9,12 +9,12 @@ import '../utils/details_ctrl_mixin.dart';
 import 'app_button/app_button.dart';
 
 class const FloatingButton({
-    super.key,
-    required final ScrollController scrollControllerList,
-    required final ScrollController scrollControllerGrid,
-    required final DetailsPageControllerBase controller,
-    required final int gridColumns,
-  }) extends StatefulWidget {
+  super.key,
+  required final ScrollController scrollControllerList,
+  required final ScrollController scrollControllerGrid,
+  required final DetailsPageControllerBase controller,
+  required final int gridColumns,
+}) extends StatefulWidget {
   @override
   State<FloatingButton> createState() => _FloatingButtonState();
 }
@@ -145,12 +145,13 @@ class _FloatingButtonState() extends State<FloatingButton> {
 }
 
 class const _FloatingBtn({
-    required final String tooltip,
-    required final IconData icon,
-    final VoidCallback? onPressed,
-    /// 用主色前景
+  required final String tooltip,
+  required final IconData icon,
+  final VoidCallback? onPressed,
+
+  /// 用主色前景
   final bool emphasize = false,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.icon(

@@ -152,7 +152,10 @@ class const _FolderManagerDialog() extends StatelessWidget {
   }
 }
 
-class const _FolderRow({required final String path, required final VoidCallback onRemove}) extends StatelessWidget {
+class const _FolderRow({
+  required final String path,
+  required final VoidCallback onRemove,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -190,11 +193,11 @@ class const _FolderRow({required final String path, required final VoidCallback 
 
 /// 颜色字段
 class const SettingColorField({
-    super.key,
-    required final Signal<int> color,
-    required final ValueChanged<int> onChanged,
-    final bool enableAlpha = false,
-  }) extends SignalWidget {
+  super.key,
+  required final Signal<int> color,
+  required final ValueChanged<int> onChanged,
+  final bool enableAlpha = false,
+}) extends SignalWidget {
   static String _formatHex(int value) {
     final rgb = (value & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
     return '#${rgb.toUpperCase()}';
@@ -255,9 +258,9 @@ class const SettingColorField({
 }
 
 class const _ColorPickerDialog({
-    required final int initialColor,
-    required final bool enableAlpha,
-  }) extends StatefulWidget {
+  required final int initialColor,
+  required final bool enableAlpha,
+}) extends StatefulWidget {
   @override
   State<_ColorPickerDialog> createState() => _ColorPickerDialogState();
 }
@@ -322,10 +325,10 @@ class _ColorPickerDialogState() extends State<_ColorPickerDialog> {
 
 /// 字体字段
 class const SettingFontField({
-    super.key,
-    required final Signal<String> fontFamily,
-    required final ValueChanged<String> onChanged,
-  }) extends SignalWidget {
+  super.key,
+  required final Signal<String> fontFamily,
+  required final ValueChanged<String> onChanged,
+}) extends SignalWidget {
   Future<void> _pick(BuildContext context, String current) async {
     final picked = await showDialog<String>(
       barrierDismissible: true,
@@ -347,7 +350,8 @@ class const SettingFontField({
   }
 }
 
-class const _FontPickerDialog({required final String currentFont}) extends StatefulWidget {
+class const _FontPickerDialog({required final String currentFont})
+    extends StatefulWidget {
   @override
   State<_FontPickerDialog> createState() => _FontPickerDialogState();
 }
@@ -444,10 +448,10 @@ class _FontPickerDialogState() extends State<_FontPickerDialog> {
 }
 
 class const _FontRow({
-    required final String font,
-    required final bool isCurrent,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final String font,
+  required final bool isCurrent,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -496,12 +500,13 @@ List<String> _hotKeyParts(HotKey hotKey) => [
 
 /// 快捷键字段
 class const SettingHotkeyField({
-    super.key,
-    required final Signal<HotKey> hotKey,
-    /// 冲突检测用的偏好键
+  super.key,
+  required final Signal<HotKey> hotKey,
+
+  /// 冲突检测用的偏好键
   required final String prefKey,
-    required final void Function(HotKey) onRecorded,
-  }) extends StatelessWidget {
+  required final void Function(HotKey) onRecorded,
+}) extends StatelessWidget {
   Future<void> _record(BuildContext context) async {
     final previous = hotKey.value;
 
@@ -549,7 +554,8 @@ class const SettingHotkeyField({
 }
 
 /// 键帽组
-class const _HotkeyCaps({required final List<String> parts}) extends StatelessWidget {
+class const _HotkeyCaps({required final List<String> parts})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -598,7 +604,8 @@ class const _HotkeyCaps({required final List<String> parts}) extends StatelessWi
   }
 }
 
-class const _HotkeyRecorderDialog({required final Signal<HotKey> hotKey}) extends StatelessWidget {
+class const _HotkeyRecorderDialog({required final Signal<HotKey> hotKey})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppDialog(

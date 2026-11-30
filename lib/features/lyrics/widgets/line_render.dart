@@ -11,17 +11,17 @@ import 'package:zerobit_player/features/lyrics/widgets/word_render.dart';
 import '../models/lyric_model.dart';
 
 class const LrcLyricWidget({
-    super.key,
-    required final String text,
-    required final TextStyle style,
-    required final bool isCurrent,
-    required final TextAlign textAlign,
-    final double highLightAlpha = LyricConstants.highLightAlpha,
-    final int blurSigma = 0,
-    final List<WordEntry>? furiganaWords,
-    final TextStyle? furiganaLyricStyle,
-    required final bool showKana,
-  }) extends StatelessWidget {
+  super.key,
+  required final String text,
+  required final TextStyle style,
+  required final bool isCurrent,
+  required final TextAlign textAlign,
+  final double highLightAlpha = LyricConstants.highLightAlpha,
+  final int blurSigma = 0,
+  final List<WordEntry>? furiganaWords,
+  final TextStyle? furiganaLyricStyle,
+  required final bool showKana,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedDefaultTextStyle(
@@ -126,15 +126,15 @@ enum _WordPhase() {
 
 /// 渲染单个音节
 class const _WordSpan({
-    required final WordEntry entry,
-    required final int wordIndex,
-    required final _WordPhase phase,
-    required final List<Color> gradientColors,
-    required final TextStyle style,
-    required final StrutStyle strutStyle,
-    required final int blurSigma,
-    required final ValueListenable<double> wordProgress,
-  }) extends StatelessWidget {
+  required final WordEntry entry,
+  required final int wordIndex,
+  required final _WordPhase phase,
+  required final List<Color> gradientColors,
+  required final TextStyle style,
+  required final StrutStyle strutStyle,
+  required final int blurSigma,
+  required final ValueListenable<double> wordProgress,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (phase) {
@@ -232,18 +232,18 @@ class const _WordSpan({
 }
 
 class const KaraOkLyricWidget({
-    super.key,
-    required final List<WordEntry> text,
-    required final TextStyle style,
-    required final bool isCurrentLine,
-    required final int lrcAlignment,
-    required final LyricController lyricController,
-    required final StrutStyle strutStyle,
-    required final bool isPrevLine,
-    required final int blurSigma,
-    required final TextStyle furiganaLyricStyle,
-    required final bool showKana,
-  }) extends StatelessWidget {
+  super.key,
+  required final List<WordEntry> text,
+  required final TextStyle style,
+  required final bool isCurrentLine,
+  required final int lrcAlignment,
+  required final LyricController lyricController,
+  required final StrutStyle strutStyle,
+  required final bool isPrevLine,
+  required final int blurSigma,
+  required final TextStyle furiganaLyricStyle,
+  required final bool showKana,
+}) extends StatelessWidget {
   /// 构建静态行（非当前行且非上一行）
   Widget _buildStaticLine() {
     return _buildLine((wordIndex, entry) {
@@ -319,16 +319,17 @@ class const KaraOkLyricWidget({
 }
 
 class const _SyllableFloatWidget({
-    required final bool isFloating,
-    required final double duration,
-    required final double delay,
-    required final Widget child,
-  }) extends StatefulWidget {
+  required final bool isFloating,
+  required final double duration,
+  required final double delay,
+  required final Widget child,
+}) extends StatefulWidget {
   @override
   State<_SyllableFloatWidget> createState() => _SyllableFloatWidgetState();
 }
 
-class _SyllableFloatWidgetState() extends State<_SyllableFloatWidget>
+class _SyllableFloatWidgetState()
+    extends State<_SyllableFloatWidget>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   Timer? _timer;

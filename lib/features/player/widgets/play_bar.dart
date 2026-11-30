@@ -163,9 +163,8 @@ class const _ProgressFill() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fgPaint = Paint()
-      ..color = Theme.of(context).colorScheme.secondaryContainer.withValues(
-        alpha: PlayBarSpec.progressAlpha,
-      )
+      ..color = Theme.of(context).colorScheme.secondaryContainer
+          .withValues(alpha: PlayBarSpec.progressAlpha)
       ..style = PaintingStyle.fill;
 
     return RepaintBoundary(
@@ -180,7 +179,10 @@ class const _ProgressFill() extends StatelessWidget {
   }
 }
 
-class const _ProgressPainter({required final double progress, required final Paint fgPaint}) extends CustomPainter {
+class const _ProgressPainter({
+  required final double progress,
+  required final Paint fgPaint,
+}) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (progress <= 0) return;
@@ -198,7 +200,8 @@ class const _ProgressPainter({required final double progress, required final Pai
 }
 
 /// 封面与曲目信息
-class const _CoverAndInfo({required final bool hovered}) extends StatelessWidget {
+class const _CoverAndInfo({required final bool hovered})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -264,10 +267,10 @@ class const _CoverAndInfo({required final bool hovered}) extends StatelessWidget
 
 /// 一行曲目信息。静止时截断，悬停时滚动
 class const _InfoLine({
-    required final String text,
-    required final TextStyle style,
-    required final bool scrolling,
-  }) extends StatelessWidget {
+  required final String text,
+  required final TextStyle style,
+  required final bool scrolling,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strutStyle = StrutStyle(
@@ -299,7 +302,10 @@ class const _InfoLine({
 }
 
 /// 悬停才出现的控制键
-class const _HoverControls({required final AudioCtrlWidget audioCtrl, required final bool hovered}) extends StatelessWidget {
+class const _HoverControls({
+  required final AudioCtrlWidget audioCtrl,
+  required final bool hovered,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedOpacity(
@@ -329,9 +335,8 @@ class const _TimeDisplay() extends StatelessWidget {
     final controller = AudioController.instance;
     final style = context.createTextStyle(
       size: AppFontSize.sm,
-      color: Theme.of(
-        context,
-      ).colorScheme.primary.withValues(alpha: AppAlpha.textTertiary),
+      color: Theme.of(context).colorScheme.primary
+          .withValues(alpha: AppAlpha.textTertiary),
       tabularFigures: true,
     );
 

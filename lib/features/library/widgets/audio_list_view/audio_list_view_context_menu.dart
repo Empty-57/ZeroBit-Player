@@ -40,11 +40,11 @@ class MusicContextMenuController() {
 ///
 /// 位置由 [_MenuPositionDelegate] 算出
 class const MusicContextMenuOverlay({
-    super.key,
-    required final MusicContextMenuController controller,
-    required final String userKey,
-    required final bool showRemove,
-  }) extends StatelessWidget {
+  super.key,
+  required final MusicContextMenuController controller,
+  required final String userKey,
+  required final bool showRemove,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final metadata = controller.metadata;
@@ -236,7 +236,8 @@ class const MusicContextMenuOverlay({
 }
 
 /// 把菜单摆进可视区域内
-class const _MenuPositionDelegate({required final Offset cursor}) extends SingleChildLayoutDelegate {
+class const _MenuPositionDelegate({required final Offset cursor})
+    extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
       constraints.loosen();
@@ -269,14 +270,15 @@ class const _MenuPositionDelegate({required final Offset cursor}) extends Single
 
 /// 普通菜单项
 class const _MenuAction({
-    required final MenuController menuController,
-    required final IconData icon,
-    required final String label,
-    required final VoidCallback onTap,
-    final String? tooltip,
-    /// 危险动作
+  required final MenuController menuController,
+  required final IconData icon,
+  required final String label,
+  required final VoidCallback onTap,
+  final String? tooltip,
+
+  /// 危险动作
   final bool danger = false,
-  }) extends StatelessWidget {
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.ghost(
@@ -302,21 +304,23 @@ class const _MenuDivider() extends StatelessWidget {
     return Divider(
       height: AppSize.hairline,
       thickness: AppSize.hairline,
-      color: Theme.of(
-        context,
-      ).colorScheme.outlineVariant.withValues(alpha: AppAlpha.borderStrong),
+      color: Theme.of(context).colorScheme.outlineVariant
+          .withValues(alpha: AppAlpha.borderStrong),
     );
   }
 }
 
-class const _SubmenuEntry({required final String label, required final VoidCallback onTap});
+class const _SubmenuEntry({
+  required final String label,
+  required final VoidCallback onTap,
+});
 
 /// 带子菜单的项
 class const _MenuSubmenu({
-    required final IconData icon,
-    required final String label,
-    required final List<_SubmenuEntry> entries,
-  }) extends StatelessWidget {
+  required final IconData icon,
+  required final String label,
+  required final List<_SubmenuEntry> entries,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final noSplash = ButtonStyle(

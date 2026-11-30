@@ -23,16 +23,16 @@ const _playModeIcons = [
 const double _iconSize = 22;
 
 class const GenIconBtn({
-    super.key,
-    required final String tooltip,
-    required final IconData icon,
-    required final double size,
-    final Color? color,
-    final Color backgroundColor = Colors.transparent,
-    final double iconSize = _iconSize,
-    required final VoidCallback? fn,
-    final double? verticalOffset,
-  }) extends StatelessWidget {
+  super.key,
+  required final String tooltip,
+  required final IconData icon,
+  required final double size,
+  final Color? color,
+  final Color backgroundColor = Colors.transparent,
+  final double iconSize = _iconSize,
+  required final VoidCallback? fn,
+  final double? verticalOffset,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
@@ -60,7 +60,8 @@ class const GenIconBtn({
   }
 }
 
-class const _SeekSlideWidget({required final AudioController audioController}) extends StatefulWidget {
+class const _SeekSlideWidget({required final AudioController audioController})
+    extends StatefulWidget {
   @override
   State<_SeekSlideWidget> createState() => _SeekSlideWidgetState();
 }
@@ -134,7 +135,11 @@ class _SeekSlideWidgetState() extends State<_SeekSlideWidget> {
   }
 }
 
-class AudioCtrlWidget({required final double size, required final BuildContext context, final Color? color}) {
+class AudioCtrlWidget({
+  required final double size,
+  required final BuildContext context,
+  final Color? color,
+}) {
   Widget get volumeSet => _VolumeSetBtn(size: size, color: color);
 
   Widget get skipBack => _SkipBackBtn(size: size, color: color);
@@ -151,7 +156,8 @@ class AudioCtrlWidget({required final double size, required final BuildContext c
   Widget get equalizerSet => _EqualizerBtn(size: size, color: color);
 }
 
-class const _VolumeSetBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _VolumeSetBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -169,9 +175,8 @@ class const _VolumeSetBtn({required final double size, final Color? color}) exte
                 (settingController.volume.value * 100).round().toString(),
                 style: ctx.createTextStyle(
                   size: AppFontSize.md,
-                  color: Theme.of(
-                    ctx,
-                  ).colorScheme.primary.withValues(alpha: 0.6),
+                  color: Theme.of(ctx).colorScheme.primary
+                      .withValues(alpha: 0.6),
                 ),
               ),
               RotatedBox(
@@ -234,7 +239,8 @@ class const _VolumeSetBtn({required final double size, final Color? color}) exte
   }
 }
 
-class const _SkipBackBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _SkipBackBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -248,7 +254,8 @@ class const _SkipBackBtn({required final double size, final Color? color}) exten
   }
 }
 
-class const _PlayToggleBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _PlayToggleBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -310,7 +317,8 @@ class const _PlayToggleBtn({required final double size, final Color? color}) ext
   }
 }
 
-class const _SkipForwardBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _SkipForwardBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -324,7 +332,8 @@ class const _SkipForwardBtn({required final double size, final Color? color}) ex
   }
 }
 
-class const _PlayModeBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _PlayModeBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;
@@ -344,7 +353,8 @@ class const _PlayModeBtn({required final double size, final Color? color}) exten
   }
 }
 
-class const _EqualizerBtn({required final double size, final Color? color}) extends StatelessWidget {
+class const _EqualizerBtn({required final double size, final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SettingController settingController = SettingController.instance;

@@ -13,19 +13,19 @@ import '../../../core/widgets/app_text_field.dart';
 
 /// 可复用的播放队列
 class const PlayQueueMenuAnchor({
-    super.key,
-    required final TextStyle titleStyle,
-    required final TextStyle highLightTitleStyle,
-    required final TextStyle subStyle,
-    required final TextStyle highLightSubStyle,
-    final Color? iconColor,
-    final double iconSize = PlayPageConstant.ctrlBtnMinSize,
-    final double itemHeight = 56.0,
-    final double? menuWidth,
-    final double? menuHeight,
-    required final Widget Function(MenuController) builder,
-    final AlignmentGeometry alignment = .topRight,
-  }) extends StatefulWidget {
+  super.key,
+  required final TextStyle titleStyle,
+  required final TextStyle highLightTitleStyle,
+  required final TextStyle subStyle,
+  required final TextStyle highLightSubStyle,
+  final Color? iconColor,
+  final double iconSize = PlayPageConstant.ctrlBtnMinSize,
+  final double itemHeight = 56.0,
+  final double? menuWidth,
+  final double? menuHeight,
+  required final Widget Function(MenuController) builder,
+  final AlignmentGeometry alignment = .topRight,
+}) extends StatefulWidget {
   @override
   State<PlayQueueMenuAnchor> createState() => _PlayQueueMenuAnchorState();
 }
@@ -216,14 +216,14 @@ class _PlayQueueMenuAnchorState() extends State<PlayQueueMenuAnchor> {
 }
 
 class const _PlayQueueItem({
-    required final MusicCache item,
-    required final double itemHeight,
-    required final TextStyle titleStyle,
-    required final TextStyle highLightTitleStyle,
-    required final TextStyle subStyle,
-    required final TextStyle highLightSubStyle,
-    required final VoidCallback playThrottle,
-  }) extends StatelessWidget {
+  required final MusicCache item,
+  required final double itemHeight,
+  required final TextStyle titleStyle,
+  required final TextStyle highLightTitleStyle,
+  required final TextStyle subStyle,
+  required final TextStyle highLightSubStyle,
+  required final VoidCallback playThrottle,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;

@@ -1,4 +1,3 @@
-
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,10 +34,10 @@ final Tween<Offset> _playPageSlideTween = Tween<Offset>(
 );
 
 class const _DiagonalSlide({
-    required final Animation<double> animation,
-    required final Animation<double> secondaryAnimation,
-    required final Widget child,
-  }) extends StatefulWidget {
+  required final Animation<double> animation,
+  required final Animation<double> secondaryAnimation,
+  required final Widget child,
+}) extends StatefulWidget {
   @override
   State<_DiagonalSlide> createState() => _DiagonalSlideState();
 }
@@ -170,7 +169,9 @@ CustomTransitionPage<void> _buildPlayPage({
   );
 }
 
-class _NestedObserver({required final void Function(String? routeName) onRouteChanged}) extends NavigatorObserver {
+class _NestedObserver({
+  required final void Function(String? routeName) onRouteChanged,
+}) extends NavigatorObserver {
   String? _getName(Route<dynamic>? route) {
     final args = route?.settings.arguments as Map<String, dynamic>? ?? {};
     String? name;

@@ -10,10 +10,10 @@ import '../../../core/widgets/app_interaction_widget.dart';
 import '../../../core/widgets/get_snack_bar.dart';
 
 class const MetadataDetailSide({
-    super.key,
-    required final MusicCache metadata,
-    required final Color mixColor,
-  }) extends StatelessWidget {
+  super.key,
+  required final MusicCache metadata,
+  required final Color mixColor,
+}) extends StatelessWidget {
   String _formatSampleRate(int? sampleRate) {
     if (sampleRate == null) return "UNKNOWN";
     if (sampleRate >= 1000) {

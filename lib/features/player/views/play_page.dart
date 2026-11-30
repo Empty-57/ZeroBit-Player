@@ -74,10 +74,10 @@ class const _LyricsSide() extends StatelessWidget {
 }
 
 class const _ScrollTextWidget({
-    required final String text,
-    required final TextStyle style,
-    required final StrutStyle strutStyle,
-  }) extends StatelessWidget {
+  required final String text,
+  required final TextStyle style,
+  required final StrutStyle strutStyle,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScrollText(
@@ -92,10 +92,10 @@ class const _ScrollTextWidget({
 }
 
 class const _CoverSide({
-    required final double coverSize,
-    required final TextStyle titleStyle,
-    required final TextStyle subTitleStyle,
-  }) extends StatelessWidget {
+  required final double coverSize,
+  required final TextStyle titleStyle,
+  required final TextStyle subTitleStyle,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final audioController = AudioController.instance;

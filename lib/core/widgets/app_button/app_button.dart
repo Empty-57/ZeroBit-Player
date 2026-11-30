@@ -5,11 +5,11 @@ import 'app_button_style.dart';
 import 'app_tappable.dart';
 
 enum AppButtonSize({
-    required final double height,
-    required final double iconSize,
-    required final double fontSize,
-    required final double paddingH,
-  }) {
+  required final double height,
+  required final double iconSize,
+  required final double fontSize,
+  required final double paddingH,
+}) {
   /// 紧凑：步进器、行内小操作
   small(
     height: 28.0,
@@ -40,8 +40,7 @@ enum AppButtonSize({
     iconSize: AppIconSize.md,
     fontSize: AppFontSize.md,
     paddingH: AppSpacing.xl,
-  );
-
+  ),
 }
 
 /// 统一通用按钮组件

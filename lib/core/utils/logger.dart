@@ -8,11 +8,11 @@ import 'package:path_provider/path_provider.dart';
 const String logsDirectory = 'zerobit_logs';
 
 class RestrictionFileOutput({
-    required super.path,
-    super.maxFileSizeKB,
-    super.latestFileName,
-    super.fileNameFormatter,
-  }) extends AdvancedFileOutput {
+  required super.path,
+  super.maxFileSizeKB,
+  super.latestFileName,
+  super.fileNameFormatter,
+}) extends AdvancedFileOutput {
   static final RegExp _ansiRegex = RegExp(r'\x1B\[[0-?]*[ -/]*[@-~]');
 
   @override

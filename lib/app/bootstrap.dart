@@ -95,7 +95,9 @@ Future<void> initHive() async {
   _hiveSafeRegisterAdapter<MusicCache>(const MusicCacheAdapter());
   _hiveSafeRegisterAdapter<SettingCache>(const SettingCacheAdapter());
   _hiveSafeRegisterAdapter<UserPlayListCache>(const UserPlayListAdapter());
-  _hiveSafeRegisterAdapter<ScalableSettingCache>(const ScalableSettingAdapter());
+  _hiveSafeRegisterAdapter<ScalableSettingCache>(
+    const ScalableSettingAdapter(),
+  );
   _hiveSafeRegisterAdapter<StatisticsCache>(const StatisticsCacheAdapter());
   _hiveSafeRegisterAdapter<DailyStatCache>(const DailyStatCacheAdapter());
   _hiveSafeRegisterAdapter<MonthlySongCache>(const MonthlySongCacheAdapter());

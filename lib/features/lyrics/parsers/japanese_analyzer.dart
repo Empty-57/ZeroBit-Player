@@ -11,10 +11,10 @@ import 'package:zerobit_player/core/utils/logger.dart';
 ///
 /// `isPhraseStart`: 指示此单词是否是短语的开头
 class const JapanesePhoneticModel({
-    required final String text,
-    required final String yomi,
-    required final bool isPhraseStart,
-  }) {
+  required final String text,
+  required final String yomi,
+  required final bool isPhraseStart,
+}) {
   static final RegExp _kanjiRegex = RegExp(r'\p{Script=Han}', unicode: true);
 
   /// 是否有注音

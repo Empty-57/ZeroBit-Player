@@ -133,11 +133,11 @@ class _LrcSearchController() {
 
 // --- 搜索结果列表项 ---
 class const _SearchResultItem({
-    required final SearchLrcModel lyricInfo,
-    required final TextStyle textStyle,
-    required final AudioController audioController,
-    required final SettingController settingController,
-  }) extends StatelessWidget {
+  required final SearchLrcModel lyricInfo,
+  required final TextStyle textStyle,
+  required final AudioController audioController,
+  required final SettingController settingController,
+}) extends StatelessWidget {
   Widget _buildTag(
     BuildContext context, {
     required String label,
@@ -359,7 +359,8 @@ class const _SearchResultItem({
   }
 }
 
-class const NetLrcDialog({super.key, required final Color? color}) extends StatelessWidget {
+class const NetLrcDialog({super.key, required final Color? color})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GenIconBtn(
@@ -383,7 +384,8 @@ class const NetLrcDialog({super.key, required final Color? color}) extends State
   }
 }
 
-class const _NetLrcDialogContent({required final Color? color}) extends StatefulWidget {
+class const _NetLrcDialogContent({required final Color? color})
+    extends StatefulWidget {
   @override
   State<_NetLrcDialogContent> createState() => _NetLrcDialogContentState();
 }

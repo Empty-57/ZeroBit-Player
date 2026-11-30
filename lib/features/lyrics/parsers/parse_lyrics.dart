@@ -413,7 +413,12 @@ List<WordEntry> _enhancedAndWordByWordLrcAnalysis(
 
 // 逐字歌词解析（KRC / QRC / YRC）
 /// 获取按类型对应的单词级别正则与索引
-class const _WordRegexConfig(final RegExp regex, final int startIdx, final int durIdx, final int textIdx);
+class const _WordRegexConfig(
+  final RegExp regex,
+  final int startIdx,
+  final int durIdx,
+  final int textIdx,
+);
 
 _WordRegexConfig? _getWordRegexConfig(String type) {
   return switch (type) {

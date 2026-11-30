@@ -88,7 +88,8 @@ class _ListenRankViewState() extends State<ListenRankView> {
 }
 
 /// 歌曲榜 Top50。
-class const _MusicRankList({super.key, required final _RankTextStyles styles}) extends SignalWidget {
+class const _MusicRankList({super.key, required final _RankTextStyles styles})
+    extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -145,7 +146,8 @@ class const _MusicRankList({super.key, required final _RankTextStyles styles}) e
 }
 
 /// 艺术家榜 Top30
-class const _ArtistRankList({super.key, required final _RankTextStyles styles}) extends SignalWidget {
+class const _ArtistRankList({super.key, required final _RankTextStyles styles})
+    extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -221,17 +223,18 @@ String _detailOf({
 
 /// 榜单行
 class const _RankTile({
-    required final int rank,
-    required final Widget leading,
-    required final String title,
-    required final String subtitle,
-    required final String countText,
-    required final String detailText,
-    /// 相对榜首的热度，0~1
+  required final int rank,
+  required final Widget leading,
+  required final String title,
+  required final String subtitle,
+  required final String countText,
+  required final String detailText,
+
+  /// 相对榜首的热度，0~1
   required final double heatRatio,
-    required final _RankTextStyles styles,
-    final VoidCallback? onTap,
-  }) extends StatelessWidget {
+  required final _RankTextStyles styles,
+  final VoidCallback? onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -350,7 +353,8 @@ class const _RankBadge({required final int rank}) extends StatelessWidget {
 }
 
 /// 艺术家缩略块
-class const _ArtistInitial({required final String name}) extends StatelessWidget {
+class const _ArtistInitial({required final String name})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

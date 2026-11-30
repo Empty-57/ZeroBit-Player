@@ -5,10 +5,10 @@ import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart'
 import 'package:zerobit_player/features/lyrics/widgets/word_render.dart';
 
 class const _InterludeTransition({
-    required final Animation<double> animation,
-    required final Alignment scaleAlignment,
-    required final Widget child,
-  }) extends StatefulWidget {
+  required final Animation<double> animation,
+  required final Alignment scaleAlignment,
+  required final Widget child,
+}) extends StatefulWidget {
   @override
   State<_InterludeTransition> createState() => _InterludeTransitionState();
 }
@@ -81,13 +81,13 @@ class _InterludeTransitionState() extends State<_InterludeTransition> {
 }
 
 class const InterludeWidget({
-    super.key,
-    required final LyricController lyricController,
-    required final int lrcAlignment,
-    required final TextStyle interludeLyricStyle,
-    required final StrutStyle strutStyle,
-    required final bool isCurrent,
-  }) extends StatelessWidget {
+  super.key,
+  required final LyricController lyricController,
+  required final int lrcAlignment,
+  required final TextStyle interludeLyricStyle,
+  required final StrutStyle strutStyle,
+  required final bool isCurrent,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color baseColor =
@@ -138,17 +138,18 @@ class const InterludeWidget({
 }
 
 class const _BreathingDots({
-    required final LyricController lyricController,
-    required final TextStyle interludeLyricStyle,
-    required final StrutStyle strutStyle,
-    required final List<Color> gradientColors,
-    required final int lrcAlignment,
-  }) extends StatefulWidget {
+  required final LyricController lyricController,
+  required final TextStyle interludeLyricStyle,
+  required final StrutStyle strutStyle,
+  required final List<Color> gradientColors,
+  required final int lrcAlignment,
+}) extends StatefulWidget {
   @override
   State<_BreathingDots> createState() => _BreathingDotsState();
 }
 
-class _BreathingDotsState() extends State<_BreathingDots>
+class _BreathingDotsState()
+    extends State<_BreathingDots>
     with SingleTickerProviderStateMixin {
   late AnimationController _animController;
   late CurvedAnimation _curvedAnimation;

@@ -3,11 +3,11 @@ import 'package:zerobit_player/core/theme/style_manager.dart';
 
 /// 卡片 / 区块的标题行
 class const StatSectionHeader({
-    super.key,
-    required final String title,
-    final String? caption,
-    final Widget? trailing,
-  }) extends StatelessWidget {
+  super.key,
+  required final String title,
+  final String? caption,
+  final Widget? trailing,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -42,7 +42,11 @@ class const StatSectionHeader({
 }
 
 /// 主色药丸徽章
-class const StatPill({super.key, required final String text, final IconData? icon}) extends StatelessWidget {
+class const StatPill({
+  super.key,
+  required final String text,
+  final IconData? icon,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

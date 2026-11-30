@@ -36,31 +36,42 @@ const Duration _scrollToLetterDuration = Duration(milliseconds: 250);
 
 /// 一个内容项
 class const _ContentItem({
-    required final String title,
-    required final List<String> paths,
-    final MusicCache? coverMusic,
-  });
+  required final String title,
+  required final List<String> paths,
+  final MusicCache? coverMusic,
+});
 
 /// 按首字母分组后的一段
-class const _SectionItem({required final String letter, required final List<_ContentItem> items});
+class const _SectionItem({
+  required final String letter,
+  required final List<_ContentItem> items,
+});
 
 /// 视图类型：专辑 or 艺术家
-enum _ViewType() { album, artist }
+enum _ViewType() {
+  album,
+  artist,
+}
 
 /// 列表行用到的文本样式
 typedef _TileStyles = ({TextStyle title, TextStyle sub});
 
 /// 按首字母分组、带右侧字母索引的网格列表
 class const SortedListView({
-    super.key,
-    required final String title,
-    required final String subTitle,
-    required final SplayTreeMap<String, List<String>> sortedDict,
-    required final String toRoute,
-    required final List<MusicCache> items,
-    required final List<String> letterList,
-    required final double? Function({required String route, bool rw, double? offset}) rwScrollOffset,
-  }) extends StatefulWidget {
+  super.key,
+  required final String title,
+  required final String subTitle,
+  required final SplayTreeMap<String, List<String>> sortedDict,
+  required final String toRoute,
+  required final List<MusicCache> items,
+  required final List<String> letterList,
+  required final double? Function({
+    required String route,
+    bool rw,
+    double? offset,
+  })
+  rwScrollOffset,
+}) extends StatefulWidget {
   @override
   State<SortedListView> createState() => _SortedListViewState();
 }
@@ -353,10 +364,10 @@ class _SortedListViewState() extends State<SortedListView> {
 
 /// 卡片外观
 class const _TileShell({
-    required final Widget child,
-    required final String tooltip,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final Widget child,
+  required final String tooltip,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.secondary(
@@ -370,10 +381,10 @@ class const _TileShell({
 }
 
 class const _AlbumTile({
-    required final _ContentItem item,
-    required final _TileStyles styles,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final _ContentItem item,
+  required final _TileStyles styles,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _TileShell(
@@ -429,10 +440,10 @@ class const _AlbumTile({
 }
 
 class const _ArtistTile({
-    required final _ContentItem item,
-    required final _TileStyles styles,
-    required final VoidCallback onTap,
-  }) extends StatelessWidget {
+  required final _ContentItem item,
+  required final _TileStyles styles,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _TileShell(
@@ -485,7 +496,10 @@ class const _ArtistTile({
 }
 
 /// 右侧首字母索引条
-class const _LetterIndexer({required final List<String> letters, required final ValueChanged<String> onTap}) extends StatelessWidget {
+class const _LetterIndexer({
+  required final List<String> letters,
+  required final ValueChanged<String> onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -506,7 +520,10 @@ class const _LetterIndexer({required final List<String> letters, required final 
   }
 }
 
-class const _LetterButton({required final String letter, required final VoidCallback onTap}) extends StatelessWidget {
+class const _LetterButton({
+  required final String letter,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
