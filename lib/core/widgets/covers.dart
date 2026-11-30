@@ -10,7 +10,7 @@ import 'package:zerobit_player/src/rust/api/music_tag_tool.dart';
 import '../storage/models/music_cache_model.dart';
 import '../utils/cover_lru_cache.dart';
 
-enum CoverResolutionFlag { small, middle, big }
+enum CoverResolutionFlag() { small, middle, big }
 
 const double _defaultCoverSize = 48.0;
 
@@ -36,21 +36,13 @@ int _calculateCacheResolution({
   return dprSize.clamp(1, maxResolution);
 }
 
-class _CoverImageFrame extends StatelessWidget {
-  final ImageProvider? imageProvider;
-  final double? width;
-  final double? height;
-  final bool useFrameBuilderCallback;
-  final BorderRadiusGeometry borderRadius;
-
-  const _CoverImageFrame({
-    required this.imageProvider,
-    this.width,
-    this.height,
-    required this.useFrameBuilderCallback,
-    required this.borderRadius,
-  });
-
+class const _CoverImageFrame({
+    required final ImageProvider? imageProvider,
+    final double? width,
+    final double? height,
+    required final bool useFrameBuilderCallback,
+    required final BorderRadiusGeometry borderRadius,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final placeholder = Container(
@@ -112,37 +104,29 @@ class _CoverImageFrame extends StatelessWidget {
   }
 }
 
-class LoadU8Cover extends StatefulWidget {
-  final Uint8List data;
-  final CoverResolutionFlag coverResolutionFlag;
-  final double? width;
-  final double? height;
-  final bool useFrameBuilderCallback;
-  final bool evictOnDispose;
-  final BorderRadiusGeometry borderRadius;
-
-  const LoadU8Cover({
+class const LoadU8Cover({
     super.key,
-    required this.data,
-    this.coverResolutionFlag = CoverResolutionFlag.small,
+    required final Uint8List data,
+    final CoverResolutionFlag coverResolutionFlag = CoverResolutionFlag.small,
     double? size,
     double? width,
     double? height,
-    this.useFrameBuilderCallback = true,
-    this.evictOnDispose = true,
-    this.borderRadius = AppRadius.zeroAll,
-  }) : assert(
+    final bool useFrameBuilderCallback = true,
+    final bool evictOnDispose = true,
+    final BorderRadiusGeometry borderRadius = AppRadius.zeroAll,
+  }) extends StatefulWidget {
+  final double? width = size ?? width ?? height;
+  final double? height = size ?? height ?? width;
+  this : assert(
          size == null || (width == null && height == null),
          '[参数冲突]：size 与 (width/height) 互斥，不可同时设置',
-       ),
-       width = size ?? width ?? height,
-       height = size ?? height ?? width;
+       );
 
   @override
   State<LoadU8Cover> createState() => _LoadU8CoverState();
 }
 
-class _LoadU8CoverState extends State<LoadU8Cover> {
+class _LoadU8CoverState() extends State<LoadU8Cover> {
   ImageProvider? _imageProvider;
 
   void _updateProvider() {
@@ -198,39 +182,30 @@ class _LoadU8CoverState extends State<LoadU8Cover> {
   }
 }
 
-class LoadLocalOrNetCover extends StatefulWidget {
-  final MusicCache music;
-  final CoverResolutionFlag coverResolutionFlag;
-  final CoverQuality coverQuality;
-  final double? width;
-  final double? height;
-  final bool useFrameBuilderCallback;
-  final bool evictOnDispose;
-  final BorderRadiusGeometry borderRadius;
-
-  const LoadLocalOrNetCover({
+class const LoadLocalOrNetCover({
     super.key,
-    required this.music,
-    this.coverResolutionFlag = CoverResolutionFlag.small,
-    this.coverQuality = CoverQuality.low,
+    required final MusicCache music,
+    final CoverResolutionFlag coverResolutionFlag = CoverResolutionFlag.small,
+    final CoverQuality coverQuality = CoverQuality.low,
     double? size,
     double? width,
     double? height,
-    this.useFrameBuilderCallback = true,
-    this.evictOnDispose = true,
-    this.borderRadius = AppRadius.zeroAll,
-  }) : assert(
+    final bool useFrameBuilderCallback = true,
+    final bool evictOnDispose = true,
+    final BorderRadiusGeometry borderRadius = AppRadius.zeroAll,
+  }) extends StatefulWidget {
+  final double? width = size ?? width ?? height;
+  final double? height = size ?? height ?? width;
+  this : assert(
          size == null || (width == null && height == null),
          '[参数冲突]：size 与 (width/height) 互斥，不可同时设置',
-       ),
-       width = size ?? width ?? height,
-       height = size ?? height ?? width;
+       );
 
   @override
   State<LoadLocalOrNetCover> createState() => _LoadLocalOrNetCoverState();
 }
 
-class _LoadLocalOrNetCoverState extends State<LoadLocalOrNetCover> {
+class _LoadLocalOrNetCoverState() extends State<LoadLocalOrNetCover> {
   ImageProvider? _imageProvider;
   Timer? _debounceTimer;
   String? _loadedPath;
@@ -363,37 +338,29 @@ class _LoadLocalOrNetCoverState extends State<LoadLocalOrNetCover> {
   }
 }
 
-class LoadNetworkCover extends StatefulWidget {
-  final String url;
-  final CoverResolutionFlag coverResolutionFlag;
-  final double? width;
-  final double? height;
-  final bool useFrameBuilderCallback;
-  final bool evictOnDispose;
-  final BorderRadiusGeometry borderRadius;
-
-  const LoadNetworkCover({
+class const LoadNetworkCover({
     super.key,
-    required this.url,
-    this.coverResolutionFlag = CoverResolutionFlag.small,
+    required final String url,
+    final CoverResolutionFlag coverResolutionFlag = CoverResolutionFlag.small,
     double? size,
     double? width,
     double? height,
-    this.useFrameBuilderCallback = true,
-    this.evictOnDispose = true,
-    this.borderRadius = AppRadius.zeroAll,
-  }) : assert(
+    final bool useFrameBuilderCallback = true,
+    final bool evictOnDispose = true,
+    final BorderRadiusGeometry borderRadius = AppRadius.zeroAll,
+  }) extends StatefulWidget {
+  final double? width = size ?? width ?? height;
+  final double? height = size ?? height ?? width;
+  this : assert(
          size == null || (width == null && height == null),
          '[参数冲突]：size 与 (width/height) 互斥，不可同时设置',
-       ),
-       width = size ?? width ?? height,
-       height = size ?? height ?? width;
+       );
 
   @override
   State<LoadNetworkCover> createState() => _LoadNetworkCoverState();
 }
 
-class _LoadNetworkCoverState extends State<LoadNetworkCover> {
+class _LoadNetworkCoverState() extends State<LoadNetworkCover> {
   ImageProvider? _imageProvider;
 
   void _updateProvider() {

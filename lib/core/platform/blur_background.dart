@@ -18,32 +18,19 @@ final LinearGradient _maskGradient = LinearGradient(
 
 final GradientShaderCache _gradientShaderCache = GradientShaderCache();
 
-class BlurWithCoverBackground extends StatelessWidget {
-  final Signal<Uint8List> cover;
-  final Widget child;
-  final double sigma;
-  final double coverScale;
-  final bool useGradient;
-  final bool useMask;
-  final double radius;
-  final bool meshEnable;
-  final bool onlyDarkMode;
-  final bool isPlayPage;
-
-  const BlurWithCoverBackground({
+class const BlurWithCoverBackground({
     super.key,
-    required this.cover,
-    required this.child,
-    this.sigma = 48,
-    this.coverScale = 1,
-    this.useGradient = true,
-    this.useMask = false,
-    this.radius = 8.0,
-    this.meshEnable = false,
-    this.onlyDarkMode = false,
-    this.isPlayPage = false,
-  });
-
+    required final Signal<Uint8List> cover,
+    required final Widget child,
+    final double sigma = 48,
+    final double coverScale = 1,
+    final bool useGradient = true,
+    final bool useMask = false,
+    final double radius = 8.0,
+    final bool meshEnable = false,
+    final bool onlyDarkMode = false,
+    final bool isPlayPage = false,
+  }) extends StatelessWidget {
   SettingController get _settingController => SettingController.instance;
 
   @override

@@ -9,9 +9,7 @@ final SettingController _settingController = SettingController.instance;
 /// 等宽数字
 const List<FontFeature> _tabularFigures = [FontFeature.tabularFigures()];
 
-class AppTextStyle {
-  const AppTextStyle._();
-
+class const AppTextStyle._() {
   /// 通用样式生成
   static TextStyle create({
     BuildContext? context,

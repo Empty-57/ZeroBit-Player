@@ -42,7 +42,7 @@ final RegExp _wordByWordLrcWordRegex = RegExp(
   r'\[(\d{2}):(\d{2}\.\d{2,3})](.*?)(?=\[\d{2}:\d{2}\.\d{2,3}]|\r?\n|$)',
 );
 
-enum LrcType {
+enum LrcType() {
   /// 逐行Lrc: [00:24.212]歌词
   lineByLine,
 
@@ -111,10 +111,7 @@ LrcType detectLrcType(String lrcContent) {
 }
 
 /// 检测是否含有日文
-class JapaneseDetector {
-  JapaneseDetector._();
-
-  // 匹配平假名和片假名
+class JapaneseDetector._() {
   static final RegExp _kanaRegex = RegExp(
     r'[\u3040-\u309F\u30A0-\u30FF\uFF66-\uFF9F]',
   );
@@ -416,12 +413,7 @@ List<WordEntry> _enhancedAndWordByWordLrcAnalysis(
 
 // 逐字歌词解析（KRC / QRC / YRC）
 /// 获取按类型对应的单词级别正则与索引
-class _WordRegexConfig {
-  final RegExp regex;
-  final int startIdx, durIdx, textIdx;
-
-  const _WordRegexConfig(this.regex, this.startIdx, this.durIdx, this.textIdx);
-}
+class const _WordRegexConfig(final RegExp regex, final int startIdx, final int durIdx, final int textIdx);
 
 _WordRegexConfig? _getWordRegexConfig(String type) {
   return switch (type) {

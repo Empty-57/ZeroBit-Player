@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/user_playlist_model.dart';
 
-class UserPlayListAdapter extends TypeAdapter<UserPlayListCache> {
+class const UserPlayListAdapter() extends TypeAdapter<UserPlayListCache> {
   @override
   int get typeId => HiveTypes.userPlayListCache;
 

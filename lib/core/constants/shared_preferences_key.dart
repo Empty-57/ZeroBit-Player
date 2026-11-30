@@ -1,4 +1,4 @@
-abstract class SharedPreferencesKey {
+abstract class SharedPreferencesKey() {
   static const toggleHidString = 'toggleHidString';
   static const nextHidString = 'nextHidString';
   static const previousHidString = 'previousHidString';
@@ -30,7 +30,7 @@ abstract class SharedPreferencesKey {
   static const useTilt3DCover = 'useTilt3DCover';
 }
 
-abstract class DesktopSharedPreferencesKey {
+abstract class DesktopSharedPreferencesKey() {
   static const fontSize = 'desk_fontSize';
   static const fontWeight = 'desk_fontWeight';
   static const fontFamily = 'desk_fontFamily';

@@ -1,15 +1,7 @@
-class StatisticsCache {
-  final String title;
-  final String path;
-  final int playedCount;
-  final double playedTime;
-  final int recordTimestamp;
-
-  const StatisticsCache({
-    required this.title,
-    required this.path,
-    required this.playedCount,
-    required this.playedTime,
-    required this.recordTimestamp,
+class const StatisticsCache({
+    required final String title,
+    required final String path,
+    required final int playedCount,
+    required final double playedTime,
+    required final int recordTimestamp,
   });
-}

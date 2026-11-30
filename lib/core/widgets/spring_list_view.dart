@@ -6,14 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../utils/logger.dart';
 
-class _JumpSignal {
-  final int triggerId;
-  final double deltaY;
+class const _JumpSignal(final int triggerId, final double deltaY);
 
-  const _JumpSignal(this.triggerId, this.deltaY);
-}
-
-class SpringListController {
+class SpringListController() {
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _scrollAreaKey = GlobalKey();
 
@@ -161,18 +156,12 @@ class SpringListController {
   }
 }
 
-class SpringListView extends StatelessWidget {
-  final int length;
-  final Widget Function(int index) itemBuilder;
-  final SpringListController controller;
-
-  const SpringListView({
+class const SpringListView({
     super.key,
-    required this.length,
-    required this.itemBuilder,
-    required this.controller,
-  });
-
+    required final int length,
+    required final Widget Function(int index) itemBuilder,
+    required final SpringListController controller,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     controller._totalLength = length;
@@ -272,24 +261,17 @@ class SpringListView extends StatelessWidget {
   }
 }
 
-class _SpringItem extends StatefulWidget {
-  final int index;
-  final Key boxKey;
-  final Widget child;
-  final SpringListController controller;
-
-  const _SpringItem({
-    required this.index,
-    required this.boxKey,
-    required this.child,
-    required this.controller,
-  });
-
+class const _SpringItem({
+    required final int index,
+    required final Key boxKey,
+    required final Widget child,
+    required final SpringListController controller,
+  }) extends StatefulWidget {
   @override
   State<_SpringItem> createState() => _SpringItemState();
 }
 
-class _SpringItemState extends State<_SpringItem>
+class _SpringItemState() extends State<_SpringItem>
     with SingleTickerProviderStateMixin {
   AnimationController? _animController;
   int _animTriggerId = 0;

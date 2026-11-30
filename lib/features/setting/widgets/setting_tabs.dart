@@ -30,9 +30,7 @@ String _integer(double value) => value.round().toString();
 String _fontWeight(int level) => '${level * 100 + 100}';
 
 /// 常规设置
-class GeneralSetTab extends StatelessWidget {
-  const GeneralSetTab({super.key});
-
+class const GeneralSetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -100,9 +98,7 @@ class GeneralSetTab extends StatelessWidget {
 }
 
 /// 播放设置
-class PlaySetTab extends StatelessWidget {
-  const PlaySetTab({super.key});
-
+class const PlaySetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -198,9 +194,7 @@ class PlaySetTab extends StatelessWidget {
 }
 
 /// 外观设置
-class AppearanceSetTab extends StatelessWidget {
-  const AppearanceSetTab({super.key});
-
+class const AppearanceSetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -289,9 +283,7 @@ class AppearanceSetTab extends StatelessWidget {
 }
 
 /// 歌词设置
-class LyricsSetTab extends StatelessWidget {
-  const LyricsSetTab({super.key});
-
+class const LyricsSetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -383,9 +375,7 @@ class LyricsSetTab extends StatelessWidget {
 }
 
 /// 歌词预览
-class _LyricsPreview extends StatelessWidget {
-  const _LyricsPreview();
-
+class const _LyricsPreview() extends StatelessWidget {
   static const String _sample = '预览 Preview プレビューです 123';
 
   @override
@@ -462,9 +452,7 @@ class _LyricsPreview extends StatelessWidget {
 }
 
 /// 桌面歌词设置
-class DesktopLyricsSetTab extends StatelessWidget {
-  const DesktopLyricsSetTab({super.key});
-
+class const DesktopLyricsSetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -638,9 +626,7 @@ class DesktopLyricsSetTab extends StatelessWidget {
 }
 
 /// 快捷键设置
-class HotkeysSetTab extends StatelessWidget {
-  const HotkeysSetTab({super.key});
-
+class const HotkeysSetTab({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -717,11 +703,7 @@ Future<void> _launchUrl(String url) async {
 }
 
 /// 关于
-class AboutTab extends StatelessWidget {
-  final Future<PackageInfo> packageInfoFuture;
-
-  const AboutTab({super.key, required this.packageInfoFuture});
-
+class const AboutTab({super.key, required final Future<PackageInfo> packageInfoFuture}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingTabBody(
@@ -787,14 +769,12 @@ class AboutTab extends StatelessWidget {
   }
 }
 
-class _CheckUpdateButton extends StatefulWidget {
-  const _CheckUpdateButton();
-
+class const _CheckUpdateButton() extends StatefulWidget {
   @override
   State<_CheckUpdateButton> createState() => _CheckUpdateButtonState();
 }
 
-class _CheckUpdateButtonState extends State<_CheckUpdateButton>
+class _CheckUpdateButtonState() extends State<_CheckUpdateButton>
     with SingleTickerProviderStateMixin {
   static const Duration _spinPeriod = Duration(milliseconds: 1000);
 

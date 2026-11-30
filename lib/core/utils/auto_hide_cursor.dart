@@ -3,23 +3,17 @@ import 'package:signals/signals_flutter.dart';
 
 import 'func_extension.dart';
 
-class AutoHideCursor extends StatefulWidget {
-  final Widget child;
-  final int timeout;
-  final bool enabled;
-
-  const AutoHideCursor({
+class const AutoHideCursor({
     super.key,
-    required this.child,
-    this.timeout = 3000,
-    this.enabled = true,
-  });
-
+    required final Widget child,
+    final int timeout = 3000,
+    final bool enabled = true,
+  }) extends StatefulWidget {
   @override
   State<AutoHideCursor> createState() => _AutoHideCursorState();
 }
 
-class _AutoHideCursorState extends State<AutoHideCursor> {
+class _AutoHideCursorState() extends State<AutoHideCursor> {
   final Signal<bool> _visible = signal(true);
   late final void Function() _hideCursorDebounce = _hideCursor.debounce(
     ms: widget.timeout,

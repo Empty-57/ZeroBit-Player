@@ -16,9 +16,7 @@ import 'package:zerobit_player/features/player/widgets/play_bar_constant.dart';
 
 import '../../../core/utils/format_time.dart';
 
-class PlayBar extends StatelessWidget {
-  const PlayBar({super.key});
-
+class const PlayBar({super.key}) extends StatelessWidget {
   /// 播放栏在「内容区」里水平居中。
   /// 内容区 = 窗口宽度减掉侧栏占位
   double _rightOffset(BuildContext context) {
@@ -49,9 +47,7 @@ class PlayBar extends StatelessWidget {
 }
 
 /// 顶部的进度滑块
-class _SeekSlider extends StatelessWidget {
-  const _SeekSlider();
-
+class const _SeekSlider() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -99,9 +95,7 @@ class _SeekSlider extends StatelessWidget {
 }
 
 /// 播放栏主体
-class _PlayBarBody extends StatelessWidget {
-  const _PlayBarBody();
-
+class const _PlayBarBody() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -165,9 +159,7 @@ class _PlayBarBody extends StatelessWidget {
 }
 
 /// 已播放区域的填充
-class _ProgressFill extends StatelessWidget {
-  const _ProgressFill();
-
+class const _ProgressFill() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fgPaint = Paint()
@@ -188,12 +180,7 @@ class _ProgressFill extends StatelessWidget {
   }
 }
 
-class _ProgressPainter extends CustomPainter {
-  final double progress;
-  final Paint fgPaint;
-
-  const _ProgressPainter({required this.progress, required this.fgPaint});
-
+class const _ProgressPainter({required final double progress, required final Paint fgPaint}) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (progress <= 0) return;
@@ -211,11 +198,7 @@ class _ProgressPainter extends CustomPainter {
 }
 
 /// 封面与曲目信息
-class _CoverAndInfo extends StatelessWidget {
-  final bool hovered;
-
-  const _CoverAndInfo({required this.hovered});
-
+class const _CoverAndInfo({required final bool hovered}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -280,17 +263,11 @@ class _CoverAndInfo extends StatelessWidget {
 }
 
 /// 一行曲目信息。静止时截断，悬停时滚动
-class _InfoLine extends StatelessWidget {
-  final String text;
-  final TextStyle style;
-  final bool scrolling;
-
-  const _InfoLine({
-    required this.text,
-    required this.style,
-    required this.scrolling,
-  });
-
+class const _InfoLine({
+    required final String text,
+    required final TextStyle style,
+    required final bool scrolling,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strutStyle = StrutStyle(
@@ -322,12 +299,7 @@ class _InfoLine extends StatelessWidget {
 }
 
 /// 悬停才出现的控制键
-class _HoverControls extends StatelessWidget {
-  final AudioCtrlWidget audioCtrl;
-  final bool hovered;
-
-  const _HoverControls({required this.audioCtrl, required this.hovered});
-
+class const _HoverControls({required final AudioCtrlWidget audioCtrl, required final bool hovered}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedOpacity(
@@ -351,9 +323,7 @@ class _HoverControls extends StatelessWidget {
 }
 
 /// 播放进度读数
-class _TimeDisplay extends StatelessWidget {
-  const _TimeDisplay();
-
+class const _TimeDisplay() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = AudioController.instance;

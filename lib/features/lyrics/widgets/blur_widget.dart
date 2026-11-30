@@ -5,11 +5,8 @@ import '../../../core/utils/paint_cache.dart';
 const flag = true;
 
 /// 合成层模糊组件
-class BlurLine extends StatelessWidget {
-  final Widget child;
-  final int blurSigma;
-
-  const BlurLine({super.key, required this.child, this.blurSigma = 0})
+class const BlurLine({super.key, required final Widget child, final int blurSigma = 0}) extends StatelessWidget {
+  this
     : assert(blurSigma >= 0 && blurSigma <= 4, 'blurSigma 必须在 0 到 4 之间');
 
   @override
@@ -29,21 +26,15 @@ class BlurLine extends StatelessWidget {
 }
 
 /// 字形模糊组件
-class BlurText extends StatelessWidget {
-  final String text;
-  final TextStyle? style;
-  final StrutStyle? strutStyle;
-  final TextAlign? textAlign;
-  final int blurSigma;
-
-  const BlurText(
-    this.text, {
+class const BlurText(
+    final String text, {
     super.key,
-    this.style,
-    this.strutStyle,
-    this.textAlign,
-    this.blurSigma = 0,
-  }) : assert(blurSigma >= 0 && blurSigma <= 4, 'blurSigma 必须在 0 到 4 之间');
+    final TextStyle? style,
+    final StrutStyle? strutStyle,
+    final TextAlign? textAlign,
+    final int blurSigma = 0,
+  }) extends StatelessWidget {
+  this : assert(blurSigma >= 0 && blurSigma <= 4, 'blurSigma 必须在 0 到 4 之间');
 
   // 静态常量列表常驻内存，避免重复创建 MaskFilter 实例
   static const List<MaskFilter?> _filters = [

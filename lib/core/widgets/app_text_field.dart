@@ -3,60 +3,33 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 
 /// 应用级通用输入框
-class AppTextField extends StatelessWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hintText;
-  final IconData? icon;
-  final Widget? prefix;
-  final Widget? suffix;
-  final Widget? suffixIcon;
-  final bool autofocus;
-  final bool readOnly;
-  final bool enabled;
-  final bool obscureText;
-  final int? maxLines;
-  final int? minLines;
-  final FocusNode? focusNode;
-  final TextInputType? keyboardType;
-  final TextInputAction? textInputAction;
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onSubmitted;
-  final BorderRadius borderRadius;
-  final Color? fillColor;
-  final EdgeInsetsGeometry? contentPadding;
-  final List<TextInputFormatter>? inputFormatters;
-  final int? hintMaxLines;
-  final TextStyle? style;
-
-  const AppTextField({
+class const AppTextField({
     super.key,
-    this.controller,
-    this.label,
-    this.hintText,
-    this.icon,
-    this.prefix,
-    this.suffix,
-    this.suffixIcon,
-    this.autofocus = false,
-    this.readOnly = false,
-    this.enabled = true,
-    this.obscureText = false,
-    this.maxLines = 1,
-    this.minLines,
-    this.focusNode,
-    this.keyboardType,
-    this.textInputAction,
-    this.onChanged,
-    this.onSubmitted,
-    this.borderRadius = AppRadius.xsAll,
-    this.fillColor,
-    this.contentPadding,
-    this.inputFormatters,
-    this.hintMaxLines,
-    this.style,
-  });
-
+    final TextEditingController? controller,
+    final String? label,
+    final String? hintText,
+    final IconData? icon,
+    final Widget? prefix,
+    final Widget? suffix,
+    final Widget? suffixIcon,
+    final bool autofocus = false,
+    final bool readOnly = false,
+    final bool enabled = true,
+    final bool obscureText = false,
+    final int? maxLines = 1,
+    final int? minLines,
+    final FocusNode? focusNode,
+    final TextInputType? keyboardType,
+    final TextInputAction? textInputAction,
+    final ValueChanged<String>? onChanged,
+    final ValueChanged<String>? onSubmitted,
+    final BorderRadius borderRadius = AppRadius.xsAll,
+    final Color? fillColor,
+    final EdgeInsetsGeometry? contentPadding,
+    final List<TextInputFormatter>? inputFormatters,
+    final int? hintMaxLines,
+    final TextStyle? style,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

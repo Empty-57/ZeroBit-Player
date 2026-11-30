@@ -13,9 +13,7 @@ import '../../../core/utils/details_ctrl_mixin.dart';
 import '../../../core/utils/func_extension.dart';
 import '../../../core/utils/fuzzy_search.dart';
 
-class MusicCacheController with DetailsPageControllerBase {
-  MusicCacheController._();
-
+class MusicCacheController._() with DetailsPageControllerBase {
   static final MusicCacheController instance = MusicCacheController._();
 
   SplayTreeMap<String, List<String>> artistItemsDict =

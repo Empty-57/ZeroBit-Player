@@ -21,7 +21,7 @@ import '../../../core/widgets/app_text_segmented.dart';
 
 const double _resultRowHeight = 56.0;
 
-enum _SearchCategory { songs, artists, albums }
+enum _SearchCategory() { songs, artists, albums }
 
 /// 打开曲库搜索对话框
 Future<void> showLibrarySearchDialog(BuildContext context) async {
@@ -35,14 +35,12 @@ Future<void> showLibrarySearchDialog(BuildContext context) async {
   }
 }
 
-class _LibrarySearchDialog extends StatefulWidget {
-  const _LibrarySearchDialog();
-
+class const _LibrarySearchDialog() extends StatefulWidget {
   @override
   State<_LibrarySearchDialog> createState() => _LibrarySearchDialogState();
 }
 
-class _LibrarySearchDialogState extends State<_LibrarySearchDialog> {
+class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
   final _cacheController = MusicCacheController.instance;
   late final TextEditingController _searchController;
   _SearchCategory _category = _SearchCategory.songs;
@@ -162,16 +160,12 @@ class _LibrarySearchDialogState extends State<_LibrarySearchDialog> {
   }
 }
 
-class _SearchResultRow extends StatefulWidget {
-  final MusicCache metadata;
-
-  const _SearchResultRow({required this.metadata});
-
+class const _SearchResultRow({required final MusicCache metadata}) extends StatefulWidget {
   @override
   State<_SearchResultRow> createState() => _SearchResultRowState();
 }
 
-class _SearchResultRowState extends State<_SearchResultRow> {
+class _SearchResultRowState() extends State<_SearchResultRow> {
   final _menuController = MenuController();
   final _playListController = UserPlayListController.instance;
 

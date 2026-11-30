@@ -16,17 +16,11 @@ import '../../../core/utils/format_time.dart';
 import '../../../core/utils/func_extension.dart';
 import 'play_queue_menu_anchor.dart';
 
-class _GradientSliderTrackShape extends SliderTrackShape {
-  final double activeTrackHeight;
-  final double inactiveTrackHeight;
-  final Color activeColor;
-
-  const _GradientSliderTrackShape({
-    this.activeTrackHeight = 6.0,
-    this.inactiveTrackHeight = 4.0,
-    required this.activeColor,
-  });
-
+class const _GradientSliderTrackShape({
+    final double activeTrackHeight = 6.0,
+    final double inactiveTrackHeight = 4.0,
+    required final Color activeColor,
+  }) extends SliderTrackShape {
   static final Paint _inactivePaint = Paint()..style = PaintingStyle.fill;
   static final Paint _activePaint = Paint()..style = PaintingStyle.fill;
   static const List<double> _stops = <double>[0.0, 0.1];
@@ -124,28 +118,17 @@ class _GradientSliderTrackShape extends SliderTrackShape {
   }
 }
 
-class ControlBar extends StatelessWidget {
-  final Color? mixColor;
-  final Color activeTrackCover;
-  final Color inactiveTrackCover;
-  final TextStyle timeCurrentStyle;
-  final TextStyle timeTotalStyle;
-  final ScrollController playQueueScrollController;
-  final MenuController playQueueMenuController;
-  final Signal<bool> isBarHover;
-
-  const ControlBar({
+class const ControlBar({
     super.key,
-    required this.mixColor,
-    required this.activeTrackCover,
-    required this.inactiveTrackCover,
-    required this.timeCurrentStyle,
-    required this.timeTotalStyle,
-    required this.playQueueScrollController,
-    required this.playQueueMenuController,
-    required this.isBarHover,
-  });
-
+    required final Color? mixColor,
+    required final Color activeTrackCover,
+    required final Color inactiveTrackCover,
+    required final TextStyle timeCurrentStyle,
+    required final TextStyle timeTotalStyle,
+    required final ScrollController playQueueScrollController,
+    required final MenuController playQueueMenuController,
+    required final Signal<bool> isBarHover,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;

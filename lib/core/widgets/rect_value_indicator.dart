@@ -1,14 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-class RectangularValueIndicatorShape extends SliderComponentShape {
-  final double width, height, radius;
-
-  const RectangularValueIndicatorShape({
-    this.width = 40,
-    this.height = 24,
-    this.radius = 4,
-  });
-
+class const RectangularValueIndicatorShape({
+    final double width = 40,
+    final double height = 24,
+    final double radius = 4,
+  }) extends SliderComponentShape {
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size(width, height);
 

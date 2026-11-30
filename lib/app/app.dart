@@ -5,14 +5,12 @@ import 'package:zerobit_player/app/router.dart';
 import '../core/theme/theme_manager.dart';
 import '../features/setting/controller/setting_ctrl.dart';
 
-class MainFrame extends StatelessWidget {
-  const MainFrame({super.key});
-
+class const MainFrame({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeService themeService = ThemeService.instance;
     final SettingController settingController = SettingController.instance;
-    // 整个 App 外层套 ExcludeSemantics，规避 Flutter Windows 引擎的一个未修 bug: AccessibilityBridge 中的空父级解引用
+    // TODO 整个 App 外层套 ExcludeSemantics，规避 Flutter Windows 引擎的一个未修 bug: AccessibilityBridge 中的空父级解引用
     // issue #175041 / #192689 / #193410 / #193715，以及 PR #190903
     return ExcludeSemantics(
       child: SignalBuilder(

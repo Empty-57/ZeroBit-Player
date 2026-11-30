@@ -44,9 +44,7 @@ String _formatTick(double seconds) {
 }
 
 /// 收听时段分析：按周 / 按日两种维度的柱状图。
-class ListeningDurationChart extends SignalWidget {
-  const ListeningDurationChart({super.key});
-
+class const ListeningDurationChart({super.key}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -101,19 +99,12 @@ class ListeningDurationChart extends SignalWidget {
 }
 
 /// 顶部工具条
-class _ChartToolbar extends StatelessWidget {
-  final bool isWeekly;
-  final int offset;
-  final int maxOffset;
-  final String periodTitle;
-
-  const _ChartToolbar({
-    required this.isWeekly,
-    required this.offset,
-    required this.maxOffset,
-    required this.periodTitle,
-  });
-
+class const _ChartToolbar({
+    required final bool isWeekly,
+    required final int offset,
+    required final int maxOffset,
+    required final String periodTitle,
+  }) extends StatelessWidget {
   static const List<SegmentedTabItem> _modes = [
     SegmentedTabItem(icon: PhosphorIconsLight.calendarBlank, label: '每周'),
     SegmentedTabItem(icon: PhosphorIconsLight.clock, label: '每日'),
@@ -167,19 +158,12 @@ class _ChartToolbar extends StatelessWidget {
 }
 
 /// 时段翻页器
-class _PeriodPager extends StatelessWidget {
-  final bool isWeekly;
-  final int offset;
-  final int maxOffset;
-  final String title;
-
-  const _PeriodPager({
-    required this.isWeekly,
-    required this.offset,
-    required this.maxOffset,
-    required this.title,
-  });
-
+class const _PeriodPager({
+    required final bool isWeekly,
+    required final int offset,
+    required final int maxOffset,
+    required final String title,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final unit = isWeekly ? '周' : '天';
@@ -222,17 +206,11 @@ class _PeriodPager extends StatelessWidget {
   }
 }
 
-class _PagerButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback? onPressed;
-
-  const _PagerButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
+class const _PagerButton({
+    required final IconData icon,
+    required final String tooltip,
+    required final VoidCallback? onPressed,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
@@ -248,24 +226,17 @@ class _PagerButton extends StatelessWidget {
 }
 
 /// 绘图区
-class _ChartCanvas extends StatefulWidget {
-  final List<ChartBarData> bars;
-  final double axisMax;
-  final double totalDuration;
-  final bool isWeekly;
-
-  const _ChartCanvas({
-    required this.bars,
-    required this.axisMax,
-    required this.totalDuration,
-    required this.isWeekly,
-  });
-
+class const _ChartCanvas({
+    required final List<ChartBarData> bars,
+    required final double axisMax,
+    required final double totalDuration,
+    required final bool isWeekly,
+  }) extends StatefulWidget {
   @override
   State<_ChartCanvas> createState() => _ChartCanvasState();
 }
 
-class _ChartCanvasState extends State<_ChartCanvas> {
+class _ChartCanvasState() extends State<_ChartCanvas> {
   /// 悬停的柱子索引
   int _hovered = -1;
 
@@ -308,17 +279,11 @@ class _ChartCanvasState extends State<_ChartCanvas> {
 }
 
 /// 读数行
-class _ReadoutLine extends StatelessWidget {
-  final List<ChartBarData> bars;
-  final int hoveredIndex;
-  final double totalDuration;
-
-  const _ReadoutLine({
-    required this.bars,
-    required this.hoveredIndex,
-    required this.totalDuration,
-  });
-
+class const _ReadoutLine({
+    required final List<ChartBarData> bars,
+    required final int hoveredIndex,
+    required final double totalDuration,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -412,21 +377,13 @@ class _ReadoutLine extends StatelessWidget {
 }
 
 /// 图表主体
-class _ChartBody extends StatelessWidget {
-  final List<ChartBarData> bars;
-  final double axisMax;
-  final bool isWeekly;
-  final int hoveredIndex;
-  final ValueChanged<int> onHover;
-
-  const _ChartBody({
-    required this.bars,
-    required this.axisMax,
-    required this.isWeekly,
-    required this.hoveredIndex,
-    required this.onHover,
-  });
-
+class const _ChartBody({
+    required final List<ChartBarData> bars,
+    required final double axisMax,
+    required final bool isWeekly,
+    required final int hoveredIndex,
+    required final ValueChanged<int> onHover,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -479,11 +436,7 @@ class _ChartBody extends StatelessWidget {
 }
 
 /// 网格层 + Y标签
-class _GridLayer extends StatelessWidget {
-  final double axisMax;
-
-  const _GridLayer({required this.axisMax});
-
+class const _GridLayer({required final double axisMax}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -542,12 +495,7 @@ class _GridLayer extends StatelessWidget {
 }
 
 /// X 轴标签层
-class _LabelsLayer extends StatelessWidget {
-  final List<ChartBarData> bars;
-  final int hoveredIndex;
-
-  const _LabelsLayer({required this.bars, required this.hoveredIndex});
-
+class const _LabelsLayer({required final List<ChartBarData> bars, required final int hoveredIndex}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -580,22 +528,14 @@ class _LabelsLayer extends StatelessWidget {
 }
 
 /// 单根柱子
-class _ChartBar extends StatelessWidget {
-  final ChartBarData data;
-  final double axisMax;
-  final bool hovered;
-  final VoidCallback onEnter;
-  final VoidCallback onExit;
-
-  const _ChartBar({
+class const _ChartBar({
     super.key,
-    required this.data,
-    required this.axisMax,
-    required this.hovered,
-    required this.onEnter,
-    required this.onExit,
-  });
-
+    required final ChartBarData data,
+    required final double axisMax,
+    required final bool hovered,
+    required final VoidCallback onEnter,
+    required final VoidCallback onExit,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -648,17 +588,11 @@ class _ChartBar extends StatelessWidget {
 }
 
 /// 本期摘要
-class _ChartSummary extends StatelessWidget {
-  final List<ChartBarData> bars;
-  final double totalDuration;
-  final bool isWeekly;
-
-  const _ChartSummary({
-    required this.bars,
-    required this.totalDuration,
-    required this.isWeekly,
-  });
-
+class const _ChartSummary({
+    required final List<ChartBarData> bars,
+    required final double totalDuration,
+    required final bool isWeekly,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int activeCount = 0;

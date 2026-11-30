@@ -9,9 +9,7 @@ import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 
 import '../utils/logger.dart';
 
-class TrayManagerService {
-  TrayManagerService._();
-
+class TrayManagerService._() {
   static final TrayManagerService instance = TrayManagerService._();
 
   AudioController get _audioController => AudioController.instance;

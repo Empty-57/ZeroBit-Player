@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
 /// 设置页布局常量
-abstract final class SettingLayout {
+abstract final class SettingLayout() {
   /// 顶部 Tab 单段宽度
   static const double tabSegmentWidth = 104.0;
 
@@ -37,7 +37,7 @@ abstract final class SettingLayout {
 }
 
 /// 设置页控件尺寸常量
-abstract final class SettingControlSpec {
+abstract final class SettingControlSpec() {
   /// 次要操作按钮
   static const double buttonHeight = 36.0;
   static const double buttonMinWidth = 72.0;
@@ -64,7 +64,7 @@ abstract final class SettingControlSpec {
 }
 
 /// 设置页对话框尺寸常量
-abstract final class SettingDialogSpec {
+abstract final class SettingDialogSpec() {
   /// 快捷键录制对话框尺寸比例
   static const double hotkeyWidthFactor = 0.3;
   static const double hotkeyHeightFactor = 0.25;
@@ -78,7 +78,7 @@ abstract final class SettingDialogSpec {
 }
 
 /// 链接常量
-abstract final class SettingLinks {
+abstract final class SettingLinks() {
   static const String repo = 'https://github.com/Empty-57/ZeroBit-Player';
   static const String report =
       'https://github.com/Empty-57/ZeroBit-Player/issues/new/choose';

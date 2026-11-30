@@ -4,7 +4,12 @@ import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'app_button_style.dart';
 import 'app_tappable.dart';
 
-enum AppButtonSize {
+enum AppButtonSize({
+    required final double height,
+    required final double iconSize,
+    required final double fontSize,
+    required final double paddingH,
+  }) {
   /// 紧凑：步进器、行内小操作
   small(
     height: 28.0,
@@ -37,17 +42,6 @@ enum AppButtonSize {
     paddingH: AppSpacing.xl,
   );
 
-  const AppButtonSize({
-    required this.height,
-    required this.iconSize,
-    required this.fontSize,
-    required this.paddingH,
-  });
-
-  final double height;
-  final double iconSize;
-  final double fontSize;
-  final double paddingH;
 }
 
 /// 统一通用按钮组件
@@ -75,7 +69,7 @@ class AppButton extends StatelessWidget {
   final double spacing;
   final Color? foregroundColor;
 
-  const AppButton({
+  const new({
     super.key,
     required this.onPressed,
     this.label,
@@ -101,7 +95,7 @@ class AppButton extends StatelessWidget {
     this.foregroundColor,
   });
 
-  const AppButton.filled({
+  const new filled({
     super.key,
     required this.onPressed,
     this.label,
@@ -126,7 +120,7 @@ class AppButton extends StatelessWidget {
        selected = false,
        child = null;
 
-  const AppButton.secondary({
+  const new secondary({
     super.key,
     required this.onPressed,
     this.label,
@@ -151,7 +145,7 @@ class AppButton extends StatelessWidget {
   }) : style = AppButtonType.secondary,
        danger = false;
 
-  const AppButton.ghost({
+  const new ghost({
     super.key,
     required this.onPressed,
     this.label,
@@ -176,7 +170,7 @@ class AppButton extends StatelessWidget {
     this.foregroundColor,
   }) : style = AppButtonType.ghost;
 
-  const AppButton.danger({
+  const new danger({
     super.key,
     required this.onPressed,
     this.label,
@@ -201,7 +195,7 @@ class AppButton extends StatelessWidget {
        selected = false,
        child = null;
 
-  const AppButton.icon({
+  const new icon({
     super.key,
     required this.onPressed,
     required IconData this.icon,

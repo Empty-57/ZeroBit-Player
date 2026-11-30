@@ -26,21 +26,19 @@ const double _flatRowHeight = 64.0;
 const double _bottomInset = _flatRowHeight * 2;
 
 /// 文件夹树的播放控制器，直接复用 [DetailsPageControllerBase]
-class _FolderTreePlayController with DetailsPageControllerBase {
+class _FolderTreePlayController() with DetailsPageControllerBase {
   void dispose() {
     items.dispose();
     headCover.dispose();
   }
 }
 
-class FoldersPreviewPage extends StatefulWidget {
-  const FoldersPreviewPage({super.key});
-
+class const FoldersPreviewPage({super.key}) extends StatefulWidget {
   @override
   State<FoldersPreviewPage> createState() => _FoldersPreviewPageState();
 }
 
-class _FoldersPreviewPageState extends State<FoldersPreviewPage> {
+class _FoldersPreviewPageState() extends State<FoldersPreviewPage> {
   final _settingController = SettingController.instance;
   final _musicCacheController = MusicCacheController.instance;
   final _audioController = AudioController.instance;
@@ -346,19 +344,12 @@ class _FoldersPreviewPageState extends State<FoldersPreviewPage> {
 }
 
 /// 平铺视图的一行
-class _FlatFolderTile extends StatelessWidget {
-  final String folder;
-  final int songCount;
-  final FolderTreeStyles styles;
-  final VoidCallback onTap;
-
-  const _FlatFolderTile({
-    required this.folder,
-    required this.songCount,
-    required this.styles,
-    required this.onTap,
-  });
-
+class const _FlatFolderTile({
+    required final String folder,
+    required final int songCount,
+    required final FolderTreeStyles styles,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -413,12 +404,7 @@ class _FlatFolderTile extends StatelessWidget {
   }
 }
 
-class _ViewToggleButton extends StatelessWidget {
-  final bool isTreeView;
-  final VoidCallback onTap;
-
-  const _ViewToggleButton({required this.isTreeView, required this.onTap});
-
+class const _ViewToggleButton({required final bool isTreeView, required final VoidCallback onTap}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.icon(

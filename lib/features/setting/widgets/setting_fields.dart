@@ -36,9 +36,7 @@ Future<void> loadFontsList() async {
 }
 
 /// 歌曲文件夹管理
-class SettingFolderField extends StatelessWidget {
-  const SettingFolderField({super.key});
-
+class const SettingFolderField({super.key}) extends StatelessWidget {
   Future<void> _open(BuildContext context) async {
     final snapshot = [..._settingController.folders];
 
@@ -63,9 +61,7 @@ class SettingFolderField extends StatelessWidget {
   }
 }
 
-class _FolderManagerDialog extends StatelessWidget {
-  const _FolderManagerDialog();
-
+class const _FolderManagerDialog() extends StatelessWidget {
   Future<void> _addFolder() async {
     final selected = await FilePicker.pickDirectory();
     if (selected == null) return;
@@ -156,12 +152,7 @@ class _FolderManagerDialog extends StatelessWidget {
   }
 }
 
-class _FolderRow extends StatelessWidget {
-  final String path;
-  final VoidCallback onRemove;
-
-  const _FolderRow({required this.path, required this.onRemove});
-
+class const _FolderRow({required final String path, required final VoidCallback onRemove}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -198,18 +189,12 @@ class _FolderRow extends StatelessWidget {
 }
 
 /// 颜色字段
-class SettingColorField extends SignalWidget {
-  final Signal<int> color;
-  final ValueChanged<int> onChanged;
-  final bool enableAlpha;
-
-  const SettingColorField({
+class const SettingColorField({
     super.key,
-    required this.color,
-    required this.onChanged,
-    this.enableAlpha = false,
-  });
-
+    required final Signal<int> color,
+    required final ValueChanged<int> onChanged,
+    final bool enableAlpha = false,
+  }) extends SignalWidget {
   static String _formatHex(int value) {
     final rgb = (value & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
     return '#${rgb.toUpperCase()}';
@@ -269,20 +254,15 @@ class SettingColorField extends SignalWidget {
   }
 }
 
-class _ColorPickerDialog extends StatefulWidget {
-  final int initialColor;
-  final bool enableAlpha;
-
-  const _ColorPickerDialog({
-    required this.initialColor,
-    required this.enableAlpha,
-  });
-
+class const _ColorPickerDialog({
+    required final int initialColor,
+    required final bool enableAlpha,
+  }) extends StatefulWidget {
   @override
   State<_ColorPickerDialog> createState() => _ColorPickerDialogState();
 }
 
-class _ColorPickerDialogState extends State<_ColorPickerDialog> {
+class _ColorPickerDialogState() extends State<_ColorPickerDialog> {
   late final TextEditingController _hexController;
   late int _color;
 
@@ -341,16 +321,11 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
 }
 
 /// 字体字段
-class SettingFontField extends SignalWidget {
-  final Signal<String> fontFamily;
-  final ValueChanged<String> onChanged;
-
-  const SettingFontField({
+class const SettingFontField({
     super.key,
-    required this.fontFamily,
-    required this.onChanged,
-  });
-
+    required final Signal<String> fontFamily,
+    required final ValueChanged<String> onChanged,
+  }) extends SignalWidget {
   Future<void> _pick(BuildContext context, String current) async {
     final picked = await showDialog<String>(
       barrierDismissible: true,
@@ -372,16 +347,12 @@ class SettingFontField extends SignalWidget {
   }
 }
 
-class _FontPickerDialog extends StatefulWidget {
-  final String currentFont;
-
-  const _FontPickerDialog({required this.currentFont});
-
+class const _FontPickerDialog({required final String currentFont}) extends StatefulWidget {
   @override
   State<_FontPickerDialog> createState() => _FontPickerDialogState();
 }
 
-class _FontPickerDialogState extends State<_FontPickerDialog> {
+class _FontPickerDialogState() extends State<_FontPickerDialog> {
   late final TextEditingController _searchController;
   late final _query = signal('');
   late final _filteredFonts = computed(() {
@@ -472,17 +443,11 @@ class _FontPickerDialogState extends State<_FontPickerDialog> {
   }
 }
 
-class _FontRow extends StatelessWidget {
-  final String font;
-  final bool isCurrent;
-  final VoidCallback onTap;
-
-  const _FontRow({
-    required this.font,
-    required this.isCurrent,
-    required this.onTap,
-  });
-
+class const _FontRow({
+    required final String font,
+    required final bool isCurrent,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -530,21 +495,13 @@ List<String> _hotKeyParts(HotKey hotKey) => [
 ];
 
 /// 快捷键字段
-class SettingHotkeyField extends StatelessWidget {
-  final Signal<HotKey> hotKey;
-
-  /// 冲突检测用的偏好键
-  final String prefKey;
-
-  final void Function(HotKey) onRecorded;
-
-  const SettingHotkeyField({
+class const SettingHotkeyField({
     super.key,
-    required this.hotKey,
-    required this.prefKey,
-    required this.onRecorded,
-  });
-
+    required final Signal<HotKey> hotKey,
+    /// 冲突检测用的偏好键
+  required final String prefKey,
+    required final void Function(HotKey) onRecorded,
+  }) extends StatelessWidget {
   Future<void> _record(BuildContext context) async {
     final previous = hotKey.value;
 
@@ -592,11 +549,7 @@ class SettingHotkeyField extends StatelessWidget {
 }
 
 /// 键帽组
-class _HotkeyCaps extends StatelessWidget {
-  final List<String> parts;
-
-  const _HotkeyCaps({required this.parts});
-
+class const _HotkeyCaps({required final List<String> parts}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -645,11 +598,7 @@ class _HotkeyCaps extends StatelessWidget {
   }
 }
 
-class _HotkeyRecorderDialog extends StatelessWidget {
-  final Signal<HotKey> hotKey;
-
-  const _HotkeyRecorderDialog({required this.hotKey});
-
+class const _HotkeyRecorderDialog({required final Signal<HotKey> hotKey}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppDialog(
@@ -685,9 +634,7 @@ class _HotkeyRecorderDialog extends StatelessWidget {
 }
 
 /// 背景图片字段
-class SettingBackgroundField extends SignalWidget {
-  const SettingBackgroundField({super.key});
-
+class const SettingBackgroundField({super.key}) extends SignalWidget {
   Future<void> _pick() async {
     try {
       final result = await FilePicker.pickFile(type: FileType.image);

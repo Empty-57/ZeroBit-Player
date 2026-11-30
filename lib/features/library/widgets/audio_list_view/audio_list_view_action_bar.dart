@@ -18,11 +18,7 @@ final AudioController _audio = AudioController.instance;
 final UserPlayListController _playList = UserPlayListController.instance;
 
 /// 头部操作栏
-class AudioActionBar extends StatelessWidget {
-  final AudioListViewArgs args;
-
-  const AudioActionBar({super.key, required this.args});
-
+class const AudioActionBar({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -51,36 +47,20 @@ class AudioActionBar extends StatelessWidget {
 }
 
 /// 操作栏的次要按钮
-class _ActionButton extends StatelessWidget {
-  final IconData? icon;
-  final String? label;
-  final String? tooltip;
-  final VoidCallback? onTap;
-  final double width;
-
-  /// 覆盖前景色
-  final Color? contentColor;
-
-  /// 自定义内容
-  final Widget? child;
-
-  final AppButtonSize size;
-
-  /// 是否位于 [_ActionGroup]
-  final bool inGroup;
-
-  const _ActionButton({
-    this.icon,
-    this.label,
-    this.tooltip,
-    required this.onTap,
-    this.width = AudioListViewSpec.actionSquare,
-    this.contentColor,
-    this.child,
-    this.inGroup = false,
-    this.size = .large,
-  });
-
+class const _ActionButton({
+    final IconData? icon,
+    final String? label,
+    final String? tooltip,
+    required final VoidCallback? onTap,
+    final double width = AudioListViewSpec.actionSquare,
+    /// 覆盖前景色
+  final Color? contentColor,
+    /// 自定义内容
+  final Widget? child,
+    /// 是否位于 [_ActionGroup]
+  final bool inGroup = false,
+    final AppButtonSize size = .large,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final btn = inGroup ? AppButton.ghost : AppButton.secondary;
@@ -103,11 +83,7 @@ class _ActionButton extends StatelessWidget {
 }
 
 /// 按钮组
-class _ActionGroup extends StatelessWidget {
-  final List<Widget> children;
-
-  const _ActionGroup({required this.children});
-
+class const _ActionGroup({required final List<Widget> children}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -136,11 +112,7 @@ class _ActionGroup extends StatelessWidget {
 }
 
 /// 普通态
-class _NormalActions extends StatelessWidget {
-  final AudioListViewArgs args;
-
-  const _NormalActions({super.key, required this.args});
-
+class const _NormalActions({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -191,11 +163,7 @@ class _NormalActions extends StatelessWidget {
 }
 
 /// 多选态
-class _MultiSelectActions extends StatelessWidget {
-  final AudioListViewArgs args;
-
-  const _MultiSelectActions({super.key, required this.args});
-
+class const _MultiSelectActions({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -249,12 +217,7 @@ class _MultiSelectActions extends StatelessWidget {
   }
 }
 
-class _MultiSelectToggle extends StatelessWidget {
-  final AudioListViewArgs args;
-  final bool inGroup;
-
-  const _MultiSelectToggle({required this.args, this.inGroup = false});
-
+class const _MultiSelectToggle({required final AudioListViewArgs args, final bool inGroup = false}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -277,16 +240,12 @@ class _MultiSelectToggle extends StatelessWidget {
 }
 
 /// 排序选择
-class _SortButton extends StatefulWidget {
-  final AudioListViewArgs args;
-
-  const _SortButton({required this.args});
-
+class const _SortButton({required final AudioListViewArgs args}) extends StatefulWidget {
   @override
   State<_SortButton> createState() => _SortButtonState();
 }
 
-class _SortButtonState extends State<_SortButton> {
+class _SortButtonState() extends State<_SortButton> {
   final _menuController = MenuController();
 
   List<({int type, String label, IconData icon})> get _options {
@@ -400,16 +359,12 @@ class _SortButtonState extends State<_SortButton> {
 }
 
 /// 批量添加到歌单
-class _AddToPlaylistButton extends StatefulWidget {
-  final AudioListViewArgs args;
-
-  const _AddToPlaylistButton({required this.args});
-
+class const _AddToPlaylistButton({required final AudioListViewArgs args}) extends StatefulWidget {
   @override
   State<_AddToPlaylistButton> createState() => _AddToPlaylistButtonState();
 }
 
-class _AddToPlaylistButtonState extends State<_AddToPlaylistButton> {
+class _AddToPlaylistButtonState() extends State<_AddToPlaylistButton> {
   final _menuController = MenuController();
 
   void _open() {

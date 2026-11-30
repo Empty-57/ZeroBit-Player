@@ -6,12 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import 'lyric_arg_constants.dart';
 
-class _ProgressGradientTransform extends GradientTransform {
-  const _ProgressGradientTransform({required this.offset, required this.scale});
-
-  final double offset;
-  final double scale;
-
+class const _ProgressGradientTransform({required final double offset, required final double scale}) extends GradientTransform {
   @override
   Matrix4 transform(Rect bounds, {TextDirection? textDirection}) =>
       (Matrix4.diagonal3Values(scale, 1, 1)
@@ -32,19 +27,13 @@ class _ProgressGradientTransform extends GradientTransform {
 /// 这里自己管理 Shader 生命周期：区域与进度都没变就复用，变了先释放旧的
 ///
 /// 渲染对象销毁时一并释放。
-class ProgressShaderMask extends SingleChildRenderObjectWidget {
-  const ProgressShaderMask({
+class const ProgressShaderMask({
     super.key,
-    required this.progressListenable,
-    required this.scale,
-    required this.gradientColors,
+    required final ValueListenable<double> progressListenable,
+    required final double scale,
+    required final List<Color> gradientColors,
     required Widget super.child,
-  });
-
-  final ValueListenable<double> progressListenable;
-  final double scale;
-  final List<Color> gradientColors;
-
+  }) extends SingleChildRenderObjectWidget {
   @override
   RenderProgressShaderMask createRenderObject(BuildContext context) =>
       RenderProgressShaderMask(
@@ -66,14 +55,11 @@ class ProgressShaderMask extends SingleChildRenderObjectWidget {
 }
 
 /// [ProgressShaderMask] 的渲染对象，负责着色器的复用与释放。
-class RenderProgressShaderMask extends RenderProxyBox {
-  RenderProgressShaderMask({
-    required this._progressListenable,
-    required this._scale,
-    required this._gradientColors,
-  });
-
-  ValueListenable<double> _progressListenable;
+class RenderProgressShaderMask({
+    required var ValueListenable<double> _progressListenable,
+    required var double _scale,
+    required var List<Color> _gradientColors,
+  }) extends RenderProxyBox {
   double _paintedProgress = 0.0;
 
   set progressListenable(ValueListenable<double> value) {
@@ -102,8 +88,6 @@ class RenderProgressShaderMask extends RenderProxyBox {
     super.detach();
   }
 
-  double _scale;
-
   double get scale => _scale;
 
   set scale(double value) {
@@ -111,8 +95,6 @@ class RenderProgressShaderMask extends RenderProxyBox {
     _scale = value;
     _markShaderDirty();
   }
-
-  List<Color> _gradientColors;
 
   List<Color> get gradientColors => _gradientColors;
 

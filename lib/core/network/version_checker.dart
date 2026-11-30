@@ -17,22 +17,14 @@ const String _latestRepoUrl =
     "https://github.com/Empty-57/ZeroBit-Player/releases/latest";
 
 /// 版本更新信息模型
-class AppReleaseInfo {
-  final String version;
-  final String title;
-  final String body;
-  final String updatedTime;
-  final String downloadUrl;
-
-  const AppReleaseInfo({
-    required this.version,
-    required this.title,
-    required this.body,
-    required this.updatedTime,
-    required this.downloadUrl,
-  });
-
-  factory AppReleaseInfo.fromJson(
+class const AppReleaseInfo({
+    required final String version,
+    required final String title,
+    required final String body,
+    required final String updatedTime,
+    required final String downloadUrl,
+  }) {
+  factory fromJson(
     Map<String, dynamic> json, {
     String? customDownloadUrl,
   }) {
@@ -54,7 +46,7 @@ class AppReleaseInfo {
 }
 
 /// 版本检查服务
-class VersionChecker {
+class VersionChecker() {
   static bool isNewerVersion(String latestStr, String currentStr) {
     try {
       final latest = latestStr

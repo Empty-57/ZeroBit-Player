@@ -9,17 +9,15 @@ const nil = Nil();
 
 /// 一个不在布局中且不执行任何操作的组件。
 /// 当您需要返回一个组件但不能返回 null 时，它非常有用。
-class Nil extends Widget {
+class const Nil({super.key}) extends Widget {
   /// 创建一个 [Nil] 小部件。
-  const Nil({super.key});
+  this;
 
   @override
   Element createElement() => _NilElement(this);
 }
 
-class _NilElement extends Element {
-  _NilElement(Nil super.widget);
-
+class _NilElement(Nil super.widget) extends Element {
   @override
   void mount(Element? parent, dynamic newSlot) {
     assert(parent is! MultiChildRenderObjectElement, """

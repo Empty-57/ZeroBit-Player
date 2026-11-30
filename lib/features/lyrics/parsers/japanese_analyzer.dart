@@ -10,17 +10,11 @@ import 'package:zerobit_player/core/utils/logger.dart';
 /// `yomi`: 读音
 ///
 /// `isPhraseStart`: 指示此单词是否是短语的开头
-class JapanesePhoneticModel {
-  final String text;
-  final String yomi;
-  final bool isPhraseStart;
-
-  const JapanesePhoneticModel({
-    required this.text,
-    required this.yomi,
-    required this.isPhraseStart,
-  });
-
+class const JapanesePhoneticModel({
+    required final String text,
+    required final String yomi,
+    required final bool isPhraseStart,
+  }) {
   static final RegExp _kanjiRegex = RegExp(r'\p{Script=Han}', unicode: true);
 
   /// 是否有注音
@@ -50,7 +44,7 @@ String toHalfWidth(String input) {
   return changed ? String.fromCharCodes(units) : input;
 }
 
-class JapaneseAnalyzer {
+class JapaneseAnalyzer() {
   static const MethodChannel _channel = MethodChannel(
     'japanese_analyzer_channel',
   );

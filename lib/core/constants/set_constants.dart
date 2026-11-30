@@ -1,4 +1,4 @@
-abstract class SortType {
+abstract class SortType() {
   static const int title = 0;
   static const int artist = 1;
   static const int album = 2;
@@ -8,7 +8,7 @@ abstract class SortType {
   static const int trackNumber = 6;
 }
 
-abstract class SpectrogramStyleType {
+abstract class SpectrogramStyleType() {
   static const int none = 0;
   static const int rect = 1;
   static const int pixel = 2;
@@ -16,19 +16,19 @@ abstract class SpectrogramStyleType {
   static const int wave = 4;
 }
 
-abstract class LrcAlignmentType {
+abstract class LrcAlignmentType() {
   static const int left = 0;
   static const int center = 1;
   static const int right = 2;
 }
 
-abstract class PlayModeType {
+abstract class PlayModeType() {
   static const int loop = 0;
   static const int queue = 1;
   static const int random = 2;
 }
 
-abstract class LyricSourceType {
+abstract class LyricSourceType() {
   static const int local = 0;
   static const int embedded = 1;
   static const int net = 2;

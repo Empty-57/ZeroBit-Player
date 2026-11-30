@@ -4,22 +4,16 @@ import 'package:zerobit_player/features/lyrics/controller/lyric_ctrl.dart';
 import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart';
 import 'package:zerobit_player/features/lyrics/widgets/word_render.dart';
 
-class _InterludeTransition extends StatefulWidget {
-  final Animation<double> animation;
-  final Alignment scaleAlignment;
-  final Widget child;
-
-  const _InterludeTransition({
-    required this.animation,
-    required this.scaleAlignment,
-    required this.child,
-  });
-
+class const _InterludeTransition({
+    required final Animation<double> animation,
+    required final Alignment scaleAlignment,
+    required final Widget child,
+  }) extends StatefulWidget {
   @override
   State<_InterludeTransition> createState() => _InterludeTransitionState();
 }
 
-class _InterludeTransitionState extends State<_InterludeTransition> {
+class _InterludeTransitionState() extends State<_InterludeTransition> {
   late CurvedAnimation _sizeAnimation;
   late CurvedAnimation _fadeAnimation;
   late CurvedAnimation _scaleAnimation;
@@ -86,22 +80,14 @@ class _InterludeTransitionState extends State<_InterludeTransition> {
   }
 }
 
-class InterludeWidget extends StatelessWidget {
-  final LyricController lyricController;
-  final int lrcAlignment;
-  final TextStyle interludeLyricStyle;
-  final StrutStyle strutStyle;
-  final bool isCurrent;
-
-  const InterludeWidget({
+class const InterludeWidget({
     super.key,
-    required this.lyricController,
-    required this.lrcAlignment,
-    required this.interludeLyricStyle,
-    required this.strutStyle,
-    required this.isCurrent,
-  });
-
+    required final LyricController lyricController,
+    required final int lrcAlignment,
+    required final TextStyle interludeLyricStyle,
+    required final StrutStyle strutStyle,
+    required final bool isCurrent,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color baseColor =
@@ -151,26 +137,18 @@ class InterludeWidget extends StatelessWidget {
   }
 }
 
-class _BreathingDots extends StatefulWidget {
-  final LyricController lyricController;
-  final TextStyle interludeLyricStyle;
-  final StrutStyle strutStyle;
-  final List<Color> gradientColors;
-  final int lrcAlignment;
-
-  const _BreathingDots({
-    required this.lyricController,
-    required this.interludeLyricStyle,
-    required this.strutStyle,
-    required this.gradientColors,
-    required this.lrcAlignment,
-  });
-
+class const _BreathingDots({
+    required final LyricController lyricController,
+    required final TextStyle interludeLyricStyle,
+    required final StrutStyle strutStyle,
+    required final List<Color> gradientColors,
+    required final int lrcAlignment,
+  }) extends StatefulWidget {
   @override
   State<_BreathingDots> createState() => _BreathingDotsState();
 }
 
-class _BreathingDotsState extends State<_BreathingDots>
+class _BreathingDotsState() extends State<_BreathingDots>
     with SingleTickerProviderStateMixin {
   late AnimationController _animController;
   late CurvedAnimation _curvedAnimation;

@@ -25,9 +25,7 @@ import '../../lyrics/server/desktop_lyrics_server.dart';
 import '../../player/controller/audio_ctrl.dart';
 import '../tools/hotkey_extension.dart';
 
-class SettingController {
-  SettingController._();
-
+class SettingController._() {
   static final instance = SettingController._();
 
   WindowController get _myWindowListener => WindowController.instance;

@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
 /// 侧边栏尺寸常量。
-abstract final class SideBarSpec {
+abstract final class SideBarSpec() {
   /// 展开宽度
   static const double expandedWidth = 220.0;
 

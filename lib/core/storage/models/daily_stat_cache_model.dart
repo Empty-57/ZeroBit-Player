@@ -18,7 +18,7 @@ class DailyStatCache {
   /// 24 个小时槽的播放时长（秒），索引即小时数
   final List<double> hourTimes;
 
-  const DailyStatCache({
+  const new({
     required this.dayKey,
     required this.playedCount,
     required this.playedTime,
@@ -29,7 +29,7 @@ class DailyStatCache {
   /// 小时槽数量
   static const int hourSlots = 24;
 
-  DailyStatCache.empty(this.dayKey)
+  new empty(this.dayKey)
     : playedCount = 0,
       playedTime = 0.0,
       hourCounts = List<int>.filled(hourSlots, 0),

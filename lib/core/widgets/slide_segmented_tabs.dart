@@ -3,32 +3,18 @@ import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/widgets/app_interaction_widget.dart';
 
 /// 分段 Tab 的单项
-class SegmentedTabItem {
-  final IconData icon;
-  final String label;
-
-  const SegmentedTabItem({required this.icon, required this.label});
-}
+class const SegmentedTabItem({required final IconData icon, required final String label});
 
 /// 带滑动动画的分段式 Tab 栏
-class SlideSegmentedTabs extends StatelessWidget {
-  final List<SegmentedTabItem> items;
-  final int selectedIndex;
-  final ValueChanged<int> onChanged;
-
-  /// 单段宽度
-  final double segmentWidth;
-  final double height;
-
-  const SlideSegmentedTabs({
+class const SlideSegmentedTabs({
     super.key,
-    required this.items,
-    required this.selectedIndex,
-    required this.onChanged,
-    this.segmentWidth = AppSize.segment,
-    this.height = AppSize.button,
-  });
-
+    required final List<SegmentedTabItem> items,
+    required final int selectedIndex,
+    required final ValueChanged<int> onChanged,
+    /// 单段宽度
+  final double segmentWidth = AppSize.segment,
+    final double height = AppSize.button,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -99,17 +85,11 @@ class SlideSegmentedTabs extends StatelessWidget {
   }
 }
 
-class _Segment extends StatelessWidget {
-  final SegmentedTabItem item;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _Segment({
-    required this.item,
-    required this.isSelected,
-    required this.onTap,
-  });
-
+class const _Segment({
+    required final SegmentedTabItem item,
+    required final bool isSelected,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

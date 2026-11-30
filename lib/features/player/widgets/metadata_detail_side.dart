@@ -9,16 +9,11 @@ import '../../../core/utils/format_time.dart';
 import '../../../core/widgets/app_interaction_widget.dart';
 import '../../../core/widgets/get_snack_bar.dart';
 
-class MetadataDetailSide extends StatelessWidget {
-  final MusicCache metadata;
-  final Color mixColor;
-
-  const MetadataDetailSide({
+class const MetadataDetailSide({
     super.key,
-    required this.metadata,
-    required this.mixColor,
-  });
-
+    required final MusicCache metadata,
+    required final Color mixColor,
+  }) extends StatelessWidget {
   String _formatSampleRate(int? sampleRate) {
     if (sampleRate == null) return "UNKNOWN";
     if (sampleRate >= 1000) {

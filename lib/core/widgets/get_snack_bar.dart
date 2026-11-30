@@ -8,10 +8,10 @@ import 'package:zerobit_player/features/player/widgets/play_bar_constant.dart';
 import '../../app/router.dart';
 
 /// 提示条的弹出位置
-enum SnackPosition { top, bottom }
+enum SnackPosition() { top, bottom }
 
 /// 提示语义
-enum SnackType { info, success, warning, error }
+enum SnackType() { info, success, warning, error }
 
 const double _edgeInset = AppSpacing.md;
 
@@ -147,29 +147,20 @@ _SnackStyle _styleOf(SnackType type, ColorScheme scheme) => switch (type) {
   ),
 };
 
-class _SnackBarView extends StatefulWidget {
-  const _SnackBarView({
+class const _SnackBarView({
     super.key,
-    required this.title,
-    required this.msg,
-    required this.type,
-    required this.position,
-    required this.duration,
-    required this.onDismissed,
-  });
-
-  final String title;
-  final String msg;
-  final SnackType type;
-  final SnackPosition position;
-  final Duration duration;
-  final VoidCallback onDismissed;
-
+    required final String title,
+    required final String msg,
+    required final SnackType type,
+    required final SnackPosition position,
+    required final Duration duration,
+    required final VoidCallback onDismissed,
+  }) extends StatefulWidget {
   @override
   State<_SnackBarView> createState() => _SnackBarViewState();
 }
 
-class _SnackBarViewState extends State<_SnackBarView>
+class _SnackBarViewState() extends State<_SnackBarView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -258,19 +249,12 @@ class _SnackBarViewState extends State<_SnackBarView>
   }
 }
 
-class _SnackCard extends StatelessWidget {
-  final _SnackStyle style;
-  final String? title;
-  final String msg;
-  final VoidCallback onTap;
-
-  const _SnackCard({
-    required this.style,
-    required this.title,
-    required this.msg,
-    required this.onTap,
-  });
-
+class const _SnackCard({
+    required final _SnackStyle style,
+    required final String? title,
+    required final String msg,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(

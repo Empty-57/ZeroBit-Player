@@ -16,9 +16,7 @@ typedef HotKeyBinding = ({
 });
 
 /// 快捷键编解码、归一化与签名辅助工具类
-class _HotKeyCodec {
-  _HotKeyCodec._();
-
+class _HotKeyCodec._() {
   static final Map<int, HotKeyModifier> _modifierByHid = {
     for (final modifier in HotKeyModifier.values)
       for (final key in modifier.physicalKeys) key.usbHidUsage: modifier,

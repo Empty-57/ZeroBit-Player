@@ -10,16 +10,12 @@ import '../../navigation/side_bar.dart';
 import '../../navigation/side_bar_constant.dart';
 import '../../setting/controller/setting_ctrl.dart';
 
-class HomePage extends StatefulWidget {
-  final Widget child; // 接收 ShellRoute 分发的嵌套页面
-
-  const HomePage({super.key, required this.child});
-
+class const HomePage({super.key, required final Widget child}) extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState() extends State<HomePage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {

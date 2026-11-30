@@ -1,6 +1,6 @@
 import 'package:zerobit_player/core/constants/app_routes.dart';
 
-abstract class OperateArea {
+abstract class OperateArea() {
   static const allMusic = 'allMusic';
   static const playListDetails = 'playListDetails';
   static const artistDetails = 'artistDetails';

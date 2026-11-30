@@ -14,7 +14,7 @@ import '../../core/widgets/app_button/app_button.dart';
 final _mainRoutes = AppRoutes.orderMap.keys.toList();
 
 /// 侧栏导航状态
-class SidebarNavState {
+class SidebarNavState() {
   /// 页面转场的起始位移。由导航方向决定
   static Offset beginOffset = _forwardOffset;
 
@@ -45,18 +45,12 @@ bool sideBarCanExpand(BuildContext context) =>
     MediaQuery.sizeOf(context).width > AppBreakpoint.wide;
 
 /// 侧栏导航项。
-class SideBarBtn extends SignalWidget {
-  final String label;
-  final IconData icon;
-  final int localIndex;
-
-  const SideBarBtn({
+class const SideBarBtn({
     super.key,
-    required this.label,
-    required this.icon,
-    required this.localIndex,
-  });
-
+    required final String label,
+    required final IconData icon,
+    required final int localIndex,
+  }) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final selected = SidebarNavState.currentNavigationIndex.value == localIndex;
@@ -72,26 +66,16 @@ class SideBarBtn extends SignalWidget {
 }
 
 /// 侧栏项
-class SideBarItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool expanded;
-  final bool selected;
-  final VoidCallback? onTap;
-
-  /// 覆盖默认提示语。默认收起态提示 [label]、展开态不提示
-  final String? tooltip;
-
-  const SideBarItem({
+class const SideBarItem({
     super.key,
-    required this.icon,
-    required this.label,
-    required this.expanded,
-    this.selected = false,
-    this.onTap,
-    this.tooltip,
-  });
-
+    required final IconData icon,
+    required final String label,
+    required final bool expanded,
+    final bool selected = false,
+    final VoidCallback? onTap,
+    /// 覆盖默认提示语。默认收起态提示 [label]、展开态不提示
+  final String? tooltip,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -138,11 +122,7 @@ class SideBarItem extends StatelessWidget {
   }
 }
 
-class SideBar extends SignalWidget {
-  const SideBar({super.key, required this.btnList});
-
-  final List<Widget> btnList;
-
+class const SideBar({super.key, required final List<Widget> btnList}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -216,11 +196,7 @@ class SideBar extends SignalWidget {
 }
 
 /// 播放队列入口
-class _PlayQueueItem extends StatelessWidget {
-  final bool expanded;
-
-  const _PlayQueueItem({required this.expanded});
-
+class const _PlayQueueItem({required final bool expanded}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -250,11 +226,7 @@ class _PlayQueueItem extends StatelessWidget {
 }
 
 /// 收起 / 展开侧栏
-class _CollapseItem extends StatelessWidget {
-  final bool expanded;
-
-  const _CollapseItem({required this.expanded});
-
+class const _CollapseItem({required final bool expanded}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final canExpand = sideBarCanExpand(context);

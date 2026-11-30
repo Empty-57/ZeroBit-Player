@@ -11,19 +11,13 @@ const EdgeInsets _segmentPadding = EdgeInsets.symmetric(
 );
 
 /// 文字分段控件
-class AppTextSegmented<T> extends StatelessWidget {
-  /// 选项 : 显示文字
-  final Map<T, String> options;
-  final T value;
-  final ValueChanged<T> onChanged;
-
-  const AppTextSegmented({
+class const AppTextSegmented<T>({
     super.key,
-    required this.options,
-    required this.value,
-    required this.onChanged,
-  });
-
+    /// 选项 : 显示文字
+  required final Map<T, String> options,
+    required final T value,
+    required final ValueChanged<T> onChanged,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -58,17 +52,11 @@ class AppTextSegmented<T> extends StatelessWidget {
   }
 }
 
-class _SegmentChip extends StatelessWidget {
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _SegmentChip({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
+class const _SegmentChip({
+    required final String label,
+    required final bool isSelected,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

@@ -3,7 +3,7 @@ library;
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 import 'package:zerobit_player/features/player/widgets/play_bar_constant.dart';
 
-abstract final class AudioListViewSpec {
+abstract final class AudioListViewSpec() {
   /// 列表行高
   static const double itemHeight = 64.0;
 

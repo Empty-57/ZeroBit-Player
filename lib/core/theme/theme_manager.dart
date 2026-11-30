@@ -3,9 +3,7 @@ import 'package:signals/signals_flutter.dart';
 
 import '../../features/setting/controller/setting_ctrl.dart';
 
-class ThemeService {
-  ThemeService._();
-
+class ThemeService._() {
   static final instance = ThemeService._();
   final SettingController _settingController = SettingController.instance;
 

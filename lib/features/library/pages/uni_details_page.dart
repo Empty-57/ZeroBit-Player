@@ -3,14 +3,12 @@ import 'package:zerobit_player/core/platform/blur_background.dart';
 import 'package:zerobit_player/features/library/controller/details_page_ctrl.dart';
 import 'package:zerobit_player/features/library/widgets/audio_list_view/audio_list_view.dart';
 
-class UniDetailsPage extends StatefulWidget {
-  const UniDetailsPage({super.key});
-
+class const UniDetailsPage({super.key}) extends StatefulWidget {
   @override
   State<UniDetailsPage> createState() => _UniDetailsPageState();
 }
 
-class _UniDetailsPageState extends State<UniDetailsPage> {
+class _UniDetailsPageState() extends State<UniDetailsPage> {
   late final DetailsPageController detailsController;
   late final String audioSourceTag;
   late final String title;

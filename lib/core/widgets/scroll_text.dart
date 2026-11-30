@@ -13,31 +13,21 @@ const LinearGradient _fadeGradient = LinearGradient(
 
 final GradientShaderCache _fadeShaderCache = GradientShaderCache(maxSize: 16);
 
-class ScrollText extends StatefulWidget {
-  final String text;
-  final TextStyle style;
-  final Duration delayBefore;
-  final Duration pauseBetween;
-  final double velocity;
-  final TextAlign textAlign;
-  final StrutStyle strutStyle;
-
-  const ScrollText({
+class const ScrollText({
     super.key,
-    required this.text,
-    required this.style,
-    this.delayBefore = const Duration(milliseconds: 500),
-    this.pauseBetween = const Duration(milliseconds: 1000),
-    this.velocity = 50.0,
-    this.textAlign = TextAlign.left,
-    required this.strutStyle,
-  });
-
+    required final String text,
+    required final TextStyle style,
+    final Duration delayBefore = const Duration(milliseconds: 500),
+    final Duration pauseBetween = const Duration(milliseconds: 1000),
+    final double velocity = 50.0,
+    final TextAlign textAlign = TextAlign.left,
+    required final StrutStyle strutStyle,
+  }) extends StatefulWidget {
   @override
   State<ScrollText> createState() => ScrollTextState();
 }
 
-class ScrollTextState extends State<ScrollText> {
+class ScrollTextState() extends State<ScrollText> {
   late final ScrollController _scrollController;
   bool _isScrolling = false;
   bool _shouldShowFade = true; // 初始为true防止跳变

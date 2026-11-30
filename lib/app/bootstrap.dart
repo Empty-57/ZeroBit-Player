@@ -92,13 +92,13 @@ Future<void> initHive() async {
   // await Hive.deleteBoxFromDisk(HiveBoxes.dailyStatCacheBox);
   // await Hive.deleteBoxFromDisk(HiveBoxes.monthlySongCacheBox);
 
-  _hiveSafeRegisterAdapter<MusicCache>(MusicCacheAdapter());
-  _hiveSafeRegisterAdapter<SettingCache>(SettingCacheAdapter());
-  _hiveSafeRegisterAdapter<UserPlayListCache>(UserPlayListAdapter());
-  _hiveSafeRegisterAdapter<ScalableSettingCache>(ScalableSettingAdapter());
-  _hiveSafeRegisterAdapter<StatisticsCache>(StatisticsCacheAdapter());
-  _hiveSafeRegisterAdapter<DailyStatCache>(DailyStatCacheAdapter());
-  _hiveSafeRegisterAdapter<MonthlySongCache>(MonthlySongCacheAdapter());
+  _hiveSafeRegisterAdapter<MusicCache>(const MusicCacheAdapter());
+  _hiveSafeRegisterAdapter<SettingCache>(const SettingCacheAdapter());
+  _hiveSafeRegisterAdapter<UserPlayListCache>(const UserPlayListAdapter());
+  _hiveSafeRegisterAdapter<ScalableSettingCache>(const ScalableSettingAdapter());
+  _hiveSafeRegisterAdapter<StatisticsCache>(const StatisticsCacheAdapter());
+  _hiveSafeRegisterAdapter<DailyStatCache>(const DailyStatCacheAdapter());
+  _hiveSafeRegisterAdapter<MonthlySongCache>(const MonthlySongCacheAdapter());
 
   await _openSafeBox<MusicCache>(HiveBoxes.musicCacheBox);
   await _openSafeBox<SettingCache>(HiveBoxes.settingCacheBox);

@@ -14,14 +14,12 @@ import '../widgets/listening_habits_view.dart';
 import '../widgets/statistics_constant.dart';
 
 /// 统计页
-class StatisticsPage extends StatefulWidget {
-  const StatisticsPage({super.key});
-
+class const StatisticsPage({super.key}) extends StatefulWidget {
   @override
   State<StatisticsPage> createState() => _StatisticsPageState();
 }
 
-class _StatisticsPageState extends State<StatisticsPage> {
+class _StatisticsPageState() extends State<StatisticsPage> {
   int _tabIndex = 0;
   bool _isForward = true;
 
@@ -130,14 +128,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
 }
 
 /// 刷新按钮
-class _RefreshButton extends StatefulWidget {
-  const _RefreshButton();
-
+class const _RefreshButton() extends StatefulWidget {
   @override
   State<_RefreshButton> createState() => _RefreshButtonState();
 }
 
-class _RefreshButtonState extends State<_RefreshButton>
+class _RefreshButtonState() extends State<_RefreshButton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _spin = AnimationController(
     vsync: this,

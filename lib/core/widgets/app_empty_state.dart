@@ -9,20 +9,13 @@ const double _paddingV = 28.0;
 const double _paddingVDense = 14.0;
 
 /// 通用空状态
-class AppEmptyState extends StatelessWidget {
-  final String text;
-  final IconData icon;
-
-  /// 是否开启紧凑模式
-  final bool dense;
-
-  const AppEmptyState({
+class const AppEmptyState({
     super.key,
-    required this.text,
-    this.icon = PhosphorIconsLight.musicNotes,
-    this.dense = false,
-  });
-
+    required final String text,
+    final IconData icon = PhosphorIconsLight.musicNotes,
+    /// 是否开启紧凑模式
+  final bool dense = false,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

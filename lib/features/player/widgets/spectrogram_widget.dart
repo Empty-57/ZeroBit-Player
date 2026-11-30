@@ -10,7 +10,7 @@ import 'package:zerobit_player/features/player/widgets/play_page_constant.dart';
 import '../../../core/utils/logger.dart';
 import '../tools/fft_feed.dart';
 
-class _FeedTickerProvider implements TickerProvider {
+class _FeedTickerProvider() implements TickerProvider {
   @override
   Ticker createTicker(TickerCallback onTick) => Ticker(onTick);
 }
@@ -19,9 +19,7 @@ class _FeedTickerProvider implements TickerProvider {
 ///
 /// 所有可视化组件共享同一个实例（引用计数），即使同时挂载柱状频谱和波形图，
 /// 也只有一个拉取定时器、一份插值缓冲区
-class _SpectrumFeed {
-  _SpectrumFeed._();
-
+class _SpectrumFeed._() {
   static final _SpectrumFeed instance = _SpectrumFeed._();
 
   /// 两帧数据之间的插值时长
@@ -143,30 +141,23 @@ class _SpectrumFeed {
 const double pixelFactor = 0.7;
 
 /// 柱状频谱图
-class SpectrogramWidget extends StatefulWidget {
-  final LinearGradient gradient;
-  final double length;
-  final double barWidth;
-  final double paddingWidth;
-  final bool isPixelStyle;
-  final double pixelBlockHeight;
-  final double pixelBlockGap;
-
-  const SpectrogramWidget({
+class const SpectrogramWidget({
     super.key,
-    required this.gradient,
-    required this.length,
-    required this.barWidth,
-    required this.paddingWidth,
-    this.isPixelStyle = false,
-  }) : pixelBlockHeight = barWidth * pixelFactor,
-       pixelBlockGap = barWidth * 0.25;
+    required final LinearGradient gradient,
+    required final double length,
+    required final double barWidth,
+    required final double paddingWidth,
+    final bool isPixelStyle = false,
+  }) extends StatefulWidget {
+  final double pixelBlockHeight = barWidth * pixelFactor;
+  final double pixelBlockGap = barWidth * 0.25;
+
 
   @override
   State<SpectrogramWidget> createState() => SpectrogramWidgetState();
 }
 
-class SpectrogramWidgetState extends State<SpectrogramWidget> {
+class SpectrogramWidgetState() extends State<SpectrogramWidget> {
   final _SpectrumFeed _feed = _SpectrumFeed.instance;
 
   // 颜色缓存，颜色变化的时候更新 shader
@@ -254,29 +245,19 @@ class SpectrogramWidgetState extends State<SpectrogramWidget> {
   }
 }
 
-class _SpectrogramPainter extends SignalCustomPainter {
-  final _SpectrumFeed feed;
-  final Float32List points;
-  final ui.Shader shader;
-  final int length;
-  final double barWidth;
-  final double paddingWidth;
-  final bool isPixelStyle;
-  final double pixelBlockHeight;
-  final double pixelBlockGap;
-
-  _SpectrogramPainter({
+class _SpectrogramPainter({
     required Signal<double> frame,
-    required this.feed,
-    required this.points,
-    required this.shader,
-    required this.length,
-    required this.barWidth,
-    required this.paddingWidth,
-    required this.isPixelStyle,
-    required this.pixelBlockHeight,
-    required this.pixelBlockGap,
-  }) : super(signals: [frame]);
+    required final _SpectrumFeed feed,
+    required final Float32List points,
+    required final ui.Shader shader,
+    required final int length,
+    required final double barWidth,
+    required final double paddingWidth,
+    required final bool isPixelStyle,
+    required final double pixelBlockHeight,
+    required final double pixelBlockGap,
+  }) extends SignalCustomPainter {
+  this : super(signals: [frame]);
 
   final Paint _paint = Paint()
     ..style = PaintingStyle.stroke
@@ -371,25 +352,18 @@ const double _waveGlowSigma = 4.0;
 
 /// 波形图
 // TODO: Memory Leak
-class WaveSpectrogramWidget extends StatefulWidget {
-  final double length;
-  final double width;
-  final Color color;
-  final bool isFill;
-
-  const WaveSpectrogramWidget({
+class const WaveSpectrogramWidget({
     super.key,
-    required this.length,
-    required this.width,
-    this.isFill = false,
-    required this.color,
-  });
-
+    required final double length,
+    required final double width,
+    final bool isFill = false,
+    required final Color color,
+  }) extends StatefulWidget {
   @override
   State<WaveSpectrogramWidget> createState() => _WaveSpectrogramWidgetState();
 }
 
-class _WaveSpectrogramWidgetState extends State<WaveSpectrogramWidget> {
+class _WaveSpectrogramWidgetState() extends State<WaveSpectrogramWidget> {
   final _SpectrumFeed _feed = _SpectrumFeed.instance;
 
   /// 复用的Path：通过 reset 复用底层缓冲区，避免每帧反复分配

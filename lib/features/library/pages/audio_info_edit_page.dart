@@ -41,14 +41,11 @@ const double _ctrlButtonHeight = 42.0;
 const double _inlineSpinnerSize = 16.0;
 const double _inlineSpinnerStroke = 2.0;
 
-class _NetworkCoverSearchController {
-  final String initialTitle;
-  final String initialArtist;
-
-  _NetworkCoverSearchController({
-    required this.initialTitle,
-    required this.initialArtist,
+class _NetworkCoverSearchController({
+    required final String initialTitle,
+    required final String initialArtist,
   }) {
+  this {
     _stopSearchEffect = effect(() {
       final params = _searchParams.value;
       _loadSearch(params.query, params.offset, ++_requestId, params.apiIndex);
@@ -142,17 +139,12 @@ class _NetworkCoverSearchController {
   }
 }
 
-class _NetworkCoverDialog extends StatefulWidget {
-  final String title;
-  final String artist;
-
-  const _NetworkCoverDialog({required this.title, required this.artist});
-
+class const _NetworkCoverDialog({required final String title, required final String artist}) extends StatefulWidget {
   @override
   State<_NetworkCoverDialog> createState() => _NetworkCoverDialogState();
 }
 
-class _NetworkCoverDialogState extends State<_NetworkCoverDialog> {
+class _NetworkCoverDialogState() extends State<_NetworkCoverDialog> {
   late final _NetworkCoverSearchController _controller;
   late final TextEditingController _textEditingController;
   bool _isDownloading = false;
@@ -396,36 +388,22 @@ class _NetworkCoverDialogState extends State<_NetworkCoverDialog> {
 }
 
 /// 封面来源
-sealed class _CoverSource {
-  const _CoverSource();
-}
+sealed class const _CoverSource();
 
 /// 文件中原有的封面
-class _ExistingCover extends _CoverSource {
-  final Uint8List bytes;
-
-  const _ExistingCover(this.bytes);
-}
+class const _ExistingCover(final Uint8List bytes) extends _CoverSource;
 
 /// 用户新指定的封面
-class _PendingCover extends _CoverSource {
-  final Uint8List bytes;
+class const _PendingCover(final Uint8List bytes) extends _CoverSource;
 
-  const _PendingCover(this.bytes);
-}
+class const _NoCover() extends _CoverSource;
 
-class _NoCover extends _CoverSource {
-  const _NoCover();
-}
-
-class AudioInfoEditorPage extends StatefulWidget {
-  const AudioInfoEditorPage({super.key});
-
+class const AudioInfoEditorPage({super.key}) extends StatefulWidget {
   @override
   State<AudioInfoEditorPage> createState() => _AudioInfoEditorPageState();
 }
 
-class _AudioInfoEditorPageState extends State<AudioInfoEditorPage> {
+class _AudioInfoEditorPageState() extends State<AudioInfoEditorPage> {
   final _isBusy = signal(false);
   final _isCoverLoading = signal(true);
   final _coverSource = signal<_CoverSource>(const _NoCover());
@@ -875,19 +853,12 @@ class _AudioInfoEditorPageState extends State<AudioInfoEditorPage> {
 }
 
 /// 封面面板
-class _CoverPanel extends StatelessWidget {
-  final Uint8List bytes;
-  final bool isLoading;
-  final bool hasCover;
-  final VoidCallback? onTap;
-
-  const _CoverPanel({
-    required this.bytes,
-    required this.isLoading,
-    required this.hasCover,
-    required this.onTap,
-  });
-
+class const _CoverPanel({
+    required final Uint8List bytes,
+    required final bool isLoading,
+    required final bool hasCover,
+    required final VoidCallback? onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -1009,23 +980,14 @@ class _CoverPanel extends StatelessWidget {
 }
 
 /// 一张只读信息卡
-class _InfoCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-
-  /// 键值对列表
-  final List<(String, String)> entries;
-
-  /// 末项允许的行数
-  final int lastEntryMaxLines;
-
-  const _InfoCard({
-    required this.icon,
-    required this.title,
-    required this.entries,
-    this.lastEntryMaxLines = 1,
-  });
-
+class const _InfoCard({
+    required final IconData icon,
+    required final String title,
+    /// 键值对列表
+  required final List<(String, String)> entries,
+    /// 末项允许的行数
+  final int lastEntryMaxLines = 1,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -1091,21 +1053,13 @@ class _InfoCard extends StatelessWidget {
   }
 }
 
-class _InfoEntry extends StatelessWidget {
-  final String label;
-  final String value;
-  final TextStyle labelStyle;
-  final TextStyle valueStyle;
-  final int maxLines;
-
-  const _InfoEntry({
-    required this.label,
-    required this.value,
-    required this.labelStyle,
-    required this.valueStyle,
-    required this.maxLines,
-  });
-
+class const _InfoEntry({
+    required final String label,
+    required final String value,
+    required final TextStyle labelStyle,
+    required final TextStyle valueStyle,
+    required final int maxLines,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -1128,19 +1082,12 @@ class _InfoEntry extends StatelessWidget {
   }
 }
 
-class _ActionButton extends StatelessWidget {
-  final String label;
-  final VoidCallback onPressed;
-  final bool isPrimary;
-  final IconData? icon;
-
-  const _ActionButton({
-    required this.label,
-    required this.onPressed,
-    this.isPrimary = false,
-    this.icon,
-  });
-
+class const _ActionButton({
+    required final String label,
+    required final VoidCallback onPressed,
+    final bool isPrimary = false,
+    final IconData? icon,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final btn = isPrimary ? AppButton.filled : AppButton.secondary;

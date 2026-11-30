@@ -21,29 +21,18 @@ import '../../../core/widgets/audio_ctrl_btn.dart';
 import '../../../core/widgets/nil.dart';
 import '../models/lyric_model.dart';
 
-class _LyricsStyleData {
-  final TextStyle lyricStyle;
-  final TextStyle tsLyricStyle;
-  final TextStyle romaLyricStyle;
-  final TextStyle furiganaLyricStyle;
-  final TextStyle interludeLyricStyle;
-  final StrutStyle strutStyle;
-  final Color hoverColor;
-  final Color? mixColor;
-
-  const _LyricsStyleData({
-    required this.lyricStyle,
-    required this.tsLyricStyle,
-    required this.romaLyricStyle,
-    required this.furiganaLyricStyle,
-    required this.interludeLyricStyle,
-    required this.strutStyle,
-    required this.hoverColor,
-    required this.mixColor,
+class const _LyricsStyleData({
+    required final TextStyle lyricStyle,
+    required final TextStyle tsLyricStyle,
+    required final TextStyle romaLyricStyle,
+    required final TextStyle furiganaLyricStyle,
+    required final TextStyle interludeLyricStyle,
+    required final StrutStyle strutStyle,
+    required final Color hoverColor,
+    required final Color? mixColor,
   });
-}
 
-class _LyricsStyle {
+class _LyricsStyle() {
   final _styles = computed(_createStyles);
 
   _LyricsStyleData get value => _styles.value;
@@ -90,14 +79,12 @@ class _LyricsStyle {
   void dispose() => _styles.dispose();
 }
 
-class LyricsRender extends StatefulWidget {
-  const LyricsRender({super.key});
-
+class const LyricsRender({super.key}) extends StatefulWidget {
   @override
   State<LyricsRender> createState() => _LyricsRenderState();
 }
 
-class _LyricsRenderState extends State<LyricsRender> {
+class _LyricsRenderState() extends State<LyricsRender> {
   final AudioController _audioController = AudioController.instance;
   final SettingController _settingController = SettingController.instance;
   final LyricController _lyricController = LyricController.instance;
@@ -342,11 +329,7 @@ class _LyricsRenderState extends State<LyricsRender> {
   }
 }
 
-class _NoLyricsPlaceholder extends StatelessWidget {
-  const _NoLyricsPlaceholder({required this.stylePackage});
-
-  final _LyricsStyle stylePackage;
-
+class const _NoLyricsPlaceholder({required final _LyricsStyle stylePackage}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -369,53 +352,27 @@ class _NoLyricsPlaceholder extends StatelessWidget {
 }
 
 /// 独立的歌词行组件
-class _StaggeredLyricItem extends StatelessWidget {
-  final int index;
-
-  final LyricController lyricController;
-
-  final String lrcType;
-  final dynamic lineText;
-  final List<WordEntry>? furiganaWords;
-  final String translateText;
-  final String romaText;
-  final double startTime;
-
-  final int lrcAlignment;
-  final TextAlign textAlign;
-  final EdgeInsets lrcPadding;
-  final bool showTranslate;
-  final bool showRoma;
-  final bool useSpringScroll;
-  final bool useBlur;
-  final bool showKana;
-
-  final _LyricsStyle stylePackage;
-
-  final void Function(double) onClick;
-
-  const _StaggeredLyricItem({
+class const _StaggeredLyricItem({
     super.key,
-    required this.index,
-    required this.lyricController,
-    required this.lrcType,
-    required this.lineText,
-    required this.furiganaWords,
-    required this.translateText,
-    required this.romaText,
-    required this.startTime,
-    required this.stylePackage,
-    required this.lrcAlignment,
-    required this.lrcPadding,
-    required this.textAlign,
-    required this.showTranslate,
-    required this.showRoma,
-    required this.useSpringScroll,
-    required this.useBlur,
-    required this.onClick,
-    required this.showKana,
-  });
-
+    required final int index,
+    required final LyricController lyricController,
+    required final String lrcType,
+    required final dynamic lineText,
+    required final List<WordEntry>? furiganaWords,
+    required final String translateText,
+    required final String romaText,
+    required final double startTime,
+    required final _LyricsStyle stylePackage,
+    required final int lrcAlignment,
+    required final EdgeInsets lrcPadding,
+    required final TextAlign textAlign,
+    required final bool showTranslate,
+    required final bool showRoma,
+    required final bool useSpringScroll,
+    required final bool useBlur,
+    required final void Function(double) onClick,
+    required final bool showKana,
+  }) extends StatelessWidget {
   Widget _createAnimatedScaleWidget({
     required Widget child,
     required bool isCurrent,
@@ -571,19 +528,12 @@ class _StaggeredLyricItem extends StatelessWidget {
   }
 }
 
-class _LyricLineContainer extends StatelessWidget {
-  final VoidCallback onTap;
-  final EdgeInsets padding;
-  final Color hoverColor;
-  final Widget child;
-
-  const _LyricLineContainer({
-    required this.onTap,
-    required this.padding,
-    required this.hoverColor,
-    required this.child,
-  });
-
+class const _LyricLineContainer({
+    required final VoidCallback onTap,
+    required final EdgeInsets padding,
+    required final Color hoverColor,
+    required final Widget child,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HoverBuilder(

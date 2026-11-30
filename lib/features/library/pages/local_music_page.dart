@@ -5,9 +5,7 @@ import 'package:zerobit_player/features/library/controller/music_cache_ctrl.dart
 
 import '../widgets/audio_list_view/audio_list_view.dart';
 
-class LocalMusicPage extends StatelessWidget {
-  const LocalMusicPage({super.key});
-
+class const LocalMusicPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = MusicCacheController.instance;

@@ -7,9 +7,7 @@ import 'package:zerobit_player/features/statistics/controller/statistics_ctrl.da
 import 'package:zerobit_player/features/statistics/widgets/statistics_constant.dart';
 
 /// 曲库概览
-class LibraryOverview extends StatelessWidget {
-  const LibraryOverview({super.key});
-
+class const LibraryOverview({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -99,21 +97,13 @@ class LibraryOverview extends StatelessWidget {
   }
 }
 
-class _OverviewTile extends StatelessWidget {
-  final String value;
-  final String label;
-  final IconData icon;
-  final TextStyle valueStyle;
-  final TextStyle labelStyle;
-
-  const _OverviewTile({
-    required this.value,
-    required this.label,
-    required this.icon,
-    required this.valueStyle,
-    required this.labelStyle,
-  });
-
+class const _OverviewTile({
+    required final String value,
+    required final String label,
+    required final IconData icon,
+    required final TextStyle valueStyle,
+    required final TextStyle labelStyle,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

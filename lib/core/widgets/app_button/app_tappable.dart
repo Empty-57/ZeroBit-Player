@@ -2,31 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 
 /// 仅提供 Hover 动画、点击事件与 Tooltip
-class AppTappable extends StatefulWidget {
-  final VoidCallback? onPressed;
-  final String? tooltip;
-  final BorderRadius borderRadius;
-  final Color? background;
-  final Color? hoverBackground;
-  final BoxBorder? border;
-  final Widget child;
-
-  const AppTappable({
+class const AppTappable({
     super.key,
-    required this.onPressed,
-    required this.child,
-    this.tooltip,
-    this.borderRadius = AppRadius.xsAll,
-    this.background,
-    this.hoverBackground,
-    this.border,
-  });
-
+    required final VoidCallback? onPressed,
+    required final Widget child,
+    final String? tooltip,
+    final BorderRadius borderRadius = AppRadius.xsAll,
+    final Color? background,
+    final Color? hoverBackground,
+    final BoxBorder? border,
+  }) extends StatefulWidget {
   @override
   State<AppTappable> createState() => _AppTappableState();
 }
 
-class _AppTappableState extends State<AppTappable> {
+class _AppTappableState() extends State<AppTappable> {
   bool _hovered = false;
 
   @override

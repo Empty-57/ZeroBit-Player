@@ -16,31 +16,18 @@ typedef FolderTreeStyles = ({
 });
 
 /// 单行树节点：缩进线 + 文件夹或音乐内容
-class FolderTreeRowView extends StatelessWidget {
-  final FolderTreeRow row;
-  final FolderTreeStyles styles;
-  final Color lineColor;
-
-  /// 音乐行对应的元数据，文件夹行为 null
-  final MusicCache? metadata;
-
-  /// 当前播放路径，用于高亮正在播放的那一行
-  final Signal<String> currentPath;
-
-  final bool isExpanded;
-  final VoidCallback onTap;
-
-  const FolderTreeRowView({
+class const FolderTreeRowView({
     super.key,
-    required this.row,
-    required this.styles,
-    required this.lineColor,
-    required this.metadata,
-    required this.currentPath,
-    required this.isExpanded,
-    required this.onTap,
-  });
-
+    required final FolderTreeRow row,
+    required final FolderTreeStyles styles,
+    required final Color lineColor,
+    /// 音乐行对应的元数据，文件夹行为 null
+  required final MusicCache? metadata,
+    /// 当前播放路径，用于高亮正在播放的那一行
+  required final Signal<String> currentPath,
+    required final bool isExpanded,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final depth = row.lines.length;
@@ -78,21 +65,13 @@ class FolderTreeRowView extends StatelessWidget {
 }
 
 /// 行的点击区域外观
-class _RowShell extends StatelessWidget {
-  final Widget child;
-  final VoidCallback onTap;
-  final String tooltip;
-
-  /// 正在播放
-  final bool highlighted;
-
-  const _RowShell({
-    required this.child,
-    required this.onTap,
-    required this.tooltip,
-    this.highlighted = false,
-  });
-
+class const _RowShell({
+    required final Widget child,
+    required final VoidCallback onTap,
+    required final String tooltip,
+    /// 正在播放
+  final bool highlighted = false,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.ghost(
@@ -107,19 +86,12 @@ class _RowShell extends StatelessWidget {
   }
 }
 
-class _FolderRow extends StatelessWidget {
-  final FolderTreeNode node;
-  final FolderTreeStyles styles;
-  final bool isExpanded;
-  final VoidCallback onTap;
-
-  const _FolderRow({
-    required this.node,
-    required this.styles,
-    required this.isExpanded,
-    required this.onTap,
-  });
-
+class const _FolderRow({
+    required final FolderTreeNode node,
+    required final FolderTreeStyles styles,
+    required final bool isExpanded,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -161,21 +133,13 @@ class _FolderRow extends StatelessWidget {
   }
 }
 
-class _MusicRow extends StatelessWidget {
-  final FolderTreeNode node;
-  final MusicCache? metadata;
-  final FolderTreeStyles styles;
-  final bool isPlaying;
-  final VoidCallback onTap;
-
-  const _MusicRow({
-    required this.node,
-    required this.metadata,
-    required this.styles,
-    required this.isPlaying,
-    required this.onTap,
-  });
-
+class const _MusicRow({
+    required final FolderTreeNode node,
+    required final MusicCache? metadata,
+    required final FolderTreeStyles styles,
+    required final bool isPlaying,
+    required final VoidCallback onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final meta = metadata;
@@ -232,12 +196,7 @@ class _MusicRow extends StatelessWidget {
 }
 
 /// 缩进线绘制：每一层一根竖线，最后一层带拐角横线接到节点上
-class FolderIndentPainter extends CustomPainter {
-  final List<bool> lines;
-  final Color color;
-
-  const FolderIndentPainter({required this.lines, required this.color});
-
+class const FolderIndentPainter({required final List<bool> lines, required final Color color}) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final depth = lines.length;

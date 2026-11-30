@@ -5,7 +5,7 @@ import 'app_button/app_button.dart';
 import 'app_button/app_button_style.dart';
 
 /// 对话框通用尺寸
-abstract final class AppDialogSpec {
+abstract final class AppDialogSpec() {
   /// 常规对话框相对窗口的尺寸
   static const double widthFactor = 0.5;
   static const double heightFactor = 0.5;
@@ -22,34 +22,21 @@ abstract final class AppDialogSpec {
 }
 
 /// 应用级对话框外壳。
-class AppDialog extends StatelessWidget {
-  final String title;
-  final Widget content;
-
-  /// 自定义底部操作区。标准的「取消 / 确定」用 [AppDialogActions]
-  final Widget? footer;
-
-  /// 宽度比例，null 时按内容自适应，要求内容有固有宽高
-  final double? widthFactor;
-
-  /// 高度比例，null 时按内容自适应
-  final double? heightFactor;
-
-  /// 内容区内边距
-  final EdgeInsetsGeometry contentPadding;
-
-  const AppDialog({
+class const AppDialog({
     super.key,
-    required this.title,
-    required this.content,
-    this.footer,
-    this.widthFactor = AppDialogSpec.widthFactor,
-    this.heightFactor = AppDialogSpec.heightFactor,
-    this.contentPadding = const EdgeInsets.only(top: AppSpacing.sm),
-  });
-
+    required final String title,
+    required final Widget content,
+    /// 自定义底部操作区。标准的「取消 / 确定」用 [AppDialogActions]
+  final Widget? footer,
+    /// 宽度比例，null 时按内容自适应，要求内容有固有宽高
+  final double? widthFactor = AppDialogSpec.widthFactor,
+    /// 高度比例，null 时按内容自适应
+  final double? heightFactor = AppDialogSpec.heightFactor,
+    /// 内容区内边距
+  final EdgeInsetsGeometry contentPadding = const EdgeInsets.only(top: AppSpacing.sm),
+  }) extends StatelessWidget {
   /// 带标准「取消 / 确定」的小对话框，尺寸默认按内容自适应
-  factory AppDialog.confirm({
+  factory confirm({
     Key? key,
     required String title,
     required Widget content,
@@ -116,45 +103,25 @@ class AppDialog extends StatelessWidget {
 }
 
 /// 对话框底部的标准操作区：左侧可选的附加操作，右侧「取消 / 确定」
-class AppDialogActions extends StatelessWidget {
-  /// 为 null 时确定键禁用
-  final VoidCallback? onConfirm;
-
-  /// 为 null 时直接关闭对话框
-  final VoidCallback? onCancel;
-
-  final String confirmLabel;
-  final String cancelLabel;
-  final IconData? confirmIcon;
-
-  /// 是否是破坏性动作
-  final bool isDangerous;
-
-  /// 是否执行中
-  final bool loading;
-
-  /// 是否只留取消键
-  final bool showConfirm;
-
-  /// 左侧附加组件
-  final Widget? leading;
-
-  final double? width;
-
-  const AppDialogActions({
+class const AppDialogActions({
     super.key,
-    this.onConfirm,
-    this.onCancel,
-    this.confirmLabel = '确定',
-    this.cancelLabel = '取消',
-    this.confirmIcon,
-    this.isDangerous = false,
-    this.loading = false,
-    this.showConfirm = true,
-    this.leading,
-    this.width,
-  });
-
+    /// 为 null 时确定键禁用
+  final VoidCallback? onConfirm,
+    /// 为 null 时直接关闭对话框
+  final VoidCallback? onCancel,
+    final String confirmLabel = '确定',
+    final String cancelLabel = '取消',
+    final IconData? confirmIcon,
+    /// 是否是破坏性动作
+  final bool isDangerous = false,
+    /// 是否执行中
+  final bool loading = false,
+    /// 是否只留取消键
+  final bool showConfirm = true,
+    /// 左侧附加组件
+  final Widget? leading,
+    final double? width,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(

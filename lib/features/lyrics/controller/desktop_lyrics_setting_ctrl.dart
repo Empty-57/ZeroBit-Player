@@ -5,9 +5,7 @@ import 'package:zerobit_player/features/lyrics/server/desktop_lyrics_server.dart
 
 import '../../../core/constants/shared_preferences_key.dart';
 
-class DesktopLyricsSettingController {
-  DesktopLyricsSettingController._();
-
+class DesktopLyricsSettingController._() {
   static final instance = DesktopLyricsSettingController._();
   final DesktopLyricsSever _desktopLyricsSever = DesktopLyricsSever.instance;
   final fontFamily = signal("Microsoft YaHei Light");

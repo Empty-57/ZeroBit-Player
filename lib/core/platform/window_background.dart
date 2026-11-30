@@ -6,9 +6,7 @@ import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 
 /// 桌面背景图组件
-class WindowBackgroundImage extends StatelessWidget {
-  const WindowBackgroundImage({super.key});
-
+class const WindowBackgroundImage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned.fill(
@@ -49,9 +47,7 @@ class WindowBackgroundImage extends StatelessWidget {
 }
 
 /// 背景半透明蒙层组件
-class WindowBackgroundOverlay extends StatelessWidget {
-  const WindowBackgroundOverlay({super.key});
-
+class const WindowBackgroundOverlay({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned.fill(

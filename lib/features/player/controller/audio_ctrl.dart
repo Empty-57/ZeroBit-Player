@@ -32,7 +32,7 @@ import '../../lyrics/parsers/get_lyrics.dart';
 import '../../lyrics/parsers/parse_lyrics.dart';
 import '../../lyrics/parsers/save_lyric.dart';
 
-enum AudioState { stop, playing, pause, ended }
+enum AudioState() { stop, playing, pause, ended }
 
 Future<List<int>> _quantizeCover(Uint8List rgbaBytes) async {
   final pixelCount = rgbaBytes.length >> 2;
@@ -48,9 +48,7 @@ Future<List<int>> _quantizeCover(Uint8List rgbaBytes) async {
   return Score.score(quantizerResult.colorToCount);
 }
 
-class AudioController {
-  AudioController._();
-
+class AudioController._() {
   static final AudioController instance = AudioController._();
 
   int _metadataGeneration = 0; // 防异步竞态版本号

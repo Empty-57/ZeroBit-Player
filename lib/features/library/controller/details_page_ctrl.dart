@@ -13,12 +13,7 @@ import '../../../core/storage/models/music_cache_model.dart';
 import '../../../core/utils/details_ctrl_mixin.dart';
 import '../../../core/utils/logger.dart';
 
-class DetailsPageController with DetailsPageControllerBase {
-  final List<String> pathList;
-  final String operateArea;
-
-  DetailsPageController({required this.pathList, required this.operateArea});
-
+class DetailsPageController({required final List<String> pathList, required final String operateArea}) with DetailsPageControllerBase {
   MusicCacheController get _musicCacheController =>
       MusicCacheController.instance;
 

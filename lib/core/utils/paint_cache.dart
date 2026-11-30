@@ -3,9 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 
 /// ImageFilter缓存类
-class ImageFilterCache {
-  const ImageFilterCache._();
-
+class const ImageFilterCache._() {
   static final Map<int, ui.ImageFilter> _blurCache = {};
 
   /// 缓存上限
@@ -39,10 +37,7 @@ class ImageFilterCache {
 }
 
 /// 按 (矩形尺寸 + 渐变参数) 缓存 [ui.Shader]。
-class GradientShaderCache {
-  GradientShaderCache({this.maxSize = 8});
-
-  final int maxSize;
+class GradientShaderCache({final int maxSize = 8}) {
   final Map<_ShaderKey, ui.Shader> _cache = {};
 
   ui.Shader shader({required Gradient gradient, required ui.Rect rect}) {
@@ -73,12 +68,7 @@ class GradientShaderCache {
   }
 }
 
-class _ShaderKey {
-  const _ShaderKey(this.gradient, this.rect);
-
-  final Gradient gradient;
-  final ui.Rect rect;
-
+class const _ShaderKey(final Gradient gradient, final ui.Rect rect) {
   @override
   bool operator ==(Object other) =>
       other is _ShaderKey && other.rect == rect && other.gradient == gradient;

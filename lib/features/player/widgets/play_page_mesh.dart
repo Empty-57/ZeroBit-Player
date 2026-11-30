@@ -14,9 +14,7 @@ final AnimatedMeshGradientOptions _meshOptions = AnimatedMeshGradientOptions(
 
 final Widget _meshChild = Container();
 
-class PlayPageMesh extends StatelessWidget {
-  const PlayPageMesh({super.key});
-
+class const PlayPageMesh({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(

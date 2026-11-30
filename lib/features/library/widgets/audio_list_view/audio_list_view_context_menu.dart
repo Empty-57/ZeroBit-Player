@@ -17,7 +17,7 @@ import '../../../../core/widgets/app_button/app_button.dart';
 import 'audio_list_view_constant.dart';
 
 /// 列表项右键菜单的状态
-class MusicContextMenuController {
+class MusicContextMenuController() {
   final menuController = MenuController();
 
   Offset? cursorPosition;
@@ -39,18 +39,12 @@ class MusicContextMenuController {
 /// 右键菜单浮层。
 ///
 /// 位置由 [_MenuPositionDelegate] 算出
-class MusicContextMenuOverlay extends StatelessWidget {
-  final MusicContextMenuController controller;
-  final String userKey;
-  final bool showRemove;
-
-  const MusicContextMenuOverlay({
+class const MusicContextMenuOverlay({
     super.key,
-    required this.controller,
-    required this.userKey,
-    required this.showRemove,
-  });
-
+    required final MusicContextMenuController controller,
+    required final String userKey,
+    required final bool showRemove,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final metadata = controller.metadata;
@@ -242,11 +236,7 @@ class MusicContextMenuOverlay extends StatelessWidget {
 }
 
 /// 把菜单摆进可视区域内
-class _MenuPositionDelegate extends SingleChildLayoutDelegate {
-  final Offset cursor;
-
-  const _MenuPositionDelegate({required this.cursor});
-
+class const _MenuPositionDelegate({required final Offset cursor}) extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
       constraints.loosen();
@@ -278,25 +268,15 @@ class _MenuPositionDelegate extends SingleChildLayoutDelegate {
 }
 
 /// 普通菜单项
-class _MenuAction extends StatelessWidget {
-  final MenuController menuController;
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final String? tooltip;
-
-  /// 危险动作
-  final bool danger;
-
-  const _MenuAction({
-    required this.menuController,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.tooltip,
-    this.danger = false,
-  });
-
+class const _MenuAction({
+    required final MenuController menuController,
+    required final IconData icon,
+    required final String label,
+    required final VoidCallback onTap,
+    final String? tooltip,
+    /// 危险动作
+  final bool danger = false,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.ghost(
@@ -316,9 +296,7 @@ class _MenuAction extends StatelessWidget {
   }
 }
 
-class _MenuDivider extends StatelessWidget {
-  const _MenuDivider();
-
+class const _MenuDivider() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Divider(
@@ -331,25 +309,14 @@ class _MenuDivider extends StatelessWidget {
   }
 }
 
-class _SubmenuEntry {
-  final String label;
-  final VoidCallback onTap;
-
-  const _SubmenuEntry({required this.label, required this.onTap});
-}
+class const _SubmenuEntry({required final String label, required final VoidCallback onTap});
 
 /// 带子菜单的项
-class _MenuSubmenu extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final List<_SubmenuEntry> entries;
-
-  const _MenuSubmenu({
-    required this.icon,
-    required this.label,
-    required this.entries,
-  });
-
+class const _MenuSubmenu({
+    required final IconData icon,
+    required final String label,
+    required final List<_SubmenuEntry> entries,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final noSplash = ButtonStyle(

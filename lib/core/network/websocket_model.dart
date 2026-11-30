@@ -1,11 +1,11 @@
-abstract class LyricsMessageType {
+abstract class LyricsMessageType() {
   static const data = 'data';
   static const nextData = 'nextData';
   static const position = 'position';
   static const cmd = 'cmd';
 }
 
-abstract class SeverCmdType {
+abstract class SeverCmdType() {
   static const shutdown = 'shutdown';
   static const changeStatus = 'changeStatus';
   static const setFontSize = 'setFontSize';
@@ -26,7 +26,7 @@ abstract class SeverCmdType {
   static const setShowKana = 'setShowKana';
 }
 
-abstract class ClientCmdType {
+abstract class ClientCmdType() {
   static const toggle = 'toggle';
   static const next = 'next';
   static const previous = 'previous';
@@ -41,7 +41,7 @@ abstract class ClientCmdType {
   static const setWindowHeight = 'setWindowHeight';
 }
 
-class LyricsIOModel {
+class LyricsIOModel() {
   static Map<String, dynamic> sendData(
     dynamic lyrics,
     String translate,

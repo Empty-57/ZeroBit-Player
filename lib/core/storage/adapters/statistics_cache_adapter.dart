@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/statistics_cache_model.dart';
 
-class StatisticsCacheAdapter extends TypeAdapter<StatisticsCache> {
+class const StatisticsCacheAdapter() extends TypeAdapter<StatisticsCache> {
   @override
   int get typeId => HiveTypes.statisticsCache;
 

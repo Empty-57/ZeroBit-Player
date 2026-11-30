@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
-abstract class LyricConstants {
+abstract class LyricConstants() {
   static const double audioCtrlBarHeight = 96;
   static const double controllerBarHeight = 48;
   static const double highLightAlpha = 0.9;

@@ -7,15 +7,13 @@ import 'package:path_provider/path_provider.dart';
 
 const String logsDirectory = 'zerobit_logs';
 
-class RestrictionFileOutput extends AdvancedFileOutput {
-  static final RegExp _ansiRegex = RegExp(r'\x1B\[[0-?]*[ -/]*[@-~]');
-
-  RestrictionFileOutput({
+class RestrictionFileOutput({
     required super.path,
     super.maxFileSizeKB,
     super.latestFileName,
     super.fileNameFormatter,
-  });
+  }) extends AdvancedFileOutput {
+  static final RegExp _ansiRegex = RegExp(r'\x1B\[[0-?]*[ -/]*[@-~]');
 
   @override
   void output(OutputEvent event) {
@@ -34,10 +32,8 @@ class RestrictionFileOutput extends AdvancedFileOutput {
 }
 
 /// 全局 Logger 单例工具类
-class LoggerUni {
+class LoggerUni._() {
   static late final Logger _logger;
-
-  LoggerUni._();
 
   static Future<void> init() async {
     final docDir = await getApplicationDocumentsDirectory();

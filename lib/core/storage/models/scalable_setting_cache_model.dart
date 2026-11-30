@@ -1,5 +1,1 @@
-class ScalableSettingCache {
-  final Map<dynamic, dynamic> config;
-
-  const ScalableSettingCache({required this.config});
-}
+class const ScalableSettingCache({required final Map<dynamic, dynamic> config});

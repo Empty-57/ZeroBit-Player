@@ -8,25 +8,18 @@ import '../../features/library/widgets/audio_list_view/audio_list_view_constant.
 import '../utils/details_ctrl_mixin.dart';
 import 'app_button/app_button.dart';
 
-class FloatingButton extends StatefulWidget {
-  final ScrollController scrollControllerList;
-  final ScrollController scrollControllerGrid;
-  final DetailsPageControllerBase controller;
-  final int gridColumns;
-
-  const FloatingButton({
+class const FloatingButton({
     super.key,
-    required this.scrollControllerList,
-    required this.scrollControllerGrid,
-    required this.controller,
-    required this.gridColumns,
-  });
-
+    required final ScrollController scrollControllerList,
+    required final ScrollController scrollControllerGrid,
+    required final DetailsPageControllerBase controller,
+    required final int gridColumns,
+  }) extends StatefulWidget {
   @override
   State<FloatingButton> createState() => _FloatingButtonState();
 }
 
-class _FloatingButtonState extends State<FloatingButton> {
+class _FloatingButtonState() extends State<FloatingButton> {
   final AudioController _audioController = AudioController.instance;
   late final EffectCleanup _jumpWorker;
 
@@ -151,21 +144,13 @@ class _FloatingButtonState extends State<FloatingButton> {
   }
 }
 
-class _FloatingBtn extends StatelessWidget {
-  final String tooltip;
-  final IconData icon;
-  final VoidCallback? onPressed;
-
-  /// 用主色前景
-  final bool emphasize;
-
-  const _FloatingBtn({
-    required this.tooltip,
-    required this.icon,
-    this.onPressed,
-    this.emphasize = false,
-  });
-
+class const _FloatingBtn({
+    required final String tooltip,
+    required final IconData icon,
+    final VoidCallback? onPressed,
+    /// 用主色前景
+  final bool emphasize = false,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppButton.icon(

@@ -26,9 +26,7 @@ const double _bottomInset = _itemHeight * 2;
 /// 小对话框的内容宽度
 const double _dialogContentWidth = 400.0;
 
-class PlayListPreviewPage extends StatelessWidget {
-  const PlayListPreviewPage({super.key});
-
+class const PlayListPreviewPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
@@ -45,9 +43,7 @@ class PlayListPreviewPage extends StatelessWidget {
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header();
-
+class const _Header() extends StatelessWidget {
   Future<void> _create(BuildContext context) async {
     final name = await showPlaylistNameDialog(context, title: '新建歌单');
     if (name == null) return;
@@ -98,9 +94,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _PlayListView extends StatelessWidget {
-  const _PlayListView();
-
+class const _PlayListView() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = UserPlayListController.instance;
@@ -142,18 +136,12 @@ class _PlayListView extends StatelessWidget {
   }
 }
 
-class _PlayListTile extends StatelessWidget {
-  final UserPlayListCache item;
-  final TextStyle titleStyle;
-  final TextStyle subStyle;
-
-  const _PlayListTile({
+class const _PlayListTile({
     super.key,
-    required this.item,
-    required this.titleStyle,
-    required this.subStyle,
-  });
-
+    required final UserPlayListCache item,
+    required final TextStyle titleStyle,
+    required final TextStyle subStyle,
+  }) extends StatelessWidget {
   String get _displayName => UserPlayListController.displayNameOf(item.userKey);
 
   void _open(BuildContext context) {
@@ -264,17 +252,12 @@ Future<String?> showPlaylistNameDialog(
 }
 
 /// 输入框所在的对话框
-class _PlaylistNameDialog extends StatefulWidget {
-  final String title;
-  final String initialText;
-
-  const _PlaylistNameDialog({required this.title, required this.initialText});
-
+class const _PlaylistNameDialog({required final String title, required final String initialText}) extends StatefulWidget {
   @override
   State<_PlaylistNameDialog> createState() => _PlaylistNameDialogState();
 }
 
-class _PlaylistNameDialogState extends State<_PlaylistNameDialog> {
+class _PlaylistNameDialogState() extends State<_PlaylistNameDialog> {
   late final TextEditingController _textController;
 
   @override

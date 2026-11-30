@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/music_cache_model.dart';
 
-class MusicCacheAdapter extends TypeAdapter<MusicCache> {
+class const MusicCacheAdapter() extends TypeAdapter<MusicCache> {
   @override
   int get typeId => HiveTypes.musicCache;
 

@@ -9,11 +9,7 @@ import 'audio_list_view_args.dart';
 import 'audio_list_view_constant.dart';
 
 /// 列表页头部
-class AudioPageHeader extends StatelessWidget {
-  final AudioListViewArgs args;
-
-  const AudioPageHeader({super.key, required this.args});
-
+class const AudioPageHeader({super.key, required final AudioListViewArgs args}) extends StatelessWidget {
   bool get _showCover =>
       args.operateArea != OperateArea.allMusic &&
       args.operateArea != OperateArea.foldersDetails;
@@ -60,11 +56,7 @@ class AudioPageHeader extends StatelessWidget {
   }
 }
 
-class _HeaderCover extends StatelessWidget {
-  final AudioListViewArgs args;
-
-  const _HeaderCover({required this.args});
-
+class const _HeaderCover({required final AudioListViewArgs args}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Hero(

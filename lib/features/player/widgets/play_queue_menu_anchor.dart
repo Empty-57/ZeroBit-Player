@@ -12,39 +12,25 @@ import '../../../core/widgets/app_button/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 
 /// 可复用的播放队列
-class PlayQueueMenuAnchor extends StatefulWidget {
-  final TextStyle titleStyle;
-  final TextStyle highLightTitleStyle;
-  final TextStyle subStyle;
-  final TextStyle highLightSubStyle;
-  final Color? iconColor;
-  final double iconSize;
-  final double itemHeight;
-  final double? menuWidth;
-  final double? menuHeight;
-  final AlignmentGeometry alignment;
-  final Widget Function(MenuController) builder;
-
-  const PlayQueueMenuAnchor({
+class const PlayQueueMenuAnchor({
     super.key,
-    required this.titleStyle,
-    required this.highLightTitleStyle,
-    required this.subStyle,
-    required this.highLightSubStyle,
-    this.iconColor,
-    this.iconSize = PlayPageConstant.ctrlBtnMinSize,
-    this.itemHeight = 56.0,
-    this.menuWidth,
-    this.menuHeight,
-    required this.builder,
-    this.alignment = .topRight,
-  });
-
+    required final TextStyle titleStyle,
+    required final TextStyle highLightTitleStyle,
+    required final TextStyle subStyle,
+    required final TextStyle highLightSubStyle,
+    final Color? iconColor,
+    final double iconSize = PlayPageConstant.ctrlBtnMinSize,
+    final double itemHeight = 56.0,
+    final double? menuWidth,
+    final double? menuHeight,
+    required final Widget Function(MenuController) builder,
+    final AlignmentGeometry alignment = .topRight,
+  }) extends StatefulWidget {
   @override
   State<PlayQueueMenuAnchor> createState() => _PlayQueueMenuAnchorState();
 }
 
-class _PlayQueueMenuAnchorState extends State<PlayQueueMenuAnchor> {
+class _PlayQueueMenuAnchorState() extends State<PlayQueueMenuAnchor> {
   final MenuController _menuController = MenuController();
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
@@ -229,25 +215,15 @@ class _PlayQueueMenuAnchorState extends State<PlayQueueMenuAnchor> {
   }
 }
 
-class _PlayQueueItem extends StatelessWidget {
-  final MusicCache item;
-  final double itemHeight;
-  final TextStyle titleStyle;
-  final TextStyle highLightTitleStyle;
-  final TextStyle subStyle;
-  final TextStyle highLightSubStyle;
-  final VoidCallback playThrottle;
-
-  const _PlayQueueItem({
-    required this.item,
-    required this.itemHeight,
-    required this.titleStyle,
-    required this.highLightTitleStyle,
-    required this.subStyle,
-    required this.highLightSubStyle,
-    required this.playThrottle,
-  });
-
+class const _PlayQueueItem({
+    required final MusicCache item,
+    required final double itemHeight,
+    required final TextStyle titleStyle,
+    required final TextStyle highLightTitleStyle,
+    required final TextStyle subStyle,
+    required final TextStyle highLightSubStyle,
+    required final VoidCallback playThrottle,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AudioController audioController = AudioController.instance;

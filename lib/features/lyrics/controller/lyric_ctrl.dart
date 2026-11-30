@@ -12,9 +12,7 @@ import '../../../core/utils/logger.dart';
 import '../../player/controller/audio_ctrl.dart';
 import '../models/lyric_model.dart';
 
-class LyricController {
-  LyricController._();
-
+class LyricController._() {
   static final LyricController instance = LyricController._();
 
   final AudioController _audioController = AudioController.instance;

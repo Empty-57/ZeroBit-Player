@@ -10,7 +10,7 @@ import 'models/setting_cache_model.dart';
 import 'models/statistics_cache_model.dart';
 import 'models/user_playlist_model.dart';
 
-abstract class HiveBox {
+abstract class HiveBox() {
   static final musicCacheBox = StorageCRUD(
     cacheBox: Hive.box<MusicCache>(HiveBoxes.musicCacheBox),
   );

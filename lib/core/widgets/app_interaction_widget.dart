@@ -2,18 +2,12 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 使 [builder] 能便捷地响应 hover 和 tap 事件的包装器
-class HoverBuilder extends StatefulWidget {
-  final Widget Function(BuildContext context, bool hovered) builder;
-
-  final VoidCallback? onPressed;
-
-  const HoverBuilder({super.key, required this.builder, this.onPressed});
-
+class const HoverBuilder({super.key, required final Widget Function(BuildContext context, bool hovered) builder, final VoidCallback? onPressed}) extends StatefulWidget {
   @override
   State<HoverBuilder> createState() => _HoverBuilderState();
 }
 
-class _HoverBuilderState extends State<HoverBuilder> {
+class _HoverBuilderState() extends State<HoverBuilder> {
   bool _hovered = false;
 
   void _setHovered(bool value) {
@@ -37,18 +31,12 @@ class _HoverBuilderState extends State<HoverBuilder> {
 }
 
 /// 让鼠标滚轮调整数值，并且不把滚动继续传给外层滚动视图。
-class ScrollAdjustRegion extends StatelessWidget {
-  final Widget child;
-
-  /// 方向：向上滚为 +1，向下滚为 -1
-  final ValueChanged<int> onAdjust;
-
-  const ScrollAdjustRegion({
+class const ScrollAdjustRegion({
     super.key,
-    required this.child,
-    required this.onAdjust,
-  });
-
+    required final Widget child,
+    /// 方向：向上滚为 +1，向下滚为 -1
+  required final ValueChanged<int> onAdjust,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Listener(

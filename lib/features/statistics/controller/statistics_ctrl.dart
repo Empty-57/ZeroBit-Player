@@ -18,37 +18,24 @@ import '../../../core/utils/logger.dart';
 import '../models/statistics_models.dart';
 import '../widgets/statistics_constant.dart';
 
-class ChartBarData {
-  final String label;
-  final String fullLabel;
-  final double duration;
-
-  const ChartBarData({
-    required this.label,
-    required this.fullLabel,
-    required this.duration,
+class const ChartBarData({
+    required final String label,
+    required final String fullLabel,
+    required final double duration,
   });
-}
 
-class ChartData {
-  final String periodTitle;
-  final double totalDuration;
-  final double maxDuration;
-  final List<ChartBarData> bars;
-
-  const ChartData({
-    required this.periodTitle,
-    required this.totalDuration,
-    required this.maxDuration,
-    required this.bars,
+class const ChartData({
+    required final String periodTitle,
+    required final double totalDuration,
+    required final double maxDuration,
+    required final List<ChartBarData> bars,
   });
-}
 
 String _formatMonthDay(DateTime d) =>
     '${d.month.toString().padLeft(2, '0')}.${d.day.toString().padLeft(2, '0')}';
 
 /// 收听时段图表的视图状态。
-abstract final class StatisticsChartState {
+abstract final class StatisticsChartState() {
   /// 当前维度，取值见 [ChartViewMode]
   static final viewMode = signal<int>(ChartViewMode.weekly);
 
@@ -173,9 +160,7 @@ extension StatisticsControllerChartExtension on StatisticsController {
   }
 }
 
-class StatisticsController {
-  StatisticsController._();
-
+class StatisticsController._() {
   static final instance = StatisticsController._();
 
   final MusicCacheController _musicCacheController =
@@ -852,23 +837,11 @@ class StatisticsController {
   }
 }
 
-class RankedMusicItem {
-  final MusicCache metadata;
-  final StatisticsCache statistics;
+class const RankedMusicItem({required final MusicCache metadata, required final StatisticsCache statistics});
 
-  const RankedMusicItem({required this.metadata, required this.statistics});
-}
-
-class RankedArtistItem {
-  final String artist;
-  final List<String> pathList;
-  final int playedCount;
-  final double playedTime;
-
-  const RankedArtistItem({
-    required this.artist,
-    required this.pathList,
-    required this.playedCount,
-    required this.playedTime,
+class const RankedArtistItem({
+    required final String artist,
+    required final List<String> pathList,
+    required final int playedCount,
+    required final double playedTime,
   });
-}

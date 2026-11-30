@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/monthly_song_cache_model.dart';
 
-class MonthlySongCacheAdapter extends TypeAdapter<MonthlySongCache> {
+class const MonthlySongCacheAdapter() extends TypeAdapter<MonthlySongCache> {
   @override
   int get typeId => HiveTypes.monthlySongCache;
 

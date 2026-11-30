@@ -10,9 +10,7 @@ import '../../../core/storage/hive_box.dart';
 import '../../../core/storage/models/music_cache_model.dart';
 import '../../../core/storage/models/user_playlist_model.dart';
 
-class UserPlayListController {
-  UserPlayListController._();
-
+class UserPlayListController._() {
   static final UserPlayListController instance = UserPlayListController._();
 
   final items = listSignal(<UserPlayListCache>[]);

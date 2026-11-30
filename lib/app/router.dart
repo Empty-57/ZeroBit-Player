@@ -34,22 +34,16 @@ final Tween<Offset> _playPageSlideTween = Tween<Offset>(
   end: Offset.zero,
 );
 
-class _DiagonalSlide extends StatefulWidget {
-  const _DiagonalSlide({
-    required this.animation,
-    required this.secondaryAnimation,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final Animation<double> secondaryAnimation;
-  final Widget child;
-
+class const _DiagonalSlide({
+    required final Animation<double> animation,
+    required final Animation<double> secondaryAnimation,
+    required final Widget child,
+  }) extends StatefulWidget {
   @override
   State<_DiagonalSlide> createState() => _DiagonalSlideState();
 }
 
-class _DiagonalSlideState extends State<_DiagonalSlide> {
+class _DiagonalSlideState() extends State<_DiagonalSlide> {
   late CurvedAnimation _primaryCurved;
   late CurvedAnimation _secondaryCurved;
 
@@ -176,11 +170,7 @@ CustomTransitionPage<void> _buildPlayPage({
   );
 }
 
-class _NestedObserver extends NavigatorObserver {
-  final void Function(String? routeName) onRouteChanged;
-
-  _NestedObserver({required this.onRouteChanged});
-
+class _NestedObserver({required final void Function(String? routeName) onRouteChanged}) extends NavigatorObserver {
   String? _getName(Route<dynamic>? route) {
     final args = route?.settings.arguments as Map<String, dynamic>? ?? {};
     String? name;

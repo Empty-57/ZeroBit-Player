@@ -16,9 +16,7 @@ import '../controller/desktop_lyrics_setting_ctrl.dart';
 import '../controller/lyric_ctrl.dart';
 import '../models/lyric_model.dart';
 
-class DesktopLyricsSever {
-  DesktopLyricsSever._();
-
+class DesktopLyricsSever._() {
   static final instance = DesktopLyricsSever._();
 
   late final LyricController _lyricController = LyricController.instance;

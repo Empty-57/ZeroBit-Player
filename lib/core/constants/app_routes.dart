@@ -1,4 +1,4 @@
-abstract class AppRoutes {
+abstract class AppRoutes() {
   static const root = '/';
   static const base = '/base';
   static const home = '/home';

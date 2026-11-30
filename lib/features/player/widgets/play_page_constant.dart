@@ -3,7 +3,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../core/constants/ui_constants.dart';
 
-abstract class PlayPageConstant {
+abstract class PlayPageConstant() {
   static const double ctrlBtnMinSize = 34.0;
   static const double thumbRadius = 10.0;
   static const borderRadius = BorderRadius.all(Radius.circular(AppRadius.xs));

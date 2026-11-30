@@ -1,10 +1,6 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
-class StorageCRUD<T> {
-  final Box<T> cacheBox;
-
-  const StorageCRUD({required this.cacheBox});
-
+class const StorageCRUD<T>({required final Box<T> cacheBox}) {
   Future<void> put({required T data, required String key}) async {
     await cacheBox.put(key, data);
   }

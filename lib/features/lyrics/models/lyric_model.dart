@@ -1,31 +1,21 @@
-abstract class TimedEntry {
+abstract class TimedEntry() {
   double get start;
 
   double get nextTime;
 }
 
 /// 行时间轴
-class LyricEntry<T> implements TimedEntry {
-  @override
-  final double start;
-  @override
-  double nextTime;
-  T lyricText;
-  String translate;
-  String roma;
-
-  /// 逐行歌词的文件内假名标注，不改变原有逐行时间轴。
-  List<WordEntry>? furiganaWords;
-
-  LyricEntry({
-    required this.start,
-    this.nextTime = double.infinity,
-    required this.lyricText,
-    this.translate = '',
-    this.roma = '',
-    this.furiganaWords,
-  });
-
+class LyricEntry<T>({
+    @override
+  required final double start,
+    @override
+  var double nextTime = double.infinity,
+    required var T lyricText,
+    var String translate = '',
+    var String roma = '',
+    /// 逐行歌词的文件内假名标注，不改变原有逐行时间轴。
+  var List<WordEntry>? furiganaWords,
+  }) implements TimedEntry {
   @override
   String toString() {
     final display = lyricText is String
@@ -41,26 +31,16 @@ class LyricEntry<T> implements TimedEntry {
 }
 
 /// 字时间轴
-class WordEntry implements TimedEntry {
-  @override
-  final double start;
-  double duration;
-  String lyricWord;
-  String furigana;
-  int furiganaGroupLength;
-
-  @override
-  double nextTime;
-
-  WordEntry({
-    required this.start,
-    required this.duration,
-    required this.lyricWord,
-    required this.furigana,
-    this.furiganaGroupLength = 1,
-    this.nextTime = double.infinity,
-  });
-
+class WordEntry({
+    @override
+  required final double start,
+    required var double duration,
+    required var String lyricWord,
+    required var String furigana,
+    var int furiganaGroupLength = 1,
+    @override
+  var double nextTime = double.infinity,
+  }) implements TimedEntry {
   static Map<String, dynamic> toJson(WordEntry value) => {
     'start': value.start,
     'duration': value.duration,
@@ -70,42 +50,23 @@ class WordEntry implements TimedEntry {
   };
 }
 
-class ParsedLyricModel {
-  final List<LyricEntry<dynamic>>? parsedLrc;
-  final String type;
+class const ParsedLyricModel({required final List<LyricEntry<dynamic>>? parsedLrc, required final String type});
 
-  const ParsedLyricModel({required this.parsedLrc, required this.type});
-}
-
-class Get4NetLrcModel {
-  final String? lrc;
-  final String? verbatimLrc;
-  final String? translate;
-  final String type;
-
-  const Get4NetLrcModel({
-    required this.lrc,
-    required this.verbatimLrc,
-    required this.translate,
-    required this.type,
+class const Get4NetLrcModel({
+    required final String? lrc,
+    required final String? verbatimLrc,
+    required final String? translate,
+    required final String type,
   });
-}
 
-class SearchLrcModel {
-  final String title;
-  final String artist;
-  final dynamic id;
-  final Get4NetLrcModel? lyric;
-
-  const SearchLrcModel({
-    required this.title,
-    required this.artist,
-    required this.id,
-    required this.lyric,
+class const SearchLrcModel({
+    required final String title,
+    required final String artist,
+    required final dynamic id,
+    required final Get4NetLrcModel? lyric,
   });
-}
 
-abstract class LyricFormat {
+abstract class LyricFormat() {
   static const qrc = '.qrc';
   static const yrc = '.yrc';
   static const krc = '.krc';

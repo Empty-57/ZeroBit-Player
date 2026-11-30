@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/daily_stat_cache_model.dart';
 
-class DailyStatCacheAdapter extends TypeAdapter<DailyStatCache> {
+class const DailyStatCacheAdapter() extends TypeAdapter<DailyStatCache> {
   @override
   int get typeId => HiveTypes.dailyStatCache;
 

@@ -10,9 +10,7 @@ import '../../src/rust/api/trim_memory.dart' as rust_api;
 import 'cover_lru_cache.dart';
 import 'logger.dart';
 
-class MemoryManager {
-  const MemoryManager._();
-
+class const MemoryManager._() {
   static Timer? _trimTimer;
   static Timer? _loopTrimTimer;
   static Timer? _disableTickerTimer;

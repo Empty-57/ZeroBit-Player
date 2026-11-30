@@ -10,14 +10,12 @@ import '../widgets/setting_constant.dart';
 import '../widgets/setting_fields.dart';
 import '../widgets/setting_tabs.dart';
 
-class SettingPage extends StatefulWidget {
-  const SettingPage({super.key});
-
+class const SettingPage({super.key}) extends StatefulWidget {
   @override
   State<SettingPage> createState() => _SettingPageState();
 }
 
-class _SettingPageState extends State<SettingPage> {
+class _SettingPageState() extends State<SettingPage> {
   int _currentTabIndex = 0;
   bool _isForward = true;
 

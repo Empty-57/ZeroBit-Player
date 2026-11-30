@@ -52,9 +52,7 @@ final GradientShaderCache _lyricsFadeShaderCache = GradientShaderCache(
   maxSize: 4,
 );
 
-class _LyricsSide extends StatelessWidget {
-  const _LyricsSide();
-
+class const _LyricsSide() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SignalBuilder(
@@ -75,17 +73,11 @@ class _LyricsSide extends StatelessWidget {
   }
 }
 
-class _ScrollTextWidget extends StatelessWidget {
-  final String text;
-  final TextStyle style;
-  final StrutStyle strutStyle;
-
-  const _ScrollTextWidget({
-    required this.text,
-    required this.style,
-    required this.strutStyle,
-  });
-
+class const _ScrollTextWidget({
+    required final String text,
+    required final TextStyle style,
+    required final StrutStyle strutStyle,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScrollText(
@@ -99,17 +91,11 @@ class _ScrollTextWidget extends StatelessWidget {
   }
 }
 
-class _CoverSide extends StatelessWidget {
-  final double coverSize;
-  final TextStyle titleStyle;
-  final TextStyle subTitleStyle;
-
-  const _CoverSide({
-    required this.coverSize,
-    required this.titleStyle,
-    required this.subTitleStyle,
-  });
-
+class const _CoverSide({
+    required final double coverSize,
+    required final TextStyle titleStyle,
+    required final TextStyle subTitleStyle,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final audioController = AudioController.instance;
@@ -254,14 +240,12 @@ class _CoverSide extends StatelessWidget {
   }
 }
 
-class PlayPage extends StatefulWidget {
-  const PlayPage({super.key});
-
+class const PlayPage({super.key}) extends StatefulWidget {
   @override
   State<PlayPage> createState() => _PlayPageState();
 }
 
-class _PlayPageState extends State<PlayPage> {
+class _PlayPageState() extends State<PlayPage> {
   late final ScrollController _playQueueScrollController;
   late final MenuController _menuController;
   late final MenuController _playQueueMenuController;

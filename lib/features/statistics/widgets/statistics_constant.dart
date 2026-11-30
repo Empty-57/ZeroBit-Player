@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
 /// 页面布局常量
-abstract final class StatisticsLayout {
+abstract final class StatisticsLayout() {
   /// 概览卡由 2 列切到 3 列的宽度阈值，与侧栏展开用同一个断点
   static const double wideBreakpoint = AppBreakpoint.wide;
 
@@ -37,7 +37,7 @@ abstract final class StatisticsLayout {
 }
 
 /// 时段图表常量
-abstract final class StatisticsChartSpec {
+abstract final class StatisticsChartSpec() {
   /// 绘图区高度（不含底部标签行）
   static const double plotHeight = 176.0;
 
@@ -113,7 +113,7 @@ abstract final class StatisticsChartSpec {
 }
 
 /// 热力图常量
-abstract final class StatisticsHeatmapSpec {
+abstract final class StatisticsHeatmapSpec() {
   /// 色块边长
   static const double cellSize = 15.0;
 
@@ -151,7 +151,7 @@ abstract final class StatisticsHeatmapSpec {
 }
 
 /// 收听时段图表的视图维度
-abstract class ChartViewMode {
+abstract class ChartViewMode() {
   static const int weekly = 0;
   static const int daily = 1;
 }

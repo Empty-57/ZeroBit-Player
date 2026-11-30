@@ -18,9 +18,7 @@ import '../models/statistics_models.dart';
 import 'listening_heatmap.dart';
 
 /// 收听习惯页
-class ListeningHabitsView extends StatelessWidget {
-  const ListeningHabitsView({super.key});
-
+class const ListeningHabitsView({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -49,11 +47,7 @@ class ListeningHabitsView extends StatelessWidget {
 }
 
 /// 本月最常听的歌与艺术家
-class _MonthlyHighlightRow extends StatelessWidget {
-  final MonthlyHighlight highlight;
-
-  const _MonthlyHighlightRow({required this.highlight});
-
+class const _MonthlyHighlightRow({required final MonthlyHighlight highlight}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final song = highlight.topSong;
@@ -80,11 +74,7 @@ class _MonthlyHighlightRow extends StatelessWidget {
   }
 }
 
-class _TopSongCard extends StatelessWidget {
-  final MonthlyTopSong song;
-
-  const _TopSongCard({required this.song});
-
+class const _TopSongCard({required final MonthlyTopSong song}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final metadata = song.metadata;
@@ -112,11 +102,7 @@ class _TopSongCard extends StatelessWidget {
   }
 }
 
-class _TopArtistCard extends StatelessWidget {
-  final MonthlyTopArtist artist;
-
-  const _TopArtistCard({required this.artist});
-
+class const _TopArtistCard({required final MonthlyTopArtist artist}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -166,25 +152,15 @@ class _TopArtistCard extends StatelessWidget {
 }
 
 /// 两张强调卡共用的外壳
-class _HighlightShell extends StatelessWidget {
-  final String badge;
-  final IconData badgeIcon;
-  final Widget leading;
-  final String title;
-  final String subtitle;
-  final Widget trailing;
-  final VoidCallback? onTap;
-
-  const _HighlightShell({
-    required this.badge,
-    required this.badgeIcon,
-    required this.leading,
-    required this.title,
-    required this.subtitle,
-    required this.trailing,
-    this.onTap,
-  });
-
+class const _HighlightShell({
+    required final String badge,
+    required final IconData badgeIcon,
+    required final Widget leading,
+    required final String title,
+    required final String subtitle,
+    required final Widget trailing,
+    final VoidCallback? onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -237,12 +213,7 @@ class _HighlightShell extends StatelessWidget {
   }
 }
 
-class _CountBadge extends StatelessWidget {
-  final int count;
-  final String detail;
-
-  const _CountBadge({required this.count, required this.detail});
-
+class const _CountBadge({required final int count, required final String detail}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -273,11 +244,7 @@ class _CountBadge extends StatelessWidget {
   }
 }
 
-class _FallbackSquare extends StatelessWidget {
-  final IconData icon;
-
-  const _FallbackSquare({required this.icon});
-
+class const _FallbackSquare({required final IconData icon}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -302,11 +269,7 @@ class _FallbackSquare extends StatelessWidget {
 }
 
 /// 热力图卡
-class _HeatmapCard extends StatelessWidget {
-  final HeatmapData data;
-
-  const _HeatmapCard({required this.data});
-
+class const _HeatmapCard({required final HeatmapData data}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -334,11 +297,7 @@ class _HeatmapCard extends StatelessWidget {
 }
 
 /// 习惯指标
-class _HabitMetricsRow extends StatelessWidget {
-  final ListeningHabits habits;
-
-  const _HabitMetricsRow({required this.habits});
-
+class const _HabitMetricsRow({required final ListeningHabits habits}) extends StatelessWidget {
   static String _formatHourRange(int hour) {
     if (hour < 0) return '—';
     final from = hour.toString().padLeft(2, '0');
@@ -406,19 +365,12 @@ class _HabitMetricsRow extends StatelessWidget {
 }
 
 /// 指标卡
-class _MetricTile extends StatelessWidget {
-  final String label;
-  final String value;
-  final String hint;
-  final IconData icon;
-
-  const _MetricTile({
-    required this.label,
-    required this.value,
-    required this.hint,
-    required this.icon,
-  });
-
+class const _MetricTile({
+    required final String label,
+    required final String value,
+    required final String hint,
+    required final IconData icon,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

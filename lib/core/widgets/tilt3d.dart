@@ -4,12 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
 
-class _TiltData {
-  final Offset offset;
-  final double scale;
-
-  const _TiltData({required this.offset, required this.scale});
-
+class const _TiltData({required final Offset offset, required final double scale}) {
   static _TiltData lerp(_TiltData a, _TiltData b, double t) {
     return _TiltData(
       offset: Offset.lerp(a.offset, b.offset, t) ?? Offset.zero,
@@ -19,9 +14,7 @@ class _TiltData {
 }
 
 /// 自定义的Tween，倾斜与缩放一起同步计算
-class _TiltDataTween extends Tween<_TiltData> {
-  _TiltDataTween({super.begin, super.end});
-
+class _TiltDataTween({super.begin, super.end}) extends Tween<_TiltData> {
   @override
   _TiltData lerp(double t) {
     return _TiltData.lerp(
@@ -33,33 +26,22 @@ class _TiltDataTween extends Tween<_TiltData> {
 }
 
 /// 3D 透视倾斜组件
-class Tilt3D extends StatefulWidget {
-  final Widget child;
-  final BorderRadius borderRadius;
-  final double maxAngle;
-  final double scale;
-  final bool enableGlare;
-  final Color glareColor;
-  final double width;
-  final double height;
-
-  const Tilt3D({
+class const Tilt3D({
     super.key,
-    required this.child,
-    this.borderRadius = BorderRadius.zero,
-    this.maxAngle = 0.15,
-    this.scale = 1.04,
-    this.enableGlare = true,
-    this.glareColor = Colors.white,
-    required this.width,
-    required this.height,
-  });
-
+    required final Widget child,
+    final BorderRadius borderRadius = BorderRadius.zero,
+    final double maxAngle = 0.15,
+    final double scale = 1.04,
+    final bool enableGlare = true,
+    final Color glareColor = Colors.white,
+    required final double width,
+    required final double height,
+  }) extends StatefulWidget {
   @override
   State<Tilt3D> createState() => _Tilt3DState();
 }
 
-class _Tilt3DState extends State<Tilt3D> {
+class _Tilt3DState() extends State<Tilt3D> {
   late final _targetData = signal<_TiltData>(
     const _TiltData(offset: Offset.zero, scale: 1.0),
   );

@@ -1,22 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 
-class AppButtonStyles {
-  final Color? background;
-  final Color foreground;
-  final Color? hover;
-  final BoxBorder? border;
-
-  const AppButtonStyles({
-    required this.background,
-    required this.foreground,
-    this.hover,
-    this.border,
+class const AppButtonStyles({
+    required final Color? background,
+    required final Color foreground,
+    final Color? hover,
+    final BoxBorder? border,
   });
-}
 
 /// 按钮类型
-enum AppButtonType {
+enum AppButtonType() {
   filled,
   secondary,
   ghost;

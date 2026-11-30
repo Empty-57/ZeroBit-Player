@@ -22,8 +22,8 @@ import '../../lyrics/models/lyric_model.dart';
 import '../../lyrics/parsers/parse_lyrics.dart';
 import '../../lyrics/parsers/save_lyric.dart';
 
-class _LrcSearchController {
-  _LrcSearchController() {
+class _LrcSearchController() {
+  this {
     _stopSearchEffect = effect(() {
       final params = _searchParams.value;
       _loadSearch(params.query, params.offset, ++_requestId, params.apiIndex);
@@ -132,19 +132,12 @@ class _LrcSearchController {
 }
 
 // --- 搜索结果列表项 ---
-class _SearchResultItem extends StatelessWidget {
-  final SearchLrcModel lyricInfo;
-  final TextStyle textStyle;
-  final AudioController audioController;
-  final SettingController settingController;
-
-  const _SearchResultItem({
-    required this.lyricInfo,
-    required this.textStyle,
-    required this.audioController,
-    required this.settingController,
-  });
-
+class const _SearchResultItem({
+    required final SearchLrcModel lyricInfo,
+    required final TextStyle textStyle,
+    required final AudioController audioController,
+    required final SettingController settingController,
+  }) extends StatelessWidget {
   Widget _buildTag(
     BuildContext context, {
     required String label,
@@ -366,11 +359,7 @@ class _SearchResultItem extends StatelessWidget {
   }
 }
 
-class NetLrcDialog extends StatelessWidget {
-  final Color? color;
-
-  const NetLrcDialog({super.key, required this.color});
-
+class const NetLrcDialog({super.key, required final Color? color}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GenIconBtn(
@@ -394,16 +383,12 @@ class NetLrcDialog extends StatelessWidget {
   }
 }
 
-class _NetLrcDialogContent extends StatefulWidget {
-  final Color? color;
-
-  const _NetLrcDialogContent({required this.color});
-
+class const _NetLrcDialogContent({required final Color? color}) extends StatefulWidget {
   @override
   State<_NetLrcDialogContent> createState() => _NetLrcDialogContentState();
 }
 
-class _NetLrcDialogContentState extends State<_NetLrcDialogContent> {
+class _NetLrcDialogContentState() extends State<_NetLrcDialogContent> {
   late final _LrcSearchController _controller;
   late final TextEditingController _textEditingController;
 

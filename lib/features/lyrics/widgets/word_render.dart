@@ -5,35 +5,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zerobit_player/features/lyrics/widgets/lyric_arg_constants.dart';
 import 'package:zerobit_player/features/lyrics/widgets/progress_shader_mask.dart';
 
-class HighlightedWord extends StatefulWidget {
-  final String text;
-  final ValueListenable<double> progressListenable;
-  final TextStyle style;
-  final StrutStyle strutStyle;
-  final List<Color> gradientColors;
-  final double duration;
-  final double ripplesScaleMax;
-  final double glowAlphaMax;
-  final double translateGradientScale;
-
-  const HighlightedWord({
+class const HighlightedWord({
     super.key,
-    required this.text,
-    required this.progressListenable,
-    required this.style,
-    required this.strutStyle,
-    required this.gradientColors,
-    required this.duration,
-    required this.ripplesScaleMax,
-    required this.glowAlphaMax,
-    required this.translateGradientScale,
-  });
-
+    required final String text,
+    required final ValueListenable<double> progressListenable,
+    required final TextStyle style,
+    required final StrutStyle strutStyle,
+    required final List<Color> gradientColors,
+    required final double duration,
+    required final double ripplesScaleMax,
+    required final double glowAlphaMax,
+    required final double translateGradientScale,
+  }) extends StatefulWidget {
   @override
   State<HighlightedWord> createState() => HighlightedWordState();
 }
 
-class HighlightedWordState extends State<HighlightedWord> {
+class HighlightedWordState() extends State<HighlightedWord> {
   // text 不变或 duration 未超过 _rippleThreshold 则不重算
   late List<String> _charList;
   late int _charCount;

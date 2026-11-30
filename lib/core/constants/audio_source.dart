@@ -1,3 +1,3 @@
-abstract class AudioSource {
+abstract class AudioSource() {
   static const allMusic = 'allMusic';
 }

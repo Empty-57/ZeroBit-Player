@@ -24,14 +24,12 @@ typedef _RankTextStyles = ({
 });
 
 /// 播放排行
-class ListenRankView extends StatefulWidget {
-  const ListenRankView({super.key});
-
+class const ListenRankView({super.key}) extends StatefulWidget {
   @override
   State<ListenRankView> createState() => _ListenRankViewState();
 }
 
-class _ListenRankViewState extends State<ListenRankView> {
+class _ListenRankViewState() extends State<ListenRankView> {
   int _tabIndex = 0;
 
   static const List<SegmentedTabItem> _tabs = [
@@ -90,11 +88,7 @@ class _ListenRankViewState extends State<ListenRankView> {
 }
 
 /// 歌曲榜 Top50。
-class _MusicRankList extends SignalWidget {
-  final _RankTextStyles styles;
-
-  const _MusicRankList({super.key, required this.styles});
-
+class const _MusicRankList({super.key, required final _RankTextStyles styles}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -151,11 +145,7 @@ class _MusicRankList extends SignalWidget {
 }
 
 /// 艺术家榜 Top30
-class _ArtistRankList extends SignalWidget {
-  final _RankTextStyles styles;
-
-  const _ArtistRankList({super.key, required this.styles});
-
+class const _ArtistRankList({super.key, required final _RankTextStyles styles}) extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final controller = StatisticsController.instance;
@@ -230,32 +220,18 @@ String _detailOf({
 }
 
 /// 榜单行
-class _RankTile extends StatelessWidget {
-  final int rank;
-  final Widget leading;
-  final String title;
-  final String subtitle;
-  final String countText;
-  final String detailText;
-
-  /// 相对榜首的热度，0~1
-  final double heatRatio;
-
-  final _RankTextStyles styles;
-  final VoidCallback? onTap;
-
-  const _RankTile({
-    required this.rank,
-    required this.leading,
-    required this.title,
-    required this.subtitle,
-    required this.countText,
-    required this.detailText,
-    required this.heatRatio,
-    required this.styles,
-    this.onTap,
-  });
-
+class const _RankTile({
+    required final int rank,
+    required final Widget leading,
+    required final String title,
+    required final String subtitle,
+    required final String countText,
+    required final String detailText,
+    /// 相对榜首的热度，0~1
+  required final double heatRatio,
+    required final _RankTextStyles styles,
+    final VoidCallback? onTap,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -338,11 +314,7 @@ class _RankTile extends StatelessWidget {
 }
 
 /// 排名徽章
-class _RankBadge extends StatelessWidget {
-  final int rank;
-
-  const _RankBadge({required this.rank});
-
+class const _RankBadge({required final int rank}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -378,11 +350,7 @@ class _RankBadge extends StatelessWidget {
 }
 
 /// 艺术家缩略块
-class _ArtistInitial extends StatelessWidget {
-  final String name;
-
-  const _ArtistInitial({required this.name});
-
+class const _ArtistInitial({required final String name}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -411,11 +379,7 @@ class _ArtistInitial extends StatelessWidget {
 }
 
 /// 行底部热度线
-class _HeatBar extends StatelessWidget {
-  final double ratio;
-
-  const _HeatBar({required this.ratio});
-
+class const _HeatBar({required final double ratio}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

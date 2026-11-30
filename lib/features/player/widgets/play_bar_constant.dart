@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
 /// 悬浮播放栏尺寸常量
-abstract final class PlayBarSpec {
+abstract final class PlayBarSpec() {
   /// 主体宽度
   static const double bodyWidth = 700.0;
 

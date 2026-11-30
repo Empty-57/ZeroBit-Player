@@ -20,24 +20,15 @@ const double _blurSigma = 16.0;
 /// 标题栏表面不透明度
 const double _surfaceAlpha = 0.4;
 
-class WindowControllerBar extends StatelessWidget {
-  final bool showLogo;
-  final bool useCaretDown;
-  final bool useSearch;
-  final bool useThemeSwitch;
-  final bool onlyDarkMode;
-  final bool useBlur;
-
-  const WindowControllerBar({
+class const WindowControllerBar({
     super.key,
-    this.showLogo = true,
-    this.useCaretDown = false,
-    this.useSearch = true,
-    this.useThemeSwitch = true,
-    this.onlyDarkMode = false,
-    this.useBlur = true,
-  });
-
+    final bool showLogo = true,
+    final bool useCaretDown = false,
+    final bool useSearch = true,
+    final bool useThemeSwitch = true,
+    final bool onlyDarkMode = false,
+    final bool useBlur = true,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -113,11 +104,7 @@ class WindowControllerBar extends StatelessWidget {
   }
 }
 
-class _AppIdentity extends StatelessWidget {
-  final bool onlyDarkMode;
-
-  const _AppIdentity({required this.onlyDarkMode});
-
+class const _AppIdentity({required final bool onlyDarkMode}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cacheSize = (_logoSize * MediaQuery.devicePixelRatioOf(context))
@@ -152,11 +139,7 @@ class _AppIdentity extends StatelessWidget {
   }
 }
 
-class _WindowButtons extends StatelessWidget {
-  final bool onlyDarkMode;
-
-  const _WindowButtons({required this.onlyDarkMode});
-
+class const _WindowButtons({required final bool onlyDarkMode}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final windowController = WindowController.instance;
@@ -220,22 +203,13 @@ Color _foregroundOf(BuildContext context, bool onlyDarkMode) => onlyDarkMode
     : Theme.of(context).colorScheme.onSurface;
 
 /// 标题栏按钮
-class _BarButton extends StatelessWidget {
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final bool onlyDarkMode;
-
-  final bool danger;
-
-  const _BarButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onTap,
-    required this.onlyDarkMode,
-    this.danger = false,
-  });
-
+class const _BarButton({
+    required final IconData icon,
+    required final String tooltip,
+    required final VoidCallback onTap,
+    required final bool onlyDarkMode,
+    final bool danger = false,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;

@@ -19,30 +19,20 @@ import 'audio_list_view_context_menu.dart';
 import 'audio_list_view_header.dart';
 
 /// 音乐列表页
-class AudioListView extends StatefulWidget {
-  final String title;
-  final String operateArea;
-  final String audioSource;
-  final DetailsPageControllerBase controller;
-  final String userKey;
-  final double? Function({required String route, bool rw, double? offset})?
-  rwScrollOffset;
-
-  const AudioListView({
+class const AudioListView({
     super.key,
-    required this.title,
-    required this.operateArea,
-    required this.audioSource,
-    required this.controller,
-    required this.userKey,
-    this.rwScrollOffset,
-  });
-
+    required final String title,
+    required final String operateArea,
+    required final String audioSource,
+    required final DetailsPageControllerBase controller,
+    required final String userKey,
+    final double? Function({required String route, bool rw, double? offset})? rwScrollOffset,
+  }) extends StatefulWidget {
   @override
   State<AudioListView> createState() => _AudioListViewState();
 }
 
-class _AudioListViewState extends State<AudioListView> {
+class _AudioListViewState() extends State<AudioListView> {
   late final Signal<bool> _isMulSelect;
   late final ListSignal<MusicCache> _selectedList;
   late final ScrollController _scrollControllerList;
@@ -298,33 +288,19 @@ class _AudioListViewState extends State<AudioListView> {
   }
 }
 
-class _MusicTile extends SignalWidget {
-  final MusicCache metadata;
-  final TextStyle titleStyle;
-  final TextStyle highLightTitleStyle;
-  final TextStyle subStyle;
-  final TextStyle highLightSubStyle;
-  final String audioSource;
-  final String operateArea;
-  final Signal<bool> isMulSelect;
-  final ListSignal<MusicCache> selectedList;
-  final bool viewMode;
-  final DetailsPageControllerBase baseController;
-
-  const _MusicTile({
-    required this.metadata,
-    required this.titleStyle,
-    required this.highLightTitleStyle,
-    required this.subStyle,
-    required this.highLightSubStyle,
-    required this.audioSource,
-    required this.operateArea,
-    required this.isMulSelect,
-    required this.selectedList,
-    required this.viewMode,
-    required this.baseController,
-  });
-
+class const _MusicTile({
+    required final MusicCache metadata,
+    required final TextStyle titleStyle,
+    required final TextStyle highLightTitleStyle,
+    required final TextStyle subStyle,
+    required final TextStyle highLightSubStyle,
+    required final String audioSource,
+    required final String operateArea,
+    required final Signal<bool> isMulSelect,
+    required final ListSignal<MusicCache> selectedList,
+    required final bool viewMode,
+    required final DetailsPageControllerBase baseController,
+  }) extends SignalWidget {
   void _onTileTapped() {
     if (isMulSelect.value) {
       final index = selectedList.indexWhere((v) => v.path == metadata.path);

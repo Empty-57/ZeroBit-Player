@@ -3,7 +3,7 @@ import 'package:hive_ce/hive.dart';
 import '../hive_types.dart';
 import '../models/setting_cache_model.dart';
 
-class SettingCacheAdapter extends TypeAdapter<SettingCache> {
+class const SettingCacheAdapter() extends TypeAdapter<SettingCache> {
   @override
   int get typeId => HiveTypes.settingCache;
 

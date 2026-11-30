@@ -1,6 +1,1 @@
-class UserPlayListCache {
-  final List<String> pathList;
-  final String userKey;
-
-  const UserPlayListCache({required this.pathList, required this.userKey});
-}
+class const UserPlayListCache({required final List<String> pathList, required final String userKey});

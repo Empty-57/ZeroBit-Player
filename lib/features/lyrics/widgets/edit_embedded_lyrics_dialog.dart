@@ -43,18 +43,14 @@ Future<void> showEmbeddedLyricsEditor(
 }
 
 /// 编辑方式
-enum _EditMode { structured, raw }
+enum _EditMode() { structured, raw }
 
-class _LyricsEditDialog extends StatefulWidget {
-  final MusicCache metadata;
-
-  const _LyricsEditDialog({required this.metadata});
-
+class const _LyricsEditDialog({required final MusicCache metadata}) extends StatefulWidget {
   @override
   State<_LyricsEditDialog> createState() => _LyricsEditDialogState();
 }
 
-class _LyricsEditDialogState extends State<_LyricsEditDialog> {
+class _LyricsEditDialogState() extends State<_LyricsEditDialog> {
   late final TextEditingController _lyricsCtrl;
   late final TextEditingController _lyricsTsCtrl;
   late final TextEditingController _rawCtrl;
@@ -301,18 +297,12 @@ class _LyricsEditDialogState extends State<_LyricsEditDialog> {
   }
 }
 
-class _LyricsField extends StatelessWidget {
-  final String label;
-  final String hint;
-  final TextEditingController controller;
-
-  const _LyricsField({
+class const _LyricsField({
     super.key,
-    required this.label,
-    required this.hint,
-    required this.controller,
-  });
-
+    required final String label,
+    required final String hint,
+    required final TextEditingController controller,
+  }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(

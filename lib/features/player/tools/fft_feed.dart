@@ -6,9 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/logger.dart';
 import '../controller/audio_ctrl.dart';
 
-class FFTFeed {
-  FFTFeed._();
-
+class FFTFeed._() {
   static final FFTFeed instance = FFTFeed._();
 
   final _audioController = AudioController.instance;

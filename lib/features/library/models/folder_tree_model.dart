@@ -2,7 +2,7 @@ import 'package:path/path.dart' as p;
 import 'package:zerobit_player/core/constants/ui_constants.dart';
 
 /// 文件夹树的尺寸常量
-abstract final class FolderTreeSpec {
+abstract final class FolderTreeSpec() {
   /// 树形视图行高
   static const double rowHeight = 44.0;
 
@@ -25,38 +25,22 @@ abstract final class FolderTreeSpec {
 }
 
 /// 树节点：既可以是文件夹，也可以是音乐文件
-class FolderTreeNode {
-  /// 显示名称：根节点为完整路径，子文件夹为文件夹名，音乐为不含扩展名的文件名
-  final String name;
-
-  /// 完整路径
-  final String path;
-
-  final bool isFolder;
-
-  /// 子节点：顺序为「文件夹在前、音乐在后」，各自按名称排序
-  final List<FolderTreeNode> children;
-
-  /// 该节点下（含所有子孙）的音乐数量
-  final int songCount;
-
-  const FolderTreeNode({
-    required this.name,
-    required this.path,
-    required this.isFolder,
-    required this.children,
-    required this.songCount,
+class const FolderTreeNode({
+    /// 显示名称：根节点为完整路径，子文件夹为文件夹名，音乐为不含扩展名的文件名
+  required final String name,
+    /// 完整路径
+  required final String path,
+    required final bool isFolder,
+    /// 子节点：顺序为「文件夹在前、音乐在后」，各自按名称排序
+  required final List<FolderTreeNode> children,
+    /// 该节点下（含所有子孙）的音乐数量
+  required final int songCount,
   });
-}
 
 /// [FolderTreeNode] 的构建器。构建期可变，`freeze` 后产出不可变节点
-class _NodeBuilder {
-  final String name;
-  final String path;
+class _NodeBuilder(final String name, final String path) {
   final Map<String, _NodeBuilder> folders = {};
   final List<String> files = [];
-
-  _NodeBuilder(this.name, this.path);
 
   /// 取 [folderName] 的子构建器，不存在则建立
   _NodeBuilder child(String folderName) => folders.putIfAbsent(
@@ -106,21 +90,13 @@ class _NodeBuilder {
 }
 
 /// 压平后的一行，带上绘制缩进线所需的信息
-class FolderTreeRow {
-  final FolderTreeNode node;
-
-  /// 父节点，根节点为 null。播放音乐时用它取同级曲目作为播放列表
-  final FolderTreeNode? parent;
-
-  /// 缩进线状态，长度即层级深度；每一位表示该层「后面是否还有兄弟」
-  final List<bool> lines;
-
-  const FolderTreeRow({
-    required this.node,
-    required this.parent,
-    required this.lines,
+class const FolderTreeRow({
+    required final FolderTreeNode node,
+    /// 父节点，根节点为 null。播放音乐时用它取同级曲目作为播放列表
+  required final FolderTreeNode? parent,
+    /// 缩进线状态，长度即层级深度；每一位表示该层「后面是否还有兄弟」
+  required final List<bool> lines,
   });
-}
 
 /// 由「根目录 → 该目录下所有音乐路径」构建树
 List<FolderTreeNode> buildFolderRoots(Map<String, List<String>> snapshot) {

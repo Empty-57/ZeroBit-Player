@@ -2,7 +2,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
-abstract final class AppFontSize {
+abstract final class AppFontSize() {
   static const double xs = 11.0;
   static const double sm = 13.0;
   static const double md = 15.0;
@@ -13,14 +13,14 @@ abstract final class AppFontSize {
   static const double title = 31.0;
 }
 
-abstract final class AppIconSize {
+abstract final class AppIconSize() {
   static const double xs = 14.0;
   static const double sm = 18.0;
   static const double md = 20.0;
   static const double lg = 22.0;
 }
 
-abstract final class AppSpacing {
+abstract final class AppSpacing() {
   /// 2 — 同组文字之间
   static const double xxs = 2.0;
 
@@ -54,7 +54,7 @@ abstract final class AppSpacing {
   );
 }
 
-abstract final class AppRadius {
+abstract final class AppRadius() {
   /// 4 — 列表行、小按钮
   static const double xs = 4.0;
 
@@ -82,7 +82,7 @@ abstract final class AppRadius {
   static const BorderRadius pillAll = BorderRadius.all(Radius.circular(pill));
 }
 
-abstract final class AppAlpha {
+abstract final class AppAlpha() {
   /// 卡片等一级表面
   static const double surface = 0.6;
 
@@ -129,7 +129,7 @@ abstract final class AppAlpha {
   static const double controlBorder = 0.5;
 }
 
-abstract final class AppDuration {
+abstract final class AppDuration() {
   /// 90ms — 颜色、透明度等即时反馈
   static const Duration instant = Duration(milliseconds: 90);
 
@@ -155,7 +155,7 @@ abstract final class AppDuration {
   static const Duration tooltipWait = Duration(milliseconds: 150);
 }
 
-abstract final class AppCurve {
+abstract final class AppCurve() {
   /// 通用减速曲线
   static const Curve standard = Curves.easeOutCubic;
 
@@ -167,12 +167,12 @@ abstract final class AppCurve {
 }
 
 /// 响应式断点
-abstract final class AppBreakpoint {
+abstract final class AppBreakpoint() {
   static const double wide = 1100.0;
 }
 
 /// 常用控件尺寸
-abstract final class AppSize {
+abstract final class AppSize() {
   /// 方形图标按钮边长
   static const double iconButton = 36.0;
 
