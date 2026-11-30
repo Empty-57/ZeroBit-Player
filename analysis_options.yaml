@@ -64,3 +64,11 @@ linter:
     no_wildcard_variable_uses: true                 #禁止使用下划线通配符变量
     collection_methods_unrelated_type: true         #禁止集合方传入不同类型
     unnecessary_to_list_in_spreads: true
+    empty_container_bodies: true                    #在表示空容器（类、枚举等）的内容时，应使用 ; 而不是 {}
+    initialize_in_field_declaration: true           #将字段初始化从主构造函数移到字段声明中
+    unnecessary_const_in_enum_constructor: true     #在生成式枚举构造器中不要使用显式的 const 符号。实际上，生成式枚举构造器默认就是 const 类型的
+    unnecessary_primary_constructor_body: true      #删除空的构造函数体
+    unnecessary_type_name_in_constructor: true      #不要在构造函数中使用显式类型名称（用new替换）
+    var_with_no_type_annotation: true               #避免声明没有类型注解的参数var
+    use_declaring_parameters: true                  #凡是允许的地方，都应使用声明参数
+    use_primary_constructors: true                  #使用主构造函数
