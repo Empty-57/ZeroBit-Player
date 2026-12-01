@@ -4,8 +4,8 @@
 
 | 工具                        | 要求                                                      |
 |-----------------------------|-----------------------------------------------------------|
-| Flutter                     | ≥ 3.44.2                                                  |
-| Dart                        | 随 Flutter 安装，版本需 ≥ 3.12.2                          |
+| Flutter                     | ≥ 3.50.2                                                  |
+| Dart                        | 随 Flutter 安装，版本需 ≥ 3.14.0                          |
 | Rust                        | stable ≥1.92.0                                            |
 | Visual Studio               | 安装“使用 C++ 的桌面开发”，包含 Windows SDK 与 CMake 工具 |
 | flutter_rust_bridge_codegen | 仅在修改 Rust 暴露 API 时需要，版本使用 2.11.1            |
