@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 import 'package:signals/signals.dart';
-import 'package:tray_manager/tray_manager.dart';
 import 'package:zerobit_player/core/platform/window_ctrl.dart';
 import 'package:zerobit_player/features/player/controller/audio_ctrl.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';

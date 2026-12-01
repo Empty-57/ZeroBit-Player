@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:signals/signals_flutter.dart';
-import 'package:window_manager/window_manager.dart' show DragToMoveArea;
 import 'package:zerobit_player/core/platform/window_ctrl.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/theme/theme_manager.dart';

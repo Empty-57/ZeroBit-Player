@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 import 'package:signals/signals.dart';
-import 'package:window_manager/window_manager.dart' show Window;
 import 'package:zerobit_player/core/utils/paint_cache.dart';
 
 import '../../src/rust/api/trim_memory.dart' as rust_api;

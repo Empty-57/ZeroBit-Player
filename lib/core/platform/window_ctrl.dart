@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 import 'package:signals/signals_flutter.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:zerobit_player/features/lyrics/server/desktop_lyrics_server.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 import 'package:zerobit_player/src/rust/api/smtc.dart';
