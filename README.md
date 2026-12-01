@@ -8,7 +8,7 @@
     <a href="https://deepwiki.com/Empty-57/ZeroBit-Player"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
     <img src="https://badgen.net/github/release/Empty-57/ZeroBit-Player?icon=github" alt="Version">
     <img src="https://img.shields.io/badge/Platform-Windows-blue?logo=windows" alt="Platform">
-    <img src="https://img.shields.io/badge/Flutter-3.44+-02569B?logo=flutter" alt="Flutter">
+    <img src="https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter" alt="Flutter">
     <img src="https://img.shields.io/badge/Rust-1.92+-black?logo=rust" alt="Rust">
     <img src="https://ghdownload.spiritlhl.net/Empty-57/ZeroBit-Player?color=054d57" alt="Downloads">
     <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="License">
