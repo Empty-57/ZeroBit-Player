@@ -113,7 +113,7 @@
 
 ### 环境要求
 - **操作系统**：Windows 10 / 11 (x64)
-- **Flutter SDK**：3.44+
+- **Flutter SDK**：3.50+
 - **Rust Toolchain**：1.92+
 
 ### 1. 克隆与依赖安装
@@ -136,7 +136,7 @@ flutter_rust_bridge_codegen generate --watch
 
 > [!IMPORTANT]
 > 运行或打包前，必须确保以下原生文件放置到位：
-> 1. 将 **BASS 64 位动态链接库** 复制至软件根目录的 `BASSDLL/` 文件夹下：
+> 1. 将 **[BASS](https://www.un4seen.com/) 64 位动态链接库** 复制至软件根目录的 `BASSDLL/` 文件夹下：
 >    * `bass.dll`、`bass_fx.dll`、`basswasapi.dll`、`bassflac.dll`、`bassalac.dll`、`bassape.dll`、`bassdsd.dll`、`bassmidi.dll`、`bassopus.dll`、`basswebm.dll`、`basswv.dll`
 > 2. 将编译好的 [Zerobit Player Desktop Lyrics](https://github.com/Empty-57/zerobit_player_desktop_lyrics) 产物复制到软件根目录的 `desktop_lyrics/` 文件夹下以启用悬浮桌面歌词。
 
