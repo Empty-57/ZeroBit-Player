@@ -125,7 +125,7 @@ class _SeekSlideWidgetState() extends State<_SeekSlideWidget> {
             onChangeEnd: (v) {
               widget.audioController.currentMs100.value = v;
               _isSeekBarDragging.value = false;
-              widget.audioController.audioSetPositon(pos: v);
+              widget.audioController.audioSetPosition(pos: v);
               _seekDraggingValue.value = 0.0;
             },
           );
