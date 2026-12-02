@@ -6,8 +6,10 @@ import 'package:flutter/rendering.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:leak_tracker/leak_tracker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:zerobit_player/core/platform/window_ctrl.dart';
 
 import '../core/platform/tray.dart';
 import '../core/platform/windows_taskbar_thumbnail.dart';
@@ -43,7 +45,8 @@ import '../src/rust/api/smtc.dart';
 int _countMs100 = 0;
 int _countSec = 0;
 
-const String configDirectory = 'zerobit_config';
+const String _configDirectory = 'zerobit_config';
+const String _singleInstanceID = 'zerobit_player_SingleInstanceLock';
 
 StreamSubscription<int>? _audioEventSub;
 StreamSubscription<double>? _progressSub;
@@ -61,7 +64,7 @@ Future<Box<T>> _openSafeBox<T>(String boxName) async {
     await Future<void>.delayed(const Duration(milliseconds: 150));
 
     final docDir = await getApplicationDocumentsDirectory();
-    final directory = p.join(docDir.path, configDirectory);
+    final directory = p.join(docDir.path, _configDirectory);
     final hiveFile = File(p.join(directory, '$boxName.hive'));
     final lockFile = File(p.join(directory, '$boxName.lock'));
 
@@ -82,7 +85,7 @@ Future<Box<T>> _openSafeBox<T>(String boxName) async {
 }
 
 Future<void> initHive() async {
-  await Hive.initFlutter(configDirectory);
+  await Hive.initFlutter(_configDirectory);
 
   // await Hive.deleteBoxFromDisk(HiveBoxes.musicCacheBox);
   // await Hive.deleteBoxFromDisk(HiveBoxes.settingCacheBox);
@@ -213,6 +216,22 @@ Future<void> initStream() async {
   } catch (e, stackTrace) {
     LoggerUni.w('订阅 SMTC 事件流失败 (系统可能不支持 SMTC)', e, stackTrace);
   }
+}
+
+void checkSingleInstance(List<String> args) {
+  if (kDebugMode) return; //TODO 待修复
+  if (!Application.instance.requestSingleInstanceLock(
+    _singleInstanceID,
+    args,
+  )) {
+    Application.instance.quit(0);
+  }
+
+  Application.instance.addListener((event) {
+    if (event is ApplicationSecondInstanceEvent) {
+      WindowController.instance.show();
+    }
+  });
 }
 
 Future<void> initLog() async {

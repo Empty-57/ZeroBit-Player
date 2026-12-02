@@ -44,7 +44,6 @@ dependencies:
   convert: ^3.1.2
   path_provider: ^2.1.5
   flutter_colorpicker: ^1.1.0
-  windows_single_instance: ^1.2.0 #TODO未来迁移到nativeapi_flutter
   pinyin: ^3.3.0
   path: ^1.9.1
   fl_charset: ^1.0.2

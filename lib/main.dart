@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:windows_single_instance/windows_single_instance.dart';
 import 'package:zerobit_player/src/rust/frb_generated.dart';
 
 import 'app/app.dart';
@@ -20,7 +19,7 @@ class CustomHttpOverrides() extends HttpOverrides {
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await WindowsSingleInstance.ensureSingleInstance(args, 'zerobit_player');
+  checkSingleInstance(args);
 
   HttpOverrides.global = CustomHttpOverrides();
 
