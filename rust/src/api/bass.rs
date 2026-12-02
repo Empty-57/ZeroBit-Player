@@ -4,7 +4,6 @@ use crate::api::bass::bass_func::*;
 use crate::api::bass::bassfx_func::*;
 use crate::api::bass::basswasapi_func::*;
 use crate::frb_generated::StreamSink;
-use core::ffi::{c_uint, c_void};
 use libloading::{Library, Symbol};
 use once_cell::sync::{Lazy, OnceCell};
 use std::ffi::OsStr;
@@ -14,12 +13,14 @@ use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering}
 use std::sync::Mutex;
 use std::time::Duration;
 use std::{env, iter, thread};
+use crate::api::bass::bass_type::{DWORD, FALSE, HSYNC, TRUE, VOID};
 
-pub mod bass_errs;
-pub mod bass_flags;
-pub mod bass_func;
-pub mod bassfx_func;
-pub mod basswasapi_func;
+pub(crate) mod bass_errs;
+pub(crate) mod bass_flags;
+pub(crate) mod bass_func;
+pub(crate) mod bassfx_func;
+pub(crate) mod basswasapi_func;
+pub(crate) mod bass_type;
 
 struct BassApi {
     init: Symbol<'static, BASS_Init>,
@@ -190,10 +191,10 @@ fn drain_outgoing() -> [u32; OUTGOING_SLOTS] {
 
 /// 旧流音量降到 0 后的自毁回调
 unsafe extern "C" fn on_old_stream_fade_out_sync(
-    _handle: c_uint,
-    channel: c_uint,
-    _data: c_uint,
-    _user: *mut c_void,
+    _handle: HSYNC,
+    channel: DWORD,
+    _data: DWORD,
+    _user: *mut VOID,
 ) {
     if let Ok(api_lock) = BASS_API.lock() {
         if let Some(api) = api_lock.as_ref() {
@@ -204,10 +205,10 @@ unsafe extern "C" fn on_old_stream_fade_out_sync(
 }
 
 unsafe extern "C" fn on_slide_action_sync(
-    _handle: c_uint,
-    channel: c_uint,
-    _data: c_uint,
-    user: *mut c_void,
+    _handle: HSYNC,
+    channel: DWORD,
+    _data: DWORD,
+    user: *mut VOID,
 ) {
     // 检查并消费当前挂起的动作，如果为 ACTION_NONE，则忽略
     let action = PENDING_ACTION.swap(ACTION_NONE, Ordering::SeqCst);
@@ -246,10 +247,10 @@ unsafe extern "C" fn on_slide_action_sync(
 /// 播放结束的正常触发点由进度轮询负责（见 [`BassApi::report_end_event`]），
 /// 这里只处理"真的放到文件尾"的情况。
 unsafe extern "C" fn on_end_sync(
-    _handle: c_uint,
-    _channel: c_uint,
-    _data: c_uint,
-    user: *mut c_void,
+    _handle: DWORD,
+    _channel: DWORD,
+    _data: DWORD,
+    user: *mut VOID,
 ) {
     let generation = user as u64;
     //根据世代号判断，只有当前流的结束事件才上报 ,这里刻意不拿锁判断是因为回调运行在 BASS 播放线程上，可能造成阻塞卡顿
@@ -597,7 +598,7 @@ impl BassApi {
                 0,
                 true,
                 Some(on_slide_action_sync),
-                action as *mut c_void,
+                action as *mut VOID,
             )?;
 
             // 启动音量向 0 的滑动
@@ -660,7 +661,7 @@ impl BassApi {
         while scanned < max_bytes {
             let to_read = (max_bytes - scanned).min(buf_bytes as u64) as u32;
             let read = unsafe {
-                (self.chan_get_data)(handle, buffer.as_mut_ptr() as *mut c_void, to_read)
+                (self.chan_get_data)(handle, buffer.as_mut_ptr() as *mut VOID, to_read)
             };
             if read == 0 || read == !0 {
                 break;
@@ -732,8 +733,8 @@ impl BassApi {
     fn scan_boundaries(&mut self, wide: &[u16]) -> (f64, f64) {
         let scan_handle = unsafe {
             (self.stream_create)(
-                0,
-                wide.as_ptr() as *const c_void,
+                BASS_FILE_NAME,
+                wide.as_ptr() as *const VOID,
                 0,
                 0,
                 BASS_UNICODE | BASS_STREAM_DECODE | BASS_SAMPLE_FLOAT,
@@ -788,7 +789,7 @@ impl BassApi {
         param: u64,
         once: bool,
         call_back: SYNCPROC,
-        user: *mut c_void,
+        user: *mut VOID,
     ) -> Result<(), String> {
         let flag = if once {
             sync_type | BASS_SYNC_ONETIME
@@ -819,8 +820,8 @@ impl BassApi {
         // 创建解码源流
         let handle = unsafe {
             (self.stream_create)(
-                0,
-                wide.as_ptr() as *const c_void,
+                BASS_FILE_NAME,
+                wide.as_ptr() as *const VOID,
                 0,
                 0,
                 BASS_UNICODE | BASS_ASYNCFILE | BASS_STREAM_DECODE | BASS_SAMPLE_FLOAT,
@@ -878,7 +879,7 @@ impl BassApi {
             0,
             true,
             Some(on_end_sync),
-            generation as *mut c_void,
+            generation as *mut VOID,
         )?;
 
         // 将控制句柄正式切换到新流并初始化 EQ
@@ -989,7 +990,7 @@ impl BassApi {
                 };
                 eq_params.fGain = gain;
 
-                let params_ptr = &eq_params as *const BASS_DX8_PARAMEQ as *const c_void;
+                let params_ptr = &eq_params as *const BASS_DX8_PARAMEQ as *const VOID;
                 let ok = (self.fx_set_params)(eq, params_ptr);
                 if ok == 0 {
                     let err_code = (self.error_get_code)();
@@ -1028,7 +1029,7 @@ impl BassApi {
                 fBandwidth: calculate_dynamic_bandwidth_linear(F_CENTER[fre_center_index]),
                 fGain: gain,
             };
-            let params_ptr = &eq_params as *const BASS_DX8_PARAMEQ as *const c_void;
+            let params_ptr = &eq_params as *const BASS_DX8_PARAMEQ as *const VOID;
 
             let handle = if let Ok(lock) = EQ_HANDLES.lock() {
                 lock[fre_center_index]
@@ -1085,7 +1086,7 @@ impl BassApi {
         }
         let data_size = 256; // 512点FFT返回 256个值
         let mut buffer = vec![0.0f32; data_size];
-        let buffer_ptr = buffer.as_mut_ptr() as *mut c_void;
+        let buffer_ptr = buffer.as_mut_ptr() as *mut VOID;
         unsafe {
             let ok = if WASEXCLUSIVE.load(Ordering::SeqCst) {
                 // 独占模式下，从 WASAPI 获取数据
@@ -1342,7 +1343,7 @@ impl BassApi {
                     WASAPI_BUFFER,
                     0.0,
                     WASAPIPROC_BASS,
-                    self.stream_handle as *mut c_void,
+                    self.stream_handle as *mut VOID,
                 )
             };
             if result > 0 {

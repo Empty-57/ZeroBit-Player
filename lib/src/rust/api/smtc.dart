@@ -31,6 +31,15 @@ Stream<SMTCControlEvent> smtcControlEvents() =>
 
 Future<void> smtcClear() => RustLib.instance.api.crateApiSmtcSmtcClear();
 
-enum SMTCControlEvent { play, pause, previous, next, unknown }
+enum SMTCControlEvent() {
+  play,
+  pause,
+  previous,
+  next,
+  unknown,
+}
 
-enum SMTCState { paused, playing }
+enum SMTCState() {
+  paused,
+  playing,
+}

@@ -1,5 +1,4 @@
-pub const TRUE: i32 = 1;
-pub const FALSE: i32 = 0;
+pub const BASS_FILE_NAME: u32 = 0;
 
 pub const BASS_SAMPLE_FLOAT: u32 = 256;
 

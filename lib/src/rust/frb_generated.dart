@@ -20,11 +20,10 @@ import 'frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
 
 /// Main entrypoint of the Rust API
-class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
+class RustLib._()
+    extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   @internal
   static final instance = RustLib._();
-
-  RustLib._();
 
   /// Initialize flutter_rust_bridge
   static Future<void> init({
@@ -72,7 +71,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 578413290;
+  int get rustContentHash => 1019502000;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -82,12 +81,12 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
       );
 }
 
-abstract class RustLibApi extends BaseApi {
+abstract class RustLibApi() extends BaseApi {
+  Future<BassDx8Parameq> crateApiBassBassFuncBassDx8ParameqDefault();
+
+  Future<BassWasapiInfo> crateApiBassBasswasapiFuncBassWasapiInfoDefault();
+
   Stream<int> crateApiBassAudioEventStream();
-
-  Future<BASS_DX8_PARAMEQ> crateApiBassBassFuncBassDx8ParameqDefault();
-
-  Future<BASS_WASAPI_INFO> crateApiBassBasswasapiFuncBassWasapiInfoDefault();
 
   Future<void> crateApiMusicTagToolEditCover({
     required String path,
@@ -183,15 +182,87 @@ abstract class RustLibApi extends BaseApi {
   Future<void> crateApiBassToggle();
 
   Future<bool> crateApiTrimMemoryTrimMemory();
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_BassDx8Parameq;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_BassDx8Parameq;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_BassDx8ParameqPtr;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_BassWasapiInfo;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_BassWasapiInfo;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_BassWasapiInfoPtr;
 }
 
-class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
-  RustLibApiImpl({
-    required super.handler,
-    required super.wire,
-    required super.generalizedFrbRustBinding,
-    required super.portManager,
-  });
+class RustLibApiImpl({
+  required super.handler,
+  required super.wire,
+  required super.generalizedFrbRustBinding,
+  required super.portManager,
+}) extends RustLibApiImplPlatform implements RustLibApi {
+  @override
+  Future<BassDx8Parameq> crateApiBassBassFuncBassDx8ParameqDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 1,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiBassBassFuncBassDx8ParameqDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiBassBassFuncBassDx8ParameqDefaultConstMeta =>
+      const TaskConstMeta(debugName: "BassDx8Parameq_default", argNames: []);
+
+  @override
+  Future<BassWasapiInfo> crateApiBassBasswasapiFuncBassWasapiInfoDefault() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 2,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiBassBasswasapiFuncBassWasapiInfoDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiBassBasswasapiFuncBassWasapiInfoDefaultConstMeta =>
+      const TaskConstMeta(debugName: "BassWasapiInfo_default", argNames: []);
 
   @override
   Stream<int> crateApiBassAudioEventStream() {
@@ -205,7 +276,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 1,
+              funcId: 3,
               port: port_,
             );
           },
@@ -224,60 +295,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiBassAudioEventStreamConstMeta =>
       const TaskConstMeta(debugName: "audio_event_stream", argNames: ["sink"]);
-
-  @override
-  Future<BASS_DX8_PARAMEQ> crateApiBassBassFuncBassDx8ParameqDefault() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 2,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bass_dx_8_parameq,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiBassBassFuncBassDx8ParameqDefaultConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiBassBassFuncBassDx8ParameqDefaultConstMeta =>
-      const TaskConstMeta(debugName: "bass_dx_8_parameq_default", argNames: []);
-
-  @override
-  Future<BASS_WASAPI_INFO> crateApiBassBasswasapiFuncBassWasapiInfoDefault() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 3,
-            port: port_,
-          );
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_bass_wasapi_info,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiBassBasswasapiFuncBassWasapiInfoDefaultConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiBassBasswasapiFuncBassWasapiInfoDefaultConstMeta =>
-      const TaskConstMeta(debugName: "bass_wasapi_info_default", argNames: []);
 
   @override
   Future<void> crateApiMusicTagToolEditCover({
@@ -1340,10 +1357,62 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiTrimMemoryTrimMemoryConstMeta =>
       const TaskConstMeta(debugName: "trim_memory", argNames: []);
 
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_BassDx8Parameq => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_BassDx8Parameq => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ;
+
+  RustArcIncrementStrongCountFnType
+  get rust_arc_increment_strong_count_BassWasapiInfo => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO;
+
+  RustArcDecrementStrongCountFnType
+  get rust_arc_decrement_strong_count_BassWasapiInfo => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO;
+
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return AnyhowException(raw as String);
+  }
+
+  @protected
+  BassDx8Parameq
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return BassDx8ParameqImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  BassWasapiInfo
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return BassWasapiInfoImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  BassDx8Parameq
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return BassDx8ParameqImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  BassWasapiInfo
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return BassWasapiInfoImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -1392,37 +1461,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       trackGain: dco_decode_f_32(arr[10]),
       trackPeak: dco_decode_f_32(arr[11]),
       path: dco_decode_String(arr[12]),
-    );
-  }
-
-  @protected
-  BASS_DX8_PARAMEQ dco_decode_bass_dx_8_parameq(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
-    return BASS_DX8_PARAMEQ(
-      fCenter: dco_decode_f_32(arr[0]),
-      fBandwidth: dco_decode_f_32(arr[1]),
-      fGain: dco_decode_f_32(arr[2]),
-    );
-  }
-
-  @protected
-  BASS_WASAPI_INFO dco_decode_bass_wasapi_info(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 8)
-      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
-    return BASS_WASAPI_INFO(
-      initflags: dco_decode_u_32(arr[0]),
-      freq: dco_decode_u_32(arr[1]),
-      chans: dco_decode_u_32(arr[2]),
-      format: dco_decode_u_32(arr[3]),
-      buflen: dco_decode_u_32(arr[4]),
-      volmax: dco_decode_f_32(arr[5]),
-      volmin: dco_decode_f_32(arr[6]),
-      volstep: dco_decode_f_32(arr[7]),
     );
   }
 
@@ -1561,10 +1599,64 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  BigInt dco_decode_usize(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeU64(raw);
+  }
+
+  @protected
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final inner = sse_decode_String(deserializer);
     return AnyhowException(inner);
+  }
+
+  @protected
+  BassDx8Parameq
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return BassDx8ParameqImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  BassWasapiInfo
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return BassWasapiInfoImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  BassDx8Parameq
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return BassDx8ParameqImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
+  }
+
+  @protected
+  BassWasapiInfo
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return BassWasapiInfoImpl.frbInternalSseDecode(
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
@@ -1628,42 +1720,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       trackGain: var_trackGain,
       trackPeak: var_trackPeak,
       path: var_path,
-    );
-  }
-
-  @protected
-  BASS_DX8_PARAMEQ sse_decode_bass_dx_8_parameq(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_fCenter = sse_decode_f_32(deserializer);
-    final var_fBandwidth = sse_decode_f_32(deserializer);
-    final var_fGain = sse_decode_f_32(deserializer);
-    return BASS_DX8_PARAMEQ(
-      fCenter: var_fCenter,
-      fBandwidth: var_fBandwidth,
-      fGain: var_fGain,
-    );
-  }
-
-  @protected
-  BASS_WASAPI_INFO sse_decode_bass_wasapi_info(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_initflags = sse_decode_u_32(deserializer);
-    final var_freq = sse_decode_u_32(deserializer);
-    final var_chans = sse_decode_u_32(deserializer);
-    final var_format = sse_decode_u_32(deserializer);
-    final var_buflen = sse_decode_u_32(deserializer);
-    final var_volmax = sse_decode_f_32(deserializer);
-    final var_volmin = sse_decode_f_32(deserializer);
-    final var_volstep = sse_decode_f_32(deserializer);
-    return BASS_WASAPI_INFO(
-      initflags: var_initflags,
-      freq: var_freq,
-      chans: var_chans,
-      format: var_format,
-      buflen: var_buflen,
-      volmax: var_volmax,
-      volmin: var_volmin,
-      volstep: var_volstep,
     );
   }
 
@@ -1838,12 +1894,70 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  BigInt sse_decode_usize(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getBigUint64();
+  }
+
+  @protected
   void sse_encode_AnyhowException(
     AnyhowException self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.message, serializer);
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    BassDx8Parameq self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as BassDx8ParameqImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    BassWasapiInfo self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as BassWasapiInfoImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_DX8_PARAMEQ(
+    BassDx8Parameq self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as BassDx8ParameqImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
+  }
+
+  @protected
+  void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBASS_WASAPI_INFO(
+    BassWasapiInfo self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+      (self as BassWasapiInfoImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
@@ -1919,33 +2033,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_f_32(self.trackGain, serializer);
     sse_encode_f_32(self.trackPeak, serializer);
     sse_encode_String(self.path, serializer);
-  }
-
-  @protected
-  void sse_encode_bass_dx_8_parameq(
-    BASS_DX8_PARAMEQ self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_f_32(self.fCenter, serializer);
-    sse_encode_f_32(self.fBandwidth, serializer);
-    sse_encode_f_32(self.fGain, serializer);
-  }
-
-  @protected
-  void sse_encode_bass_wasapi_info(
-    BASS_WASAPI_INFO self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_u_32(self.initflags, serializer);
-    sse_encode_u_32(self.freq, serializer);
-    sse_encode_u_32(self.chans, serializer);
-    sse_encode_u_32(self.format, serializer);
-    sse_encode_u_32(self.buflen, serializer);
-    sse_encode_f_32(self.volmax, serializer);
-    sse_encode_f_32(self.volmin, serializer);
-    sse_encode_f_32(self.volstep, serializer);
   }
 
   @protected
@@ -2123,4 +2210,50 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_unit(void self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
   }
+
+  @protected
+  void sse_encode_usize(BigInt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putBigUint64(self);
+  }
+}
+
+@sealed
+class BassDx8ParameqImpl extends RustOpaque implements BassDx8Parameq {
+  // Not to be used by end users
+  new frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  new frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_BassDx8Parameq,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_BassDx8Parameq,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_BassDx8ParameqPtr,
+  );
+}
+
+@sealed
+class BassWasapiInfoImpl extends RustOpaque implements BassWasapiInfo {
+  // Not to be used by end users
+  new frbInternalDcoDecode(List<dynamic> wire)
+    : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  new frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        RustLib.instance.api.rust_arc_increment_strong_count_BassWasapiInfo,
+    rustArcDecrementStrongCount:
+        RustLib.instance.api.rust_arc_decrement_strong_count_BassWasapiInfo,
+    rustArcDecrementStrongCountPtr:
+        RustLib.instance.api.rust_arc_decrement_strong_count_BassWasapiInfoPtr,
+  );
 }

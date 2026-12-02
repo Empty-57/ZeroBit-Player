@@ -35,37 +35,21 @@ Future<void> editEmbeddedLyric({required String path, required String lyric}) =>
       lyric: lyric,
     );
 
-class AudioMetadata {
-  final String title;
-  final String artist;
-  final String album;
-  final int trackNumber;
-  final String genre;
-  final double duration;
-  final int? bitrate;
-  final int? sampleRate;
-  final int bitDepth;
-  final int channels;
-  final double trackGain;
-  final double trackPeak;
-  final String path;
-
-  const AudioMetadata({
-    required this.title,
-    required this.artist,
-    required this.album,
-    required this.trackNumber,
-    required this.genre,
-    required this.duration,
-    this.bitrate,
-    this.sampleRate,
-    required this.bitDepth,
-    required this.channels,
-    required this.trackGain,
-    required this.trackPeak,
-    required this.path,
-  });
-
+class const AudioMetadata({
+  required final String title,
+  required final String artist,
+  required final String album,
+  required final int trackNumber,
+  required final String genre,
+  required final double duration,
+  final int? bitrate,
+  final int? sampleRate,
+  required final int bitDepth,
+  required final int channels,
+  required final double trackGain,
+  required final double trackPeak,
+  required final String path,
+}) {
   @override
   int get hashCode =>
       title.hashCode ^
@@ -102,16 +86,18 @@ class AudioMetadata {
           path == other.path;
 }
 
-enum CoverQuality { low, middle, high }
+enum CoverQuality() {
+  low,
+  middle,
+  high,
+}
 
-class EditableMetadata {
-  final String? title;
-  final String? artist;
-  final String? album;
-  final String? genre;
-
-  const EditableMetadata({this.title, this.artist, this.album, this.genre});
-
+class const EditableMetadata({
+  final String? title,
+  final String? artist,
+  final String? album,
+  final String? genre,
+}) {
   @override
   int get hashCode =>
       title.hashCode ^ artist.hashCode ^ album.hashCode ^ genre.hashCode;

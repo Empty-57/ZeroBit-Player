@@ -7,29 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../../frb_generated.dart';
 
-class BASS_DX8_PARAMEQ {
-  final double fCenter;
-  final double fBandwidth;
-  final double fGain;
-
-  const BASS_DX8_PARAMEQ({
-    required this.fCenter,
-    required this.fBandwidth,
-    required this.fGain,
-  });
-
-  static Future<BASS_DX8_PARAMEQ> default_() =>
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BASS_DX8_PARAMEQ>>
+abstract class BassDx8Parameq() implements RustOpaqueInterface {
+  static Future<BassDx8Parameq> default_() =>
       RustLib.instance.api.crateApiBassBassFuncBassDx8ParameqDefault();
-
-  @override
-  int get hashCode => fCenter.hashCode ^ fBandwidth.hashCode ^ fGain.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is BASS_DX8_PARAMEQ &&
-          runtimeType == other.runtimeType &&
-          fCenter == other.fCenter &&
-          fBandwidth == other.fBandwidth &&
-          fGain == other.fGain;
 }
