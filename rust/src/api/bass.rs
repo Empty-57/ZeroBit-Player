@@ -1,7 +1,7 @@
 use crate::api::bass::bass_errs::{get_err_info, BASS_ERROR_BUSY, BASS_ERROR_HANDLE};
 use crate::api::bass::bass_flags::*;
 use crate::api::bass::bass_func::*;
-use crate::api::bass::bass_type::{CHAR, DWORD, FALSE, HSYNC, INT, TRUE, VOID};
+use crate::api::bass::bass_type::{CHAR, DWORD, FALSE, HSYNC, INT, QWORD, TRUE, VOID};
 use crate::api::bass::bassfx_func::*;
 use crate::api::bass::basswasapi_func::*;
 use crate::frb_generated::StreamSink;
@@ -101,6 +101,9 @@ const PLUGIN_NAME: [&str; 8] = [
 ];
 
 const BASS_DLL_DIR: &str = "BASSDLL";
+const BASS_DLL_STR: &str = "bass.dll";
+const BASSWASAPI_DLL_STR: &str = "basswasapi.dll";
+const BASS_FX_DLL_STR: &str = "bass_fx.dll";
 
 const BASE_TICK: f32 = 20.0;
 
@@ -291,165 +294,83 @@ pub struct AudioDevice {
 
 impl BassApi {
     fn load() -> Result<Self, String> {
-        let current_exe = env::current_exe().map_err(|e| e.to_string())?;
-        let parent = current_exe
+        let dll_dir = env::current_exe()
+            .map_err(|e| e.to_string())?
             .parent()
-            .ok_or_else(|| "Cannot get parent directory of EXE".to_string())?;
-        let bass_dll_dir = parent.join(BASS_DLL_DIR).join("bass.dll");
-        let basswasapi_dll_dir = parent.join(BASS_DLL_DIR).join("basswasapi.dll");
-        let bassfx_dll_dir = parent.join(BASS_DLL_DIR).join("bass_fx.dll");
+            .ok_or_else(|| "Cannot get parent directory of EXE".to_string())?
+            .join(BASS_DLL_DIR);
+
+        let load_dll = |cell: &'static OnceCell<Library>,
+                        name: &str|
+         -> Result<&'static Library, String> {
+            unsafe {
+                cell.get_or_try_init(|| Library::new(dll_dir.join(name)).map_err(|e| e.to_string()))
+            }
+        };
+
+        let lib = load_dll(&BASS_LIB, BASS_DLL_STR)?;
+        let wasapi_lib = load_dll(&WASAPI_LIB, BASSWASAPI_DLL_STR)?;
+        let fx_lib = load_dll(&FX_LIB, BASS_FX_DLL_STR)?;
+
+        macro_rules! load_bass_fn {
+            ($l:expr, $name:literal) => {
+                $l.get(concat!($name, "\0").as_bytes())
+                    .map_err(|e| e.to_string())?
+            };
+        }
 
         unsafe {
-            let lib: &Library = BASS_LIB
-                .get_or_try_init(|| Library::new(&bass_dll_dir).map_err(|e| e.to_string()))?;
+            let api = Self {
+                init: load_bass_fn!(lib, "BASS_Init"),
+                get_attr: load_bass_fn!(lib, "BASS_ChannelGetAttribute"),
+                set_attr: load_bass_fn!(lib, "BASS_ChannelSetAttribute"),
+                slide_attr: load_bass_fn!(lib, "BASS_ChannelSlideAttribute"),
+                stream_create: load_bass_fn!(lib, "BASS_StreamCreateFile"),
+                play: load_bass_fn!(lib, "BASS_ChannelPlay"),
+                pause: load_bass_fn!(lib, "BASS_ChannelPause"),
+                stop: load_bass_fn!(lib, "BASS_ChannelStop"),
+                chan_get_data: load_bass_fn!(lib, "BASS_ChannelGetData"),
+                chan_free: load_bass_fn!(lib, "BASS_ChannelFree"),
+                get_len: load_bass_fn!(lib, "BASS_ChannelGetLength"),
+                get_pos: load_bass_fn!(lib, "BASS_ChannelGetPosition"),
+                set_pos: load_bass_fn!(lib, "BASS_ChannelSetPosition"),
+                bytes2sec: load_bass_fn!(lib, "BASS_ChannelBytes2Seconds"),
+                sec2bytes: load_bass_fn!(lib, "BASS_ChannelSeconds2Bytes"),
+                is_active: load_bass_fn!(lib, "BASS_ChannelIsActive"),
+                stream_free: load_bass_fn!(lib, "BASS_StreamFree"),
+                error_get_code: load_bass_fn!(lib, "BASS_ErrorGetCode"),
+                free: load_bass_fn!(lib, "BASS_Free"),
+                bass_start: load_bass_fn!(lib, "BASS_Start"),
+                plugin_load: load_bass_fn!(lib, "BASS_PluginLoad"),
+                bass_set_sync: load_bass_fn!(lib, "BASS_ChannelSetSync"),
+                chan_set_fx: load_bass_fn!(lib, "BASS_ChannelSetFX"),
+                fx_set_params: load_bass_fn!(lib, "BASS_FXSetParameters"),
+                get_device_info: load_bass_fn!(lib, "BASS_GetDeviceInfo"),
+                set_device: load_bass_fn!(lib, "BASS_SetDevice"),
+                get_device: load_bass_fn!(lib, "BASS_GetDevice"),
+                chan_set_device: load_bass_fn!(lib, "BASS_ChannelSetDevice"),
+                set_config: load_bass_fn!(lib, "BASS_SetConfig"),
 
-            let wasapi_lib: &Library = WASAPI_LIB
-                .get_or_try_init(|| Library::new(&basswasapi_dll_dir).map_err(|e| e.to_string()))?;
+                wasapi_get_info: load_bass_fn!(wasapi_lib, "BASS_WASAPI_GetInfo"),
+                wasapi_init: load_bass_fn!(wasapi_lib, "BASS_WASAPI_Init"),
+                wasapi_free: load_bass_fn!(wasapi_lib, "BASS_WASAPI_Free"),
+                wasapi_start: load_bass_fn!(wasapi_lib, "BASS_WASAPI_Start"),
+                wasapi_stop: load_bass_fn!(wasapi_lib, "BASS_WASAPI_Stop"),
+                wasapi_is_started: load_bass_fn!(wasapi_lib, "BASS_WASAPI_IsStarted"),
+                wasapi_get_data: load_bass_fn!(wasapi_lib, "BASS_WASAPI_GetData"),
+                wasapi_get_device_info: load_bass_fn!(wasapi_lib, "BASS_WASAPI_GetDeviceInfo"),
 
-            let fx_lib: &Library = FX_LIB
-                .get_or_try_init(|| Library::new(&bassfx_dll_dir).map_err(|e| e.to_string()))?;
+                fx_tempo_create: load_bass_fn!(fx_lib, "BASS_FX_TempoCreate"),
 
-            let init = lib.get(b"BASS_Init\0").map_err(|e| e.to_string())?;
-            let get_attr = lib
-                .get(b"BASS_ChannelGetAttribute\0")
-                .map_err(|e| e.to_string())?;
-            let set_attr = lib
-                .get(b"BASS_ChannelSetAttribute\0")
-                .map_err(|e| e.to_string())?;
-            let slide_attr = lib
-                .get(b"BASS_ChannelSlideAttribute\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_get_info = wasapi_lib
-                .get(b"BASS_WASAPI_GetInfo\0")
-                .map_err(|e| e.to_string())?;
-            let stream_create = lib
-                .get(b"BASS_StreamCreateFile\0")
-                .map_err(|e| e.to_string())?;
-            let play = lib.get(b"BASS_ChannelPlay\0").map_err(|e| e.to_string())?;
-            let pause = lib.get(b"BASS_ChannelPause\0").map_err(|e| e.to_string())?;
-            let stop = lib.get(b"BASS_ChannelStop\0").map_err(|e| e.to_string())?;
-            let chan_get_data = lib
-                .get(b"BASS_ChannelGetData\0")
-                .map_err(|e| e.to_string())?;
-            let chan_free = lib.get(b"BASS_ChannelFree\0").map_err(|e| e.to_string())?;
-            let get_len = lib
-                .get(b"BASS_ChannelGetLength\0")
-                .map_err(|e| e.to_string())?;
-            let get_pos = lib
-                .get(b"BASS_ChannelGetPosition\0")
-                .map_err(|e| e.to_string())?;
-            let set_pos = lib
-                .get(b"BASS_ChannelSetPosition\0")
-                .map_err(|e| e.to_string())?;
-            let bytes2sec = lib
-                .get(b"BASS_ChannelBytes2Seconds\0")
-                .map_err(|e| e.to_string())?;
-            let sec2bytes = lib
-                .get(b"BASS_ChannelSeconds2Bytes\0")
-                .map_err(|e| e.to_string())?;
-            let is_active = lib
-                .get(b"BASS_ChannelIsActive\0")
-                .map_err(|e| e.to_string())?;
-            let stream_free = lib.get(b"BASS_StreamFree\0").map_err(|e| e.to_string())?;
-            let error_get_code = lib.get(b"BASS_ErrorGetCode\0").map_err(|e| e.to_string())?;
-            let free = lib.get(b"BASS_Free\0").map_err(|e| e.to_string())?;
-            let wasapi_init = wasapi_lib
-                .get(b"BASS_WASAPI_Init\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_free = wasapi_lib
-                .get(b"BASS_WASAPI_Free\0")
-                .map_err(|e| e.to_string())?;
-            let bass_start = lib.get(b"BASS_Start\0").map_err(|e| e.to_string())?;
-            let wasapi_start = wasapi_lib
-                .get(b"BASS_WASAPI_Start\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_stop = wasapi_lib
-                .get(b"BASS_WASAPI_Stop\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_is_started = wasapi_lib
-                .get(b"BASS_WASAPI_IsStarted\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_get_data = wasapi_lib
-                .get(b"BASS_WASAPI_GetData\0")
-                .map_err(|e| e.to_string())?;
-            let plugin_load = lib.get(b"BASS_PluginLoad\0").map_err(|e| e.to_string())?;
-            let bass_set_sync = lib
-                .get(b"BASS_ChannelSetSync\0")
-                .map_err(|e| e.to_string())?;
-            let fx_tempo_create = fx_lib
-                .get(b"BASS_FX_TempoCreate\0")
-                .map_err(|e| e.to_string())?;
-            let chan_set_fx = lib.get(b"BASS_ChannelSetFX\0").map_err(|e| e.to_string())?;
-            let fx_set_params = lib
-                .get(b"BASS_FXSetParameters\0")
-                .map_err(|e| e.to_string())?;
-
-            let get_device_info = lib
-                .get(b"BASS_GetDeviceInfo\0")
-                .map_err(|e| e.to_string())?;
-            let wasapi_get_device_info = wasapi_lib
-                .get(b"BASS_WASAPI_GetDeviceInfo\0")
-                .map_err(|e| e.to_string())?;
-
-            let set_device = lib.get(b"BASS_SetDevice\0").map_err(|e| e.to_string())?;
-
-            let get_device = lib.get(b"BASS_GetDevice\0").map_err(|e| e.to_string())?;
-
-            let chan_set_device = lib
-                .get(b"BASS_ChannelSetDevice\0")
-                .map_err(|e| e.to_string())?;
-
-            let set_config = lib
-                .get::<BASS_SetConfig>(b"BASS_SetConfig\0")
-                .map_err(|e| e.to_string())?;
-
-            set_config(BASS_CONFIG_UNICODE, TRUE as DWORD);
-
-            Ok(Self {
-                init,
-                get_attr,
-                set_attr,
-                slide_attr,
-                wasapi_get_info,
-                stream_free,
-                free,
-                stream_create,
-                play,
-                pause,
-                stop,
-                chan_get_data,
-                chan_free,
-                get_len,
-                get_pos,
-                set_pos,
-                bytes2sec,
-                sec2bytes,
-                is_active,
-                error_get_code,
-                wasapi_init,
-                wasapi_free,
-                bass_start,
-                wasapi_start,
-                wasapi_stop,
-                wasapi_is_started,
-                wasapi_get_data,
-                plugin_load,
-                bass_set_sync,
-                fx_tempo_create,
-                chan_set_fx,
-                fx_set_params,
-                get_device_info,
-                wasapi_get_device_info,
-                set_device,
-                get_device,
-                chan_set_device,
-                set_config,
                 stream_handle: 0,
                 path: None,
                 current_driver: None,
                 current_end_sec: None,
                 ended_fired: false,
-            })
+            };
+
+            (api.set_config)(BASS_CONFIG_UNICODE, TRUE as DWORD);
+            Ok(api)
         }
     }
 
@@ -820,9 +741,9 @@ impl BassApi {
 
     fn set_sync(
         &mut self,
-        handle: u32,
-        sync_type: u32,
-        param: u64,
+        handle: DWORD,
+        sync_type: DWORD,
+        param: QWORD,
         once: bool,
         call_back: SYNCPROC,
         user: *mut VOID,
