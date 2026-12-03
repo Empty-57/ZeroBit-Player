@@ -1,26 +1,26 @@
 use crate::api::bass::bass_errs::{get_err_info, BASS_ERROR_BUSY, BASS_ERROR_HANDLE};
 use crate::api::bass::bass_flags::*;
 use crate::api::bass::bass_func::*;
+use crate::api::bass::bass_type::{CHAR, DWORD, FALSE, HSYNC, INT, TRUE, VOID};
 use crate::api::bass::bassfx_func::*;
 use crate::api::bass::basswasapi_func::*;
 use crate::frb_generated::StreamSink;
 use libloading::{Library, Symbol};
 use once_cell::sync::{Lazy, OnceCell};
-use std::ffi::OsStr;
+use std::ffi::{CStr, OsStr};
 use std::os::windows::ffi::OsStrExt;
-use std::ptr::null_mut;
+use std::ptr::{null, null_mut};
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use std::sync::Mutex;
 use std::time::Duration;
 use std::{env, iter, thread};
-use crate::api::bass::bass_type::{DWORD, FALSE, HSYNC, TRUE, VOID};
 
 pub(crate) mod bass_errs;
 pub(crate) mod bass_flags;
 pub(crate) mod bass_func;
+pub(crate) mod bass_type;
 pub(crate) mod bassfx_func;
 pub(crate) mod basswasapi_func;
-pub(crate) mod bass_type;
 
 struct BassApi {
     init: Symbol<'static, BASS_Init>,
@@ -55,7 +55,14 @@ struct BassApi {
     fx_tempo_create: Symbol<'static, BASS_FX_TempoCreate>,
     chan_set_fx: Symbol<'static, BASS_ChannelSetFX>,
     fx_set_params: Symbol<'static, BASS_FXSetParameters>,
+    get_device_info: Symbol<'static, BASS_GetDeviceInfo>,
+    wasapi_get_device_info: Symbol<'static, BASS_WASAPI_GetDeviceInfo>,
+    set_device: Symbol<'static, BASS_SetDevice>,
+    get_device: Symbol<'static, BASS_GetDevice>,
+    chan_set_device: Symbol<'static, BASS_ChannelSetDevice>,
+    set_config: Symbol<'static, BASS_SetConfig>,
     stream_handle: u32,
+    current_driver: Option<String>,
     path: Option<String>,
     /// 本曲末尾静音点（Sec）。为 None 表示本曲不做静音跳过处理。
     /// 切歌的触发点由它减去当前倍速对应的过渡时长现算，见 [`BassApi::report_end_event`]。
@@ -246,12 +253,7 @@ unsafe extern "C" fn on_slide_action_sync(
 ///
 /// 播放结束的正常触发点由进度轮询负责（见 [`BassApi::report_end_event`]），
 /// 这里只处理"真的放到文件尾"的情况。
-unsafe extern "C" fn on_end_sync(
-    _handle: DWORD,
-    _channel: DWORD,
-    _data: DWORD,
-    user: *mut VOID,
-) {
+unsafe extern "C" fn on_end_sync(_handle: DWORD, _channel: DWORD, _data: DWORD, user: *mut VOID) {
     let generation = user as u64;
     //根据世代号判断，只有当前流的结束事件才上报 ,这里刻意不拿锁判断是因为回调运行在 BASS 播放线程上，可能造成阻塞卡顿
     if generation != STREAM_GENERATION.load(Ordering::SeqCst) {
@@ -278,6 +280,13 @@ fn calculate_dynamic_bandwidth_linear(f_center: f32) -> f32 {
     let bandwidth = max_bandwidth + (min_bandwidth - max_bandwidth) * factor;
 
     bandwidth.clamp(1.0, 36.0)
+}
+
+pub struct AudioDevice {
+    pub name: String,
+    pub driver: String,
+    pub flags: u32,
+    pub id: u32,
 }
 
 impl BassApi {
@@ -375,6 +384,27 @@ impl BassApi {
                 .get(b"BASS_FXSetParameters\0")
                 .map_err(|e| e.to_string())?;
 
+            let get_device_info = lib
+                .get(b"BASS_GetDeviceInfo\0")
+                .map_err(|e| e.to_string())?;
+            let wasapi_get_device_info = wasapi_lib
+                .get(b"BASS_WASAPI_GetDeviceInfo\0")
+                .map_err(|e| e.to_string())?;
+
+            let set_device = lib.get(b"BASS_SetDevice\0").map_err(|e| e.to_string())?;
+
+            let get_device = lib.get(b"BASS_GetDevice\0").map_err(|e| e.to_string())?;
+
+            let chan_set_device = lib
+                .get(b"BASS_ChannelSetDevice\0")
+                .map_err(|e| e.to_string())?;
+
+            let set_config = lib
+                .get::<BASS_SetConfig>(b"BASS_SetConfig\0")
+                .map_err(|e| e.to_string())?;
+
+            set_config(BASS_CONFIG_UNICODE, TRUE as DWORD);
+
             Ok(Self {
                 init,
                 get_attr,
@@ -408,8 +438,15 @@ impl BassApi {
                 fx_tempo_create,
                 chan_set_fx,
                 fx_set_params,
+                get_device_info,
+                wasapi_get_device_info,
+                set_device,
+                get_device,
+                chan_set_device,
+                set_config,
                 stream_handle: 0,
                 path: None,
+                current_driver: None,
                 current_end_sec: None,
                 ended_fired: false,
             })
@@ -660,9 +697,8 @@ impl BassApi {
 
         while scanned < max_bytes {
             let to_read = (max_bytes - scanned).min(buf_bytes as u64) as u32;
-            let read = unsafe {
-                (self.chan_get_data)(handle, buffer.as_mut_ptr() as *mut VOID, to_read)
-            };
+            let read =
+                unsafe { (self.chan_get_data)(handle, buffer.as_mut_ptr() as *mut VOID, to_read) };
             if read == 0 || read == !0 {
                 break;
             }
@@ -804,6 +840,20 @@ impl BassApi {
     }
 
     fn setup_stream(&mut self, path: String) -> Result<u32, String> {
+        if !WASEXCLUSIVE.load(Ordering::SeqCst) {
+            if let Some(device) = self
+                .current_driver
+                .as_deref()
+                .and_then(|d| self.find_current_device(d))
+            {
+                // 防止用户之前在独占模式下选过该设备，切回普通模式时该设备尚未 BASS_Init
+                self.ensure_bass_device_ready(&device)?;
+
+                let res = unsafe { (self.set_device)(device.id) };
+                self.or_err_(res)?;
+            }
+        }
+
         let wide: Vec<u16> = OsStr::new(&path)
             .encode_wide()
             .chain(iter::once(0))
@@ -1331,12 +1381,19 @@ impl BassApi {
             0
         };
 
+        let device = self
+            .current_driver
+            .as_deref()
+            .and_then(|d| self.find_current_device(d))
+            .map(|dev| dev.id as i32)
+            .unwrap_or(-1);
+
         let mut result = 0;
         for _ in 0..5 {
             // 重试五次
             result = unsafe {
                 (self.wasapi_init)(
-                    -1,
+                    device,
                     0,
                     0,
                     flags,
@@ -1358,6 +1415,162 @@ impl BassApi {
             thread::sleep(Duration::from_millis(50)); // 等待流被完全释放
         }
         self.or_err_(result)
+    }
+
+    fn get_devices(&self) -> Vec<AudioDevice> {
+        let mut devices = Vec::new();
+
+        if WASEXCLUSIVE.load(Ordering::Relaxed) {
+            let mut count: DWORD = 0;
+            loop {
+                let mut w_info = BASS_WASAPI_DEVICEINFO {
+                    name: null(),
+                    id: null(),
+                    type_: 0,
+                    flags: 0,
+                    minperiod: 0.0,
+                    defperiod: 0.0,
+                    mixfreq: 0,
+                    mixchans: 0,
+                };
+                if unsafe { (self.wasapi_get_device_info)(count, &mut w_info) } == FALSE {
+                    break;
+                }
+                let is_enabled = (w_info.flags & BASS_DEVICE_ENABLED) != 0;
+                let is_output = (w_info.flags & BASS_DEVICE_INPUT) == 0
+                    && (w_info.flags & BASS_DEVICE_LOOPBACK) == 0;
+
+                if is_enabled && is_output {
+                    devices.push(AudioDevice {
+                        name: Self::ptr_to_string(w_info.name),
+                        driver: Self::ptr_to_string(w_info.id),
+                        flags: w_info.flags,
+                        id: count,
+                    });
+                }
+                count += 1;
+            }
+        } else {
+            let mut count: DWORD = 1; // 设备 0 永远是 "No sound" 设备
+            loop {
+                let mut info = BASS_DEVICEINFO {
+                    name: null(),
+                    driver: null(),
+                    flags: 0,
+                };
+                if unsafe { (self.get_device_info)(count, &mut info) } == FALSE {
+                    break;
+                }
+                if (info.flags & BASS_DEVICE_ENABLED) != 0 {
+                    devices.push(AudioDevice {
+                        name: Self::ptr_to_string(info.name),
+                        driver: Self::ptr_to_string(info.driver),
+                        flags: info.flags,
+                        id: count,
+                    });
+                }
+                count += 1;
+            }
+        }
+
+        devices
+    }
+
+    fn set_device(&mut self, driver: String) -> Result<(), String> {
+        let current_device = self
+            .find_current_device(&driver)
+            .ok_or_else(|| "Error getting device info".to_string())?;
+
+        self.current_driver = Some(driver);
+
+        if WASEXCLUSIVE.load(Ordering::Relaxed) {
+            let was_playing = CURRENT_STATE.load(Ordering::SeqCst) == USER_PLAYING;
+            unsafe {
+                (self.wasapi_free)();
+            }
+            if self.stream_handle != 0 {
+                self.apply_wasapi_init()?;
+                if was_playing {
+                    let res = unsafe { (self.wasapi_start)() };
+                    self.or_err_(res)?;
+                }
+            }
+        } else {
+            self.ensure_bass_device_ready(&current_device)?;
+
+            let res = unsafe { (self.set_device)(current_device.id) };
+            self.or_err_(res)?;
+
+            for slot in OUTGOING_STREAMS.iter() {
+                let outgoing = slot.load(Ordering::SeqCst);
+                if outgoing != 0 {
+                    let moved = unsafe { (self.chan_set_device)(outgoing, current_device.id) };
+                    if moved == FALSE
+                        && slot
+                            .compare_exchange(outgoing, 0, Ordering::SeqCst, Ordering::Relaxed)
+                            .is_ok()
+                    {
+                        unsafe {
+                            (self.chan_free)(outgoing);
+                        }
+                    }
+                }
+            }
+
+            if self.stream_handle != 0 {
+                let moved =
+                    unsafe { (self.chan_set_device)(self.stream_handle, current_device.id) };
+                if moved == FALSE {
+                    let last_pos = self.get_pos();
+                    let was_playing = CURRENT_STATE.load(Ordering::SeqCst) == USER_PLAYING;
+                    if let Some(path) = self.path.clone() {
+                        self.create_stream(path)?;
+                        self.set_pos(last_pos)?;
+                        self.apply_volume()?;
+                        if was_playing {
+                            self.resume()?;
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn find_current_device(&self, driver: &str) -> Option<AudioDevice> {
+        self.get_devices().into_iter().find(|d| d.driver == driver)
+    }
+
+    fn get_devices_and_current(&self) -> (Vec<AudioDevice>, Option<String>) {
+        (self.get_devices(), self.current_driver.clone())
+    }
+
+    fn ensure_bass_device_ready(&mut self, dev: &AudioDevice) -> Result<(), String> {
+        if (dev.flags & BASS_DEVICE_INIT) == 0 {
+            let device_freq = FREQ.load(Ordering::Relaxed);
+            let res = unsafe {
+                (self.init)(
+                    dev.id as INT,
+                    device_freq,
+                    BASS_DEVICE_REINIT,
+                    null_mut(),
+                    null_mut(),
+                )
+            };
+            self.or_err_(res)?;
+        }
+        let res = unsafe { (self.set_device)(dev.id) };
+        self.or_err_(res)
+    }
+
+    fn ptr_to_string(ptr: *const CHAR) -> String {
+        if ptr.is_null() {
+            String::from("Unknown device")
+        } else {
+            unsafe { CStr::from_ptr(ptr) }
+                .to_string_lossy()
+                .into_owned()
+        }
     }
 }
 
@@ -1570,4 +1783,23 @@ pub fn set_silence_threshold(threshold_db: f32) {
     if let Ok(mut lock) = SILENCE_THRESHOLD_DB.lock() {
         *lock = threshold_db;
     }
+}
+
+#[flutter_rust_bridge::frb]
+pub fn get_devices_and_current() -> Option<(Vec<AudioDevice>, Option<String>)> {
+    if let Ok(mut api_lock) = BASS_API.lock() {
+        if let Some(api) = api_lock.as_mut() {
+            return Some(api.get_devices_and_current());
+        }
+    }
+    None
+}
+
+#[flutter_rust_bridge::frb]
+pub fn set_device(driver: String) -> Result<(), String> {
+    let mut api_lock = BASS_API.lock().map_err(|e| format!("Lock error: {}", e))?;
+    let api = api_lock
+        .as_mut()
+        .ok_or_else(|| "BASS_API is None".to_string())?;
+    api.set_device(driver)
 }

@@ -50,3 +50,19 @@ pub(crate) type BASS_WASAPI_Free = unsafe extern "C" fn() -> BOOL;
 pub(crate) type BASS_WASAPI_Stop = unsafe extern "C" fn(reset: BOOL) -> BOOL;
 
 pub(crate) type BASS_WASAPI_IsStarted = unsafe extern "C" fn() -> BOOL;
+
+#[repr(C)]
+pub(crate) struct BASS_WASAPI_DEVICEINFO {
+    pub(crate) name: *const CHAR,
+    pub(crate) id: *const CHAR,
+    pub(crate) type_: DWORD,
+    pub(crate) flags: DWORD,
+    pub(crate) minperiod: FLOAT,
+    pub(crate) defperiod: FLOAT,
+    pub(crate) mixfreq: DWORD,
+    pub(crate) mixchans: DWORD,
+}
+
+pub(crate) type BASS_WASAPI_GetDeviceInfo = unsafe extern "C" fn(device:DWORD,info:*mut BASS_WASAPI_DEVICEINFO) -> BOOL;
+
+pub(crate) type BASS_WASAPI_SetDevice = unsafe extern "C" fn(device: DWORD) -> BOOL;

@@ -71,7 +71,7 @@ class RustLib._()
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 1019502000;
+  int get rustContentHash => -801166963;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -110,6 +110,8 @@ abstract class RustLibApi() extends BaseApi {
     required CoverQuality sizeFlag,
   });
 
+  Future<(List<AudioDevice>, String?)?> crateApiBassGetDevicesAndCurrent();
+
   Future<String?> crateApiMusicTagToolGetEmbeddedLyric({required String path});
 
   Future<List<String>> crateApiGetFontsGetFontsList();
@@ -137,6 +139,8 @@ abstract class RustLibApi() extends BaseApi {
   Future<void> crateApiBassResume();
 
   Future<void> crateApiBassSetCrossfadeDuration({required int durationMs});
+
+  Future<void> crateApiBassSetDevice({required String driver});
 
   Future<void> crateApiBassSetEqParams({
     required int freCenterIndex,
@@ -458,6 +462,34 @@ class RustLibApiImpl({
       );
 
   @override
+  Future<(List<AudioDevice>, String?)?> crateApiBassGetDevicesAndCurrent() {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_opt_box_autoadd_record_list_audio_device_opt_string,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiBassGetDevicesAndCurrentConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiBassGetDevicesAndCurrentConstMeta =>
+      const TaskConstMeta(debugName: "get_devices_and_current", argNames: []);
+
+  @override
   Future<String?> crateApiMusicTagToolGetEmbeddedLyric({required String path}) {
     return handler.executeNormal(
       NormalTask(
@@ -467,7 +499,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 10,
             port: port_,
           );
         },
@@ -494,7 +526,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 11,
             port: port_,
           );
         },
@@ -521,7 +553,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 12,
             port: port_,
           );
         },
@@ -551,7 +583,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 13,
             port: port_,
           );
         },
@@ -578,7 +610,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 14,
             port: port_,
           );
         },
@@ -605,7 +637,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 15,
             port: port_,
           );
         },
@@ -632,7 +664,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 16,
             port: port_,
           );
         },
@@ -659,7 +691,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 17,
             port: port_,
           );
         },
@@ -686,7 +718,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 18,
             port: port_,
           );
         },
@@ -713,7 +745,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 19,
             port: port_,
           );
         },
@@ -741,7 +773,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 20,
             port: port_,
           );
         },
@@ -771,7 +803,7 @@ class RustLibApiImpl({
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 20,
+              funcId: 21,
               port: port_,
             );
           },
@@ -800,7 +832,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 22,
             port: port_,
           );
         },
@@ -828,7 +860,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 23,
             port: port_,
           );
         },
@@ -850,6 +882,34 @@ class RustLibApiImpl({
       );
 
   @override
+  Future<void> crateApiBassSetDevice({required String driver}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(driver, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiBassSetDeviceConstMeta,
+        argValues: [driver],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiBassSetDeviceConstMeta =>
+      const TaskConstMeta(debugName: "set_device", argNames: ["driver"]);
+
+  @override
   Future<void> crateApiBassSetEqParams({
     required int freCenterIndex,
     required double gain,
@@ -863,7 +923,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 25,
             port: port_,
           );
         },
@@ -893,7 +953,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 26,
             port: port_,
           );
         },
@@ -925,7 +985,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 27,
             port: port_,
           );
         },
@@ -955,7 +1015,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 28,
             port: port_,
           );
         },
@@ -986,7 +1046,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 29,
             port: port_,
           );
         },
@@ -1014,7 +1074,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 30,
             port: port_,
           );
         },
@@ -1042,7 +1102,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 29,
+            funcId: 31,
             port: port_,
           );
         },
@@ -1070,7 +1130,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1101,7 +1161,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 31,
+            funcId: 33,
             port: port_,
           );
         },
@@ -1128,7 +1188,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1158,7 +1218,7 @@ class RustLibApiImpl({
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 33,
+              funcId: 35,
               port: port_,
             );
           },
@@ -1196,7 +1256,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1227,7 +1287,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 35,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1254,7 +1314,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 36,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1282,7 +1342,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 37,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1312,7 +1372,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 38,
+            funcId: 40,
             port: port_,
           );
         },
@@ -1339,7 +1399,7 @@ class RustLibApiImpl({
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 39,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1442,6 +1502,20 @@ class RustLibApiImpl({
   }
 
   @protected
+  AudioDevice dco_decode_audio_device(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return AudioDevice(
+      name: dco_decode_String(arr[0]),
+      driver: dco_decode_String(arr[1]),
+      flags: dco_decode_u_32(arr[2]),
+      id: dco_decode_u_32(arr[3]),
+    );
+  }
+
+  @protected
   AudioMetadata dco_decode_audio_metadata(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1474,6 +1548,13 @@ class RustLibApiImpl({
   EditableMetadata dco_decode_box_autoadd_editable_metadata(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_editable_metadata(raw);
+  }
+
+  @protected
+  (List<AudioDevice>, String?)
+  dco_decode_box_autoadd_record_list_audio_device_opt_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as (List<AudioDevice>, String?);
   }
 
   @protected
@@ -1527,6 +1608,12 @@ class RustLibApiImpl({
   }
 
   @protected
+  List<AudioDevice> dco_decode_list_audio_device(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_audio_device).toList();
+  }
+
+  @protected
   Float32List dco_decode_list_prim_f_32_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Float32List;
@@ -1551,6 +1638,15 @@ class RustLibApiImpl({
   }
 
   @protected
+  (List<AudioDevice>, String?)?
+  dco_decode_opt_box_autoadd_record_list_audio_device_opt_string(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_record_list_audio_device_opt_string(raw);
+  }
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
@@ -1566,6 +1662,21 @@ class RustLibApiImpl({
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  (List<AudioDevice>, String?) dco_decode_record_list_audio_device_opt_string(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2) {
+      throw Exception('Expected 2 elements, got ${arr.length}');
+    }
+    return (
+      dco_decode_list_audio_device(arr[0]),
+      dco_decode_opt_String(arr[1]),
+    );
   }
 
   @protected
@@ -1691,6 +1802,21 @@ class RustLibApiImpl({
   }
 
   @protected
+  AudioDevice sse_decode_audio_device(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_name = sse_decode_String(deserializer);
+    final var_driver = sse_decode_String(deserializer);
+    final var_flags = sse_decode_u_32(deserializer);
+    final var_id = sse_decode_u_32(deserializer);
+    return AudioDevice(
+      name: var_name,
+      driver: var_driver,
+      flags: var_flags,
+      id: var_id,
+    );
+  }
+
+  @protected
   AudioMetadata sse_decode_audio_metadata(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_title = sse_decode_String(deserializer);
@@ -1735,6 +1861,15 @@ class RustLibApiImpl({
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_editable_metadata(deserializer));
+  }
+
+  @protected
+  (List<AudioDevice>, String?)
+  sse_decode_box_autoadd_record_list_audio_device_opt_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_record_list_audio_device_opt_string(deserializer));
   }
 
   @protected
@@ -1796,6 +1931,18 @@ class RustLibApiImpl({
   }
 
   @protected
+  List<AudioDevice> sse_decode_list_audio_device(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <AudioDevice>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_audio_device(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final len_ = sse_decode_i_32(deserializer);
@@ -1822,6 +1969,22 @@ class RustLibApiImpl({
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  (List<AudioDevice>, String?)?
+  sse_decode_opt_box_autoadd_record_list_audio_device_opt_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_record_list_audio_device_opt_string(
+        deserializer,
+      ));
     } else {
       return null;
     }
@@ -1860,6 +2023,16 @@ class RustLibApiImpl({
     } else {
       return null;
     }
+  }
+
+  @protected
+  (List<AudioDevice>, String?) sse_decode_record_list_audio_device_opt_string(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_field0 = sse_decode_list_audio_device(deserializer);
+    final var_field1 = sse_decode_opt_String(deserializer);
+    return (var_field0, var_field1);
   }
 
   @protected
@@ -2018,6 +2191,15 @@ class RustLibApiImpl({
   }
 
   @protected
+  void sse_encode_audio_device(AudioDevice self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.driver, serializer);
+    sse_encode_u_32(self.flags, serializer);
+    sse_encode_u_32(self.id, serializer);
+  }
+
+  @protected
   void sse_encode_audio_metadata(AudioMetadata self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.title, serializer);
@@ -2048,6 +2230,15 @@ class RustLibApiImpl({
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_editable_metadata(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_record_list_audio_device_opt_string(self, serializer);
   }
 
   @protected
@@ -2102,6 +2293,18 @@ class RustLibApiImpl({
   }
 
   @protected
+  void sse_encode_list_audio_device(
+    List<AudioDevice> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_audio_device(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_prim_f_32_strict(
     Float32List self,
     SseSerializer serializer,
@@ -2144,6 +2347,22 @@ class RustLibApiImpl({
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?)? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_record_list_audio_device_opt_string(
+        self,
+        serializer,
+      );
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2177,6 +2396,16 @@ class RustLibApiImpl({
     if (self != null) {
       sse_encode_list_prim_u_8_strict(self, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?) self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_audio_device(self.$1, serializer);
+    sse_encode_opt_String(self.$2, serializer);
   }
 
   @protected

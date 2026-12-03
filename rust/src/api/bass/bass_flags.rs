@@ -1,6 +1,11 @@
 pub const BASS_FILE_NAME: u32 = 0;
 
 pub const BASS_SAMPLE_FLOAT: u32 = 256;
+pub const BASS_DEVICE_ENABLED: u32 = 1;
+pub const BASS_DEVICE_INPUT: u32 = 16;
+pub const BASS_DEVICE_LOOPBACK: u32 = 8;
+pub const BASS_CONFIG_UNICODE: u32 = 42;
+pub const BASS_DEVICE_INIT: u32 = 4;
 
 pub const BASS_STREAM_AUTOFREE: u32 = 0x40000;
 pub const BASS_STREAM_DECODE: u32 = 0x200000;

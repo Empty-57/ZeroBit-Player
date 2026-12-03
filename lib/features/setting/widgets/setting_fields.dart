@@ -15,6 +15,7 @@ import 'package:zerobit_player/features/library/controller/music_cache_ctrl.dart
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_constant.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_controls.dart';
+import 'package:zerobit_player/src/rust/api/bass.dart';
 import 'package:zerobit_player/src/rust/api/get_fonts.dart';
 
 import '../../../core/utils/logger.dart';
@@ -471,6 +472,151 @@ class const _FontRow({
                 style: context.createTextStyle(
                   size: AppFontSize.md,
                   fontFamily: font,
+                  weight: isCurrent ? FontWeight.w600 : FontWeight.w400,
+                  color: isCurrent ? colorScheme.primary : null,
+                ),
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.fade,
+              ),
+            ),
+            if (isCurrent)
+              Icon(
+                PhosphorIconsLight.check,
+                size: AppIconSize.xs,
+                color: colorScheme.primary,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 设备字段
+class const SettingDeviceField({
+  super.key,
+  required final ValueChanged<AudioDevice> onChanged,
+}) extends SignalWidget {
+  Future<void> _pick(BuildContext context) async {
+    final picked = await showDialog<AudioDevice>(
+      barrierDismissible: true,
+      context: context,
+      builder: (_) => const _DevicesPickerDialog(),
+    );
+    if (picked != null) onChanged(picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingActionButton(
+      label: '选择',
+      icon: Icons.device_hub,
+      onPressed: () => unawaited(_pick(context)),
+    );
+  }
+}
+
+class const _DevicesPickerDialog() extends StatefulWidget {
+  @override
+  State<_DevicesPickerDialog> createState() => _DevicesPickerDialogState();
+}
+
+class _DevicesPickerDialogState() extends State<_DevicesPickerDialog> {
+  final devicesAndCurrent = signal<(List<AudioDevice>, String?)>(([], null));
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(() async {
+      devicesAndCurrent.value = await getDevicesAndCurrent() ?? ([], null);
+    }());
+  }
+
+  @override
+  void dispose() {
+    devicesAndCurrent.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppDialog(
+      title: '选择输出设备',
+      widthFactor: 0.4,
+      heightFactor: 0.4,
+      content: SignalBuilder(
+        builder: (ctx) {
+          if (devicesAndCurrent.value.$1.isEmpty) {
+            return const Center(
+              child: SizedBox.square(
+                dimension: AppIconSize.lg,
+                child: CircularProgressIndicator(strokeWidth: AppSize.track),
+              ),
+            );
+          }
+
+          final list = devicesAndCurrent.value.$1;
+          if (list.isEmpty) {
+            return Center(
+              child: Text(
+                '未找到设备',
+                style: ctx.createTextStyle(
+                  size: AppFontSize.md,
+                  opacity: AppAlpha.textTertiary,
+                ),
+              ),
+            );
+          }
+
+          final currentDriver = devicesAndCurrent.value.$2;
+
+          return ListView.builder(
+            scrollCacheExtent: const ScrollCacheExtent.pixels(
+              AppDialogSpec.listRowHeight * 4,
+            ),
+            itemCount: list.length,
+            itemExtent: AppDialogSpec.listRowHeight,
+            addAutomaticKeepAlives: false,
+            addSemanticIndexes: false,
+            itemBuilder: (context, index) {
+              final device = list[index];
+              return _DeviceRow(
+                device: device,
+                isCurrent: device.driver == (currentDriver ?? ''),
+                onTap: () => Navigator.pop(context, device),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class const _DeviceRow({
+  required final AudioDevice device,
+  required final bool isCurrent,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return AppTappable(
+      onPressed: onTap,
+      background: isCurrent
+          ? colorScheme.primary.withValues(alpha: AppAlpha.fill)
+          : null,
+      hoverBackground: colorScheme.primary.withValues(alpha: AppAlpha.hover),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                device.name,
+                style: context.createTextStyle(
+                  size: AppFontSize.md,
                   weight: isCurrent ? FontWeight.w600 : FontWeight.w400,
                   color: isCurrent ? colorScheme.primary : null,
                 ),

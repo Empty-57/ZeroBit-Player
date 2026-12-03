@@ -1,3 +1,4 @@
+use std::ptr::null;
 use crate::api::bass::bass_type::*;
 
 pub(crate) type BASS_Init = unsafe extern "C" fn(
@@ -90,3 +91,26 @@ pub(crate) struct BASS_DX8_PARAMEQ {
 
 pub(crate) type BASS_ChannelGetData =
     unsafe extern "C" fn(handle: DWORD, buffer: *mut VOID, length: DWORD) -> DWORD;
+
+
+#[repr(C)]
+pub(crate) struct BASS_DEVICEINFO{
+  pub(crate) name:*const CHAR,
+  pub(crate) driver:*const CHAR,
+  pub(crate) flags:DWORD
+}
+
+
+pub(crate) type BASS_GetDeviceInfo =
+    unsafe extern "C" fn(device:DWORD ,  info: *mut BASS_DEVICEINFO ) -> BOOL;
+
+
+pub(crate) type BASS_SetConfig =
+    unsafe extern "C" fn(option:DWORD ,  value: DWORD ) -> BOOL;
+
+pub(crate) type BASS_SetDevice = unsafe extern "C" fn(device: DWORD) -> BOOL;
+
+pub(crate) type BASS_GetDevice = unsafe extern "C" fn() -> DWORD;
+
+pub(crate) type BASS_ChannelSetDevice =
+    unsafe extern "C" fn(handle: DWORD, device: DWORD) -> BOOL;

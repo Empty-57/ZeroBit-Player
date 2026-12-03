@@ -15,6 +15,7 @@ import 'package:zerobit_player/features/setting/widgets/setting_constant.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_controls.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_fields.dart';
 import 'package:zerobit_player/features/setting/widgets/setting_surface.dart';
+import 'package:zerobit_player/src/rust/api/bass.dart';
 
 import '../../../core/utils/logger.dart';
 import '../tools/hotkey_extension.dart';
@@ -119,6 +120,13 @@ class const PlaySetTab({super.key}) extends StatelessWidget {
               control: SettingSwitch(
                 value: _setting.useReplayGain,
                 onChanged: (val) => _setting.setUseReplayGain(value: val),
+              ),
+            ),
+            SettingRow(
+              label: '切换输出设备',
+              control: SettingDeviceField(
+                onChanged: (device) =>
+                    unawaited(setDevice(driver: device.driver)),
               ),
             ),
           ],

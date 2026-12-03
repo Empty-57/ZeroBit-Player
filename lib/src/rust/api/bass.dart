@@ -7,7 +7,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `apply_volume`, `apply_wasapi_init`, `bass_init`, `calc_target_vol`, `calculate_dynamic_bandwidth_linear`, `chan_free`, `chan_get_data`, `create_stream`, `detect_audio_boundaries`, `drain_outgoing`, `execute_action_immediate`, `fade_in`, `fade_out_and_action`, `forget_outgoing`, `get_len`, `get_pos`, `get_volume`, `get_wasapi_info`, `listen_progress`, `load`, `notify_state`, `on_end_sync`, `on_old_stream_fade_out_sync`, `on_slide_action_sync`, `or_err_`, `pause`, `play_file_crossfade`, `play_file`, `push_outgoing`, `report_end_event`, `resume`, `scan_boundaries`, `scan_sound_chunk`, `set_all_eq_params`, `set_eq_params`, `set_pos`, `set_speed`, `set_sync`, `set_volume`, `setup_stream`, `stop`, `switch_exclusive_mode`, `toggle`
+// These functions are ignored because they are not marked as `pub`: `apply_volume`, `apply_wasapi_init`, `bass_init`, `calc_target_vol`, `calculate_dynamic_bandwidth_linear`, `chan_free`, `chan_get_data`, `create_stream`, `detect_audio_boundaries`, `drain_outgoing`, `ensure_bass_device_ready`, `execute_action_immediate`, `fade_in`, `fade_out_and_action`, `find_current_device`, `forget_outgoing`, `get_devices_and_current`, `get_devices`, `get_len`, `get_pos`, `get_volume`, `get_wasapi_info`, `listen_progress`, `load`, `notify_state`, `on_end_sync`, `on_old_stream_fade_out_sync`, `on_slide_action_sync`, `or_err_`, `pause`, `play_file_crossfade`, `play_file`, `ptr_to_string`, `push_outgoing`, `report_end_event`, `resume`, `scan_boundaries`, `scan_sound_chunk`, `set_all_eq_params`, `set_device`, `set_eq_params`, `set_pos`, `set_speed`, `set_sync`, `set_volume`, `setup_stream`, `stop`, `switch_exclusive_mode`, `toggle`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `BassApi`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `drop`
 
@@ -80,3 +80,30 @@ Future<void> setSilenceThreshold({required double thresholdDb}) => RustLib
     .instance
     .api
     .crateApiBassSetSilenceThreshold(thresholdDb: thresholdDb);
+
+Future<(List<AudioDevice>, String?)?> getDevicesAndCurrent() =>
+    RustLib.instance.api.crateApiBassGetDevicesAndCurrent();
+
+Future<void> setDevice({required String driver}) =>
+    RustLib.instance.api.crateApiBassSetDevice(driver: driver);
+
+class const AudioDevice({
+  required final String name,
+  required final String driver,
+  required final int flags,
+  required final int id,
+}) {
+  @override
+  int get hashCode =>
+      name.hashCode ^ driver.hashCode ^ flags.hashCode ^ id.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AudioDevice &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          driver == other.driver &&
+          flags == other.flags &&
+          id == other.id;
+}

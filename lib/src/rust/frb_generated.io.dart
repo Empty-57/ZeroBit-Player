@@ -74,6 +74,9 @@ abstract class RustLibApiImplPlatform({
   String dco_decode_String(dynamic raw);
 
   @protected
+  AudioDevice dco_decode_audio_device(dynamic raw);
+
+  @protected
   AudioMetadata dco_decode_audio_metadata(dynamic raw);
 
   @protected
@@ -81,6 +84,10 @@ abstract class RustLibApiImplPlatform({
 
   @protected
   EditableMetadata dco_decode_box_autoadd_editable_metadata(dynamic raw);
+
+  @protected
+  (List<AudioDevice>, String?)
+  dco_decode_box_autoadd_record_list_audio_device_opt_string(dynamic raw);
 
   @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
@@ -104,6 +111,9 @@ abstract class RustLibApiImplPlatform({
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
+  List<AudioDevice> dco_decode_list_audio_device(dynamic raw);
+
+  @protected
   Float32List dco_decode_list_prim_f_32_strict(dynamic raw);
 
   @protected
@@ -116,6 +126,10 @@ abstract class RustLibApiImplPlatform({
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
+  (List<AudioDevice>, String?)?
+  dco_decode_opt_box_autoadd_record_list_audio_device_opt_string(dynamic raw);
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -123,6 +137,11 @@ abstract class RustLibApiImplPlatform({
 
   @protected
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  (List<AudioDevice>, String?) dco_decode_record_list_audio_device_opt_string(
+    dynamic raw,
+  );
 
   @protected
   SMTCControlEvent dco_decode_smtc_control_event(dynamic raw);
@@ -188,6 +207,9 @@ abstract class RustLibApiImplPlatform({
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  AudioDevice sse_decode_audio_device(SseDeserializer deserializer);
+
+  @protected
   AudioMetadata sse_decode_audio_metadata(SseDeserializer deserializer);
 
   @protected
@@ -195,6 +217,12 @@ abstract class RustLibApiImplPlatform({
 
   @protected
   EditableMetadata sse_decode_box_autoadd_editable_metadata(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  (List<AudioDevice>, String?)
+  sse_decode_box_autoadd_record_list_audio_device_opt_string(
     SseDeserializer deserializer,
   );
 
@@ -220,6 +248,9 @@ abstract class RustLibApiImplPlatform({
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
+  List<AudioDevice> sse_decode_list_audio_device(SseDeserializer deserializer);
+
+  @protected
   Float32List sse_decode_list_prim_f_32_strict(SseDeserializer deserializer);
 
   @protected
@@ -232,6 +263,12 @@ abstract class RustLibApiImplPlatform({
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
+  (List<AudioDevice>, String?)?
+  sse_decode_opt_box_autoadd_record_list_audio_device_opt_string(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
@@ -241,6 +278,11 @@ abstract class RustLibApiImplPlatform({
 
   @protected
   Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  (List<AudioDevice>, String?) sse_decode_record_list_audio_device_opt_string(
+    SseDeserializer deserializer,
+  );
 
   @protected
   SMTCControlEvent sse_decode_smtc_control_event(SseDeserializer deserializer);
@@ -316,6 +358,9 @@ abstract class RustLibApiImplPlatform({
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
+  void sse_encode_audio_device(AudioDevice self, SseSerializer serializer);
+
+  @protected
   void sse_encode_audio_metadata(AudioMetadata self, SseSerializer serializer);
 
   @protected
@@ -324,6 +369,12 @@ abstract class RustLibApiImplPlatform({
   @protected
   void sse_encode_box_autoadd_editable_metadata(
     EditableMetadata self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?) self,
     SseSerializer serializer,
   );
 
@@ -352,6 +403,12 @@ abstract class RustLibApiImplPlatform({
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_audio_device(
+    List<AudioDevice> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_f_32_strict(
     Float32List self,
     SseSerializer serializer,
@@ -370,6 +427,12 @@ abstract class RustLibApiImplPlatform({
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?)? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
@@ -381,6 +444,12 @@ abstract class RustLibApiImplPlatform({
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
     Uint8List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_record_list_audio_device_opt_string(
+    (List<AudioDevice>, String?) self,
     SseSerializer serializer,
   );
 
