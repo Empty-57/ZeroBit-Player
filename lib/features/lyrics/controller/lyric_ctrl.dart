@@ -21,6 +21,8 @@ class LyricController._() {
 
   final ValueNotifier<double> currentMs20Notifier = ValueNotifier<double>(0.0);
 
+  final lyricOffset = signal(0.0);
+
   ///当前字索引
   final ValueNotifier<int> currentWordIndexNotifier = ValueNotifier<int>(0);
 
@@ -83,6 +85,7 @@ class LyricController._() {
     springController?.dispose();
     springController = null;
     lrcViewScrollController = null;
+    lyricOffset.dispose();
   }
 
   /// 同步弹性滚动控制器的存在性。
@@ -216,6 +219,7 @@ class LyricController._() {
 
   // 更新词进度
   void updateProgress() {
+    currentMs20Notifier.value += lyricOffset.value;
     final lyrics = _audioController.currentLyrics.value;
     final newLineIndex = _findLrcPos(
       time: currentMs20Notifier.value,

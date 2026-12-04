@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:fl_charset/fl_charset.dart';
 import 'package:path/path.dart' as p;
+import 'package:zerobit_player/features/lyrics/controller/lyric_ctrl.dart';
+import 'package:zerobit_player/features/lyrics/parsers/lyric_timeline_offset.dart';
 import 'package:zerobit_player/features/lyrics/parsers/parse_lyrics.dart';
 import 'package:zerobit_player/features/player/controller/audio_ctrl.dart';
 import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
@@ -52,7 +54,7 @@ final _encodingOrders = <Encoding>[
 ];
 
 /// 获取主歌词路径和翻译歌词路径
-Map<String, dynamic> _getLyricPaths(String filePath) {
+Map<String, dynamic> getLyricPaths(String filePath) {
   final dir = p.dirname(filePath);
   final baseName = p.basenameWithoutExtension(filePath);
 
@@ -64,7 +66,7 @@ Map<String, dynamic> _getLyricPaths(String filePath) {
   };
 }
 
-Future<String?> _safeReadFile(String filePath) async {
+Future<String?> safeReadLyricFile(String filePath) async {
   try {
     final file = File(filePath);
     if (!await file.exists()) return null;
@@ -109,12 +111,12 @@ class const LyricModel({
 Future<LyricModel?> _getLocalLyrics({required String filePath}) async {
   if (filePath.isEmpty) return null;
 
-  final paths = _getLyricPaths(filePath);
+  final paths = getLyricPaths(filePath);
   final List<String> mainPaths = paths['mainPaths'];
   final String vtsPath = paths['vtsPath'];
 
   for (final path in mainPaths) {
-    final lyrics = await _safeReadFile(path);
+    final lyrics = await safeReadLyricFile(path);
     final ext = p.extension(path);
     String type = ext;
     if (lyrics != null && lyrics.trim().isNotEmpty) {
@@ -127,13 +129,14 @@ Future<LyricModel?> _getLocalLyrics({required String filePath}) async {
       }
 
       if (type == LyricFormat.qrc || type == LyricFormat.yrc) {
-        lyricsTs = await _safeReadFile(vtsPath);
+        lyricsTs = await safeReadLyricFile(vtsPath);
       }
 
       if (type == LyricFormat.krc) {
         lyricsTs = krcExtractAndDecodeLanguage(lyrics);
       }
 
+      extractLyricOffset(lyrics);
       return LyricModel(lyrics: lyrics, lyricsTs: lyricsTs, type: type);
     }
   }
@@ -146,7 +149,7 @@ Future<LyricModel?> _getEmbeddedLyrics({required String filePath}) async {
   if (embeddedLyrics == null || embeddedLyrics.isEmpty) {
     return null;
   }
-
+  extractLyricOffset(embeddedLyrics);
   try {
     final data = jsonDecode(embeddedLyrics);
     String type = data['type'];
@@ -219,6 +222,7 @@ Future<LyricModel?> getNetLyrics({required MusicCache metadata}) async {
 
 /// 主入口，获取已解析的歌词及翻译
 Future<ParsedLyricModel?> getParsedLyric({required String filePath}) async {
+  LyricController.instance.lyricOffset.value = 0;
   if (filePath.isEmpty) return null;
   final lyricSource = SettingController.instance.lyricSource.value;
   final sources = [

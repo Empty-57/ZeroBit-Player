@@ -219,7 +219,6 @@ Future<void> initStream() async {
 }
 
 void checkSingleInstance(List<String> args) {
-  if (kDebugMode) return; //TODO 待修复
   if (!Application.instance.requestSingleInstanceLock(
     _singleInstanceID,
     args,

@@ -20,6 +20,7 @@ import 'package:zerobit_player/core/widgets/covers.dart';
 import 'package:zerobit_player/core/widgets/scroll_text.dart';
 import 'package:zerobit_player/features/library/controller/music_cache_ctrl.dart';
 import 'package:zerobit_player/features/lyrics/controller/lyric_ctrl.dart';
+import 'package:zerobit_player/features/lyrics/parsers/lyric_timeline_offset.dart';
 import 'package:zerobit_player/features/lyrics/widgets/lyrics_render.dart';
 import 'package:zerobit_player/features/player/controller/audio_ctrl.dart';
 import 'package:zerobit_player/features/player/widgets/control_bar.dart';
@@ -272,6 +273,8 @@ class _PlayPageState() extends State<PlayPage> {
   late final VoidCallback _fontSizeDecFn;
   late final VoidCallback _fontWeightAddFn;
   late final VoidCallback _fontWeightDecFn;
+  late final VoidCallback _offsetAddFn;
+  late final VoidCallback _offsetDecFn;
 
   late Color _mixColor;
   late Color _mixSubColor;
@@ -381,6 +384,16 @@ class _PlayPageState() extends State<PlayPage> {
         _settingController.putCache(isSaveFolders: false);
       }
     }.throttle(ms: 300);
+
+    _offsetAddFn = () {
+      final offset = _lyricController.lyricOffset.value + 0.1;
+      unawaited(setLyricOffset(offset, _audioController.currentPath.value));
+    }.throttle(ms: 300);
+
+    _offsetDecFn = () {
+      final offset = _lyricController.lyricOffset.value - 0.1;
+      unawaited(setLyricOffset(offset, _audioController.currentPath.value));
+    }.throttle(ms: 300);
   }
 
   @override
@@ -402,6 +415,7 @@ class _PlayPageState() extends State<PlayPage> {
       onPressed: fn,
       tooltip: toolTip,
       icon: icon,
+      size: .small,
       foregroundColor: _themeService.darkTheme.colorScheme.onSecondaryContainer,
     );
   }
@@ -439,7 +453,7 @@ class _PlayPageState() extends State<PlayPage> {
       color: darkColorScheme.surfaceContainer.withValues(alpha: 0.3),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
       child: Row(
-        spacing: AppSpacing.sm,
+        spacing: AppSpacing.xs,
         mainAxisSize: .min,
         children: [
           Expanded(
@@ -531,6 +545,14 @@ class _PlayPageState() extends State<PlayPage> {
           darkColorScheme: darkColorScheme,
           addFn: _fontWeightAddFn,
           decFn: _fontWeightDecFn,
+        ),
+      ),
+      SignalBuilder(
+        builder: (_) => _createInfoBar(
+          text: "偏移 ${_lyricController.lyricOffset.value.toStringAsFixed(1)}秒",
+          darkColorScheme: darkColorScheme,
+          addFn: _offsetAddFn,
+          decFn: _offsetDecFn,
         ),
       ),
       divider,
