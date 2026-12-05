@@ -559,14 +559,11 @@ class _PlayPageState() extends State<PlayPage> {
       SignalBuilder(
         builder: (ctx) {
           final album = _audioController.currentMetadata.value.album;
-          final albumWithLetter =
-              _musicCacheController.getLetter(str: album) + album;
           final router = GoRouter.of(ctx);
           return _createMenuBtn(
             fn: () {
               final extra = {
-                'pathList':
-                    _musicCacheController.albumItemsDict[albumWithLetter],
+                'pathList': _musicCacheController.getAlbumSongs(album),
                 'title': album,
                 'operateArea': OperateArea.albumDetails,
               };
@@ -588,16 +585,13 @@ class _PlayPageState() extends State<PlayPage> {
           final artistList = _audioController.currentMetadata.value.artist
               .split('/');
           final artistFirst = artistList.first;
-          final artistFirstWithLetter =
-              _musicCacheController.getLetter(str: artistFirst) + artistFirst;
           final router = GoRouter.of(ctx);
 
           if (artistList.length == 1) {
             return _createMenuBtn(
               fn: () {
                 final extra = {
-                  'pathList': _musicCacheController
-                      .artistItemsDict[artistFirstWithLetter],
+                  'pathList': _musicCacheController.getArtistSongs(artistFirst),
                   'title': artistFirst,
                   'operateArea': OperateArea.artistDetails,
                 };
@@ -625,12 +619,7 @@ class _PlayPageState() extends State<PlayPage> {
               return MenuItemButton(
                 onPressed: () {
                   final extra = {
-                    'pathList':
-                        _musicCacheController
-                            .artistItemsDict[_musicCacheController.getLetter(
-                              str: v,
-                            ) +
-                            v],
+                    'pathList': _musicCacheController.getArtistSongs(v),
                     'title': v,
                     'operateArea': OperateArea.artistDetails,
                   };

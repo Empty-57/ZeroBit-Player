@@ -95,11 +95,8 @@ class const MusicContextMenuOverlay({
     final menuController = controller.menuController;
 
     final album = metadata.album;
-    final albumKey = cacheController.getLetter(str: album) + album;
     final artists = metadata.artist.split('/');
     final firstArtist = artists.first;
-    final firstArtistKey =
-        cacheController.getLetter(str: firstArtist) + firstArtist;
 
     void pushDetails({
       required List<String>? pathList,
@@ -147,7 +144,7 @@ class const MusicContextMenuOverlay({
         label: album,
         tooltip: '跳转到 "$album"',
         onTap: () => pushDetails(
-          pathList: cacheController.albumItemsDict[albumKey],
+          pathList: cacheController.getAlbumSongs(album),
           title: album,
           operateArea: OperateArea.albumDetails,
         ),
@@ -160,7 +157,7 @@ class const MusicContextMenuOverlay({
           label: firstArtist,
           tooltip: '跳转到 "$firstArtist"',
           onTap: () => pushDetails(
-            pathList: cacheController.artistItemsDict[firstArtistKey],
+            pathList: cacheController.getArtistSongs(firstArtist),
             title: firstArtist,
             operateArea: OperateArea.artistDetails,
           ),
@@ -176,10 +173,7 @@ class const MusicContextMenuOverlay({
                 onTap: () {
                   menuController.close();
                   pushDetails(
-                    pathList:
-                        cacheController.artistItemsDict[cacheController
-                                .getLetter(str: artist) +
-                            artist],
+                    pathList: cacheController.getArtistSongs(artist),
                     title: artist,
                     operateArea: OperateArea.artistDetails,
                   );

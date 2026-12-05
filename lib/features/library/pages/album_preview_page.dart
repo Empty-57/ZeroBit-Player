@@ -9,11 +9,10 @@ class const AlbumPreviewPage({super.key}) extends StatelessWidget {
     final c = MusicCacheController.instance;
     return SortedListView(
       title: '专辑',
-      subTitle: '共${c.albumItemsDict.length}张专辑',
-      sortedDict: c.albumItemsDict,
+      subTitle: '共${c.albumCount}张专辑',
+      sections: c.albumSections,
+      itemsMap: c.itemsMap.value,
       toRoute: AppRoutes.albumDetails,
-      items: c.items,
-      letterList: c.albumHasLetter,
       rwScrollOffset: c.rwScrollOffset,
     );
   }

@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -9,6 +7,7 @@ import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/widgets/app_empty_state.dart';
 import 'package:zerobit_player/core/widgets/app_interaction_widget.dart';
 import 'package:zerobit_player/core/widgets/covers.dart';
+import 'package:zerobit_player/features/library/controller/music_cache_ctrl.dart';
 
 import '../storage/models/music_cache_model.dart';
 import 'app_button/app_button.dart';
@@ -34,19 +33,6 @@ const double _indexerBottomInset = 64.0;
 
 const Duration _scrollToLetterDuration = Duration(milliseconds: 250);
 
-/// 一个内容项
-class const _ContentItem({
-  required final String title,
-  required final List<String> paths,
-  final MusicCache? coverMusic,
-});
-
-/// 按首字母分组后的一段
-class const _SectionItem({
-  required final String letter,
-  required final List<_ContentItem> items,
-});
-
 /// 视图类型：专辑 or 艺术家
 enum _ViewType() {
   album,
@@ -61,10 +47,9 @@ class const SortedListView({
   super.key,
   required final String title,
   required final String subTitle,
-  required final SplayTreeMap<String, List<String>> sortedDict,
+  required final List<MusicLetterSection> sections,
   required final String toRoute,
-  required final List<MusicCache> items,
-  required final List<String> letterList,
+  required final Map<String, MusicCache> itemsMap,
   required final double? Function({
     required String route,
     bool rw,
@@ -78,7 +63,6 @@ class const SortedListView({
 
 class _SortedListViewState() extends State<SortedListView> {
   late final ScrollController _scrollController;
-  List<_SectionItem> _sections = [];
 
   /// 每个首字母在滚动视图中的绝对像素位置
   final Map<String, double> _letterOffsets = {};
@@ -98,7 +82,6 @@ class _SortedListViewState() extends State<SortedListView> {
     final initialOffset =
         widget.rwScrollOffset(route: widget.toRoute, rw: true) ?? 0.0;
     _scrollController = ScrollController(initialScrollOffset: initialOffset);
-    _processData();
   }
 
   @override
@@ -120,49 +103,19 @@ class _SortedListViewState() extends State<SortedListView> {
   @override
   void didUpdateWidget(covariant SortedListView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.sortedDict != widget.sortedDict ||
-        oldWidget.items != widget.items) {
-      _processData();
+    if (oldWidget.sections != widget.sections && _lastAvailableWidth > 0) {
+      _recalculateOffsets(
+        availableWidth: _lastAvailableWidth,
+        isAlbum: _viewType == _ViewType.album,
+      );
     }
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _sections.clear();
     _letterOffsets.clear();
     super.dispose();
-  }
-
-  void _processData() {
-    final itemMap = <String, MusicCache>{
-      for (final item in widget.items) item.path: item,
-    };
-
-    final grouped = <String, List<_ContentItem>>{};
-    for (final entry in widget.sortedDict.entries) {
-      final key = entry.key;
-      if (key.isEmpty) continue;
-
-      final letter = key[0];
-      final title = key.substring(1);
-      final paths = entry.value;
-
-      grouped
-          .putIfAbsent(letter, () => [])
-          .add(
-            _ContentItem(
-              title: title,
-              paths: paths,
-              coverMusic: paths.isNotEmpty ? itemMap[paths.first] : null,
-            ),
-          );
-    }
-
-    _sections = [
-      for (final entry in grouped.entries)
-        _SectionItem(letter: entry.key, items: entry.value),
-    ];
   }
 
   /// 纯数学推算每个首字母在滚动视图里的像素位置。
@@ -180,7 +133,7 @@ class _SortedListViewState() extends State<SortedListView> {
         .clamp(1, 1 << 20);
 
     double offset = 0.0;
-    for (final section in _sections) {
+    for (final section in widget.sections) {
       _letterOffsets[section.letter] = offset;
 
       final rows = (section.items.length / crossAxisCount).ceil();
@@ -213,12 +166,12 @@ class _SortedListViewState() extends State<SortedListView> {
     return false;
   }
 
-  void _navigateTo(_ContentItem item) {
+  void _navigateTo(MusicGrouped item) {
     context.push(
       AppRoutes.details,
       extra: {
         'pathList': item.paths,
-        'title': item.title,
+        'title': item.name,
         'operateArea': _viewType == _ViewType.album
             ? OperateArea.albumDetails
             : OperateArea.artistDetails,
@@ -262,7 +215,7 @@ class _SortedListViewState() extends State<SortedListView> {
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 _LetterIndexer(
-                  letters: widget.letterList,
+                  letters: [for (final s in widget.sections) s.letter],
                   onTap: _scrollToLetter,
                 ),
               ],
@@ -297,7 +250,7 @@ class _SortedListViewState() extends State<SortedListView> {
   }
 
   Widget _buildGrid(bool isAlbum) {
-    if (_sections.isEmpty) {
+    if (widget.sections.isEmpty) {
       return AppEmptyState(
         text: isAlbum ? '还没有专辑' : '还没有艺术家',
         icon: isAlbum
@@ -320,7 +273,7 @@ class _SortedListViewState() extends State<SortedListView> {
         scrollCacheExtent: ScrollCacheExtent.pixels(tileHeight * 2),
         controller: _scrollController,
         slivers: [
-          for (final section in _sections) ...[
+          for (final section in widget.sections) ...[
             SliverToBoxAdapter(
               child: SizedBox(
                 height: _sectionHeaderHeight,
@@ -338,14 +291,19 @@ class _SortedListViewState() extends State<SortedListView> {
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
                   final item = section.items[index];
+                  final coverMusic = item.paths.isNotEmpty
+                      ? widget.itemsMap[item.paths.first]
+                      : null;
                   return isAlbum
                       ? _AlbumTile(
                           item: item,
+                          coverMusic: coverMusic,
                           styles: _tileStyles,
                           onTap: () => _navigateTo(item),
                         )
                       : _ArtistTile(
                           item: item,
+                          coverMusic: coverMusic,
                           styles: _tileStyles,
                           onTap: () => _navigateTo(item),
                         );
@@ -381,28 +339,29 @@ class const _TileShell({
 }
 
 class const _AlbumTile({
-  required final _ContentItem item,
+  required final MusicGrouped item,
+  required final MusicCache? coverMusic,
   required final _TileStyles styles,
   required final VoidCallback onTap,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _TileShell(
-      tooltip: item.title,
+      tooltip: item.name,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Hero(
-            tag: item.title + OperateArea.albumDetails,
+            tag: item.name + OperateArea.albumDetails,
             createRectTween: (begin, end) =>
                 MaterialRectArcTween(begin: begin, end: end),
             child: AspectRatio(
               aspectRatio: 1,
-              child: item.coverMusic == null
+              child: coverMusic == null
                   ? const SizedBox.shrink()
                   : LoadLocalOrNetCover(
-                      music: item.coverMusic!,
+                      music: coverMusic!,
                       coverResolutionFlag: CoverResolutionFlag.middle,
                       size: _albumTileWidth,
                       evictOnDispose: false,
@@ -422,7 +381,7 @@ class const _AlbumTile({
                 spacing: AppSpacing.xxs,
                 children: [
                   Text(
-                    item.title,
+                    item.name,
                     style: styles.title,
                     maxLines: 1,
                     softWrap: false,
@@ -440,29 +399,30 @@ class const _AlbumTile({
 }
 
 class const _ArtistTile({
-  required final _ContentItem item,
+  required final MusicGrouped item,
+  required final MusicCache? coverMusic,
   required final _TileStyles styles,
   required final VoidCallback onTap,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _TileShell(
-      tooltip: item.title,
+      tooltip: item.name,
       onTap: onTap,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: AppSpacing.md,
         children: [
           Hero(
-            tag: item.title + OperateArea.artistDetails,
+            tag: item.name + OperateArea.artistDetails,
             createRectTween: (begin, end) =>
                 MaterialRectArcTween(begin: begin, end: end),
             child: SizedBox.square(
               dimension: _artistTileHeight,
-              child: item.coverMusic == null
+              child: coverMusic == null
                   ? const SizedBox.shrink()
                   : LoadLocalOrNetCover(
-                      music: item.coverMusic!,
+                      music: coverMusic!,
                       size: _artistTileHeight,
                       evictOnDispose: false,
                       borderRadius: AppRadius.smAll,
@@ -478,7 +438,7 @@ class const _ArtistTile({
                 spacing: AppSpacing.xxs,
                 children: [
                   Text(
-                    item.title,
+                    item.name,
                     style: styles.title,
                     maxLines: 1,
                     softWrap: false,

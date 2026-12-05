@@ -329,7 +329,7 @@ class StatisticsController._() {
     totalSize.value = await _getTotalSize();
     batch(() {
       albumArtist.value =
-          '${_musicCacheController.albumItemsDict.length} / ${_musicCacheController.artistItemsDict.length}';
+          '${_musicCacheController.albumCount} / ${_musicCacheController.artistCount}';
       totalSongCount.value = _musicCacheController.items.length.toString();
 
       totalPlayedCountRaw = playedStatisticsList.fold(
@@ -689,11 +689,9 @@ class StatisticsController._() {
               playedCount: topArtistEntry.value.count,
               playedTime: topArtistEntry.value.time,
               songCount: topArtistEntry.value.songs,
-              pathList:
-                  _musicCacheController.artistItemsDict[_musicCacheController
-                          .getLetter(str: topArtistEntry.key) +
-                      topArtistEntry.key] ??
-                  const [],
+              pathList: _musicCacheController.getArtistSongs(
+                topArtistEntry.key,
+              ),
             ),
     );
   }
@@ -798,9 +796,8 @@ class StatisticsController._() {
           if (ar.isEmpty) continue;
           final prev = artistAgg[ar];
           if (prev == null) {
-            final dictKey = _musicCacheController.getLetter(str: ar) + ar;
             artistAgg[ar] = (
-              pathList: _musicCacheController.artistItemsDict[dictKey] ?? [],
+              pathList: _musicCacheController.getArtistSongs(ar),
               count: item.statistics.playedCount,
               time: item.statistics.playedTime,
             );

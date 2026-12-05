@@ -13,19 +13,23 @@ import '../../../core/utils/details_ctrl_mixin.dart';
 import '../../../core/utils/func_extension.dart';
 import '../../../core/utils/fuzzy_search.dart';
 
+typedef MusicGrouped = ({String name, List<String> paths});
+typedef MusicLetterSection = ({String letter, List<MusicGrouped> items});
+
 class MusicCacheController._() with DetailsPageControllerBase {
   static final MusicCacheController instance = MusicCacheController._();
 
-  SplayTreeMap<String, List<String>> artistItemsDict =
-      SplayTreeMap<String, List<String>>((a, b) => a.compareTo(b));
-  final artistHasLetter = <String>[];
+  final Map<String, List<String>> _artistSongs = {};
+  final Map<String, List<String>> _albumSongs = {};
+
+  int get artistCount => _artistSongs.length;
+  int get albumCount => _albumSongs.length;
+
+  List<MusicLetterSection> artistSections = const [];
+  List<MusicLetterSection> albumSections = const [];
+
   double _artistViewScrollOffset = 0.0;
-
-  SplayTreeMap<String, List<String>> albumItemsDict =
-      SplayTreeMap<String, List<String>>((a, b) => a.compareTo(b));
-  final albumHasLetter = <String>[];
   double _albumViewScrollOffset = 0.0;
-
   double _homeViewScrollOffset = 0.0;
 
   final _musicCacheBox = HiveBox.musicCacheBox;
@@ -79,7 +83,13 @@ class MusicCacheController._() with DetailsPageControllerBase {
     _groupItems();
   }
 
-  String getLetter({required String str}) {
+  List<String> getArtistSongs(String artist) =>
+      _artistSongs[_groupName(artist)] ?? const [];
+
+  List<String> getAlbumSongs(String album) =>
+      _albumSongs[_groupName(album)] ?? const [];
+
+  String _getLetter({required String str}) {
     final trimmedStr = str.trim();
     if (trimmedStr.isEmpty) return '#';
 
@@ -102,34 +112,46 @@ class MusicCacheController._() with DetailsPageControllerBase {
       song.artist.split('/').map(_groupName);
 
   void _groupItems() {
-    artistItemsDict.clear(); // 每次都清除旧数据
-    albumItemsDict.clear();
-    artistHasLetter.clear();
-    albumHasLetter.clear();
+    _artistSongs.clear(); // 每次都清除旧数据
+    _albumSongs.clear();
+
     for (final v in items) {
       // 处理艺术家
       for (final name in _artistNames(v)) {
-        final letter = getLetter(str: name);
-        final key = letter + name;
-
-        artistItemsDict.putIfAbsent(key, () => []).add(v.path);
-        if (!artistHasLetter.contains(letter)) {
-          artistHasLetter.add(letter);
-        }
+        _artistSongs.putIfAbsent(name, () => []).add(v.path);
       }
 
       // 处理专辑
       final album = _groupName(v.album);
-      final albumLetter = getLetter(str: album);
-      final albumKey = albumLetter + album;
-
-      albumItemsDict.putIfAbsent(albumKey, () => []).add(v.path);
-      if (!albumHasLetter.contains(albumLetter)) {
-        albumHasLetter.add(albumLetter);
-      }
+      _albumSongs.putIfAbsent(album, () => []).add(v.path);
     }
-    artistHasLetter.sort();
-    albumHasLetter.sort();
+
+    artistSections = _buildSections(_artistSongs);
+    albumSections = _buildSections(_albumSongs);
+  }
+
+  List<MusicLetterSection> _buildSections(Map<String, List<String>> source) {
+    final grouped = SplayTreeMap<String, List<MusicGrouped>>(
+      (a, b) => a.compareTo(b),
+    );
+
+    for (final entry in source.entries) {
+      final letter = _getLetter(str: entry.key);
+      grouped.putIfAbsent(letter, () => []).add((
+        name: entry.key,
+        paths: List.unmodifiable(entry.value),
+      ));
+    }
+
+    return List.unmodifiable([
+      for (final entry in grouped.entries)
+        (
+          letter: entry.key,
+          items: List<({String name, List<String> paths})>.unmodifiable(
+            entry.value..sort((a, b) => a.name.compareTo(b.name)),
+          ),
+        ),
+    ]);
   }
 
   Future<void> remove({required MusicCache metadata}) async {

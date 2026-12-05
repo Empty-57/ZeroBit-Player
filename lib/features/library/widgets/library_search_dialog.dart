@@ -9,8 +9,10 @@ import 'package:zerobit_player/core/constants/operate_area.dart';
 import 'package:zerobit_player/core/theme/style_manager.dart';
 import 'package:zerobit_player/core/widgets/app_dialog.dart';
 import 'package:zerobit_player/core/widgets/app_empty_state.dart';
+import 'package:zerobit_player/core/widgets/covers.dart';
 import 'package:zerobit_player/core/widgets/get_snack_bar.dart';
 import 'package:zerobit_player/features/library/controller/music_cache_ctrl.dart';
+import 'package:zerobit_player/features/library/widgets/audio_list_view/audio_list_view_constant.dart';
 import 'package:zerobit_player/features/player/controller/audio_ctrl.dart';
 import 'package:zerobit_player/features/playlist/controller/user_playlist_ctrl.dart';
 
@@ -18,8 +20,6 @@ import '../../../core/storage/models/music_cache_model.dart';
 import '../../../core/widgets/app_button/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/app_text_segmented.dart';
-
-const double _resultRowHeight = 56.0;
 
 enum _SearchCategory() {
   songs,
@@ -67,15 +67,34 @@ class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
     final names = isArtist
         ? _cacheController.searchArtists.value
         : _cacheController.searchAlbums.value;
-    final groups = isArtist
-        ? _cacheController.artistItemsDict
-        : _cacheController.albumItemsDict;
+    final getSongs = isArtist
+        ? _cacheController.getArtistSongs
+        : _cacheController.getAlbumSongs;
+
     return ListView.builder(
       key: ValueKey(_category),
       itemCount: names.length,
-      itemExtent: AppDialogSpec.listRowHeight,
+      scrollCacheExtent: const ScrollCacheExtent.pixels(
+        AudioListViewSpec.itemHeight * 4,
+      ),
+      itemExtent: AudioListViewSpec.itemHeight,
       itemBuilder: (context, index) {
         final name = names[index];
+        final paths = getSongs(name);
+
+        Widget? coverWidget;
+        if (paths.firstOrNull case final firstPath?) {
+          if (_cacheController.itemsMap[firstPath] case final coverMusic?) {
+            coverWidget = LoadLocalOrNetCover(
+              music: coverMusic,
+              size: AppSize.coverSm,
+              borderRadius: AppRadius.smAll,
+            );
+          }
+        }
+
+        if (paths.isEmpty) return const SizedBox.shrink();
+
         return AppButton.ghost(
           icon: isArtist
               ? PhosphorIconsLight.userFocus
@@ -84,9 +103,9 @@ class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
           tooltip: name,
           width: double.infinity,
           alignment: MainAxisAlignment.start,
+          leading: coverWidget,
+          spacing: AppSpacing.md,
           onPressed: () {
-            final paths = groups[_cacheController.getLetter(str: name) + name];
-            if (paths == null || paths.isEmpty) return;
             Navigator.pop(context, <String, Object>{
               'title': name,
               'pathList': paths,
@@ -103,6 +122,8 @@ class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
   @override
   Widget build(BuildContext context) {
     return AppDialog(
+      widthFactor: 0.7,
+      heightFactor: 0.7,
       title: '搜索',
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -146,10 +167,10 @@ class _LibrarySearchDialogState() extends State<_LibrarySearchDialog> {
                 return ListView.builder(
                   key: ValueKey(_category),
                   scrollCacheExtent: const ScrollCacheExtent.pixels(
-                    _resultRowHeight * 4,
+                    AudioListViewSpec.itemHeight * 4,
                   ),
                   itemCount: results.length,
-                  itemExtent: _resultRowHeight,
+                  itemExtent: AudioListViewSpec.itemHeight,
                   addAutomaticKeepAlives: false,
                   addSemanticIndexes: false,
                   itemBuilder: (context, index) =>
@@ -189,84 +210,86 @@ class _SearchResultRowState() extends State<_SearchResultRow> {
   @override
   Widget build(BuildContext context) {
     final metadata = widget.metadata;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
-      child: AppButton.ghost(
-        onPressed: () =>
-            AudioController.instance.searchInsert(metadata: metadata),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: AppSpacing.md,
-          children: [
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.xxs,
-                children: [
-                  Text(
-                    metadata.title,
-                    style: context.createTextStyle(size: AppFontSize.md),
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
+    return AppButton.ghost(
+      onPressed: () =>
+          AudioController.instance.searchInsert(metadata: metadata),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: AppSpacing.md,
+        children: [
+          LoadLocalOrNetCover(
+            music: metadata,
+            size: AppSize.coverSm,
+            borderRadius: AppRadius.smAll,
+          ),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xxs,
+              children: [
+                Text(
+                  metadata.title,
+                  style: context.createTextStyle(size: AppFontSize.md),
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  '${metadata.artist} · ${metadata.album}',
+                  style: context.createTextStyle(
+                    size: AppFontSize.sm,
+                    opacity: AppAlpha.textTertiary,
                   ),
-                  Text(
-                    '${metadata.artist} · ${metadata.album}',
-                    style: context.createTextStyle(
-                      size: AppFontSize.sm,
-                      opacity: AppAlpha.textTertiary,
-                    ),
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
-            AppButton.icon(
-              icon: PhosphorIconsLight.arrowBendDownRight,
-              tooltip: '添加到下一首',
-              onPressed: () =>
-                  AudioController.instance.insertNext(metadata: metadata),
-            ),
-            MenuAnchor(
-              controller: _menuController,
-              consumeOutsideTap: true,
-              style: MenuStyle(
-                maximumSize: WidgetStatePropertyAll(
-                  Size.fromHeight(
-                    MediaQuery.sizeOf(context).height *
-                        AppDialogSpec.heightFactor,
-                  ),
+          ),
+          AppButton.icon(
+            icon: PhosphorIconsLight.arrowBendDownRight,
+            tooltip: '添加到下一首',
+            onPressed: () =>
+                AudioController.instance.insertNext(metadata: metadata),
+          ),
+          MenuAnchor(
+            controller: _menuController,
+            consumeOutsideTap: true,
+            style: MenuStyle(
+              maximumSize: WidgetStatePropertyAll(
+                Size.fromHeight(
+                  MediaQuery.sizeOf(context).height *
+                      AppDialogSpec.heightFactor,
                 ),
               ),
-              menuChildren: [
-                for (final key in _playListController.allUserKey)
-                  MenuItemButton(
-                    onPressed: () => _playListController.addToAudioList(
-                      metadata: metadata,
-                      userKey: key,
-                    ),
-                    style: const ButtonStyle(
-                      splashFactory: NoSplash.splashFactory,
-                      alignment: Alignment.centerLeft,
-                    ),
-                    child: Text(
-                      UserPlayListController.displayNameOf(key),
-                      style: context.createTextStyle(size: AppFontSize.md),
-                    ),
-                  ),
-              ],
-              child: AppButton.icon(
-                icon: PhosphorIconsLight.plus,
-                tooltip: '添加到歌单',
-                onPressed: _openPlaylistMenu,
-              ),
             ),
-          ],
-        ),
+            menuChildren: [
+              for (final key in _playListController.allUserKey)
+                MenuItemButton(
+                  onPressed: () => _playListController.addToAudioList(
+                    metadata: metadata,
+                    userKey: key,
+                  ),
+                  style: const ButtonStyle(
+                    splashFactory: NoSplash.splashFactory,
+                    alignment: Alignment.centerLeft,
+                  ),
+                  child: Text(
+                    UserPlayListController.displayNameOf(key),
+                    style: context.createTextStyle(size: AppFontSize.md),
+                  ),
+                ),
+            ],
+            child: AppButton.icon(
+              icon: PhosphorIconsLight.plus,
+              tooltip: '添加到歌单',
+              onPressed: _openPlaylistMenu,
+            ),
+          ),
+        ],
       ),
     );
   }

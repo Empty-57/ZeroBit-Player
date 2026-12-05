@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 abstract class const CoverLRUCache._() {
   static final Map<String, Uint8List> _cache = {};
-  static const int _maxSize = 100;
+  static const int _maxSize = 200;
 
   static Uint8List? get(String path) {
     final data = _cache[path];
