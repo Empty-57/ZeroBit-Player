@@ -43,4 +43,4 @@
 
 如果你喜欢这个项目，可以通过以下方式赞助
 - [爱发电](https://ifdian.net/a/emp57)
-- [赞赏码](https://github.com/Empty-57/ZeroBit-Player/tree/master/screenshot/zansang.jpg)
+- [赞赏码](https://github.com/Empty-57/ZeroBit-Player/blob/master/screenshot/funding_code.png)

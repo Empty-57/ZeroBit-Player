@@ -2,8 +2,8 @@ import { defineConfig } from 'vitepress'
 
 // https://empty-57.github.io/ZeroBit-Player/
 export default defineConfig({
-  title: "Zerobit Player",
-  description: "Zerobit Player Document",
+  title: 'ZeroBit Player',
+  description: 'ZeroBit Player 官方文档。下载 Windows 本地音乐播放器，了解本地曲库、逐字歌词、桌面歌词和音频输出设置。',
   base: '/ZeroBit-Player/',
   head: [['link', { rel: 'icon', href: '/ZeroBit-Player/app_icon.ico' }]],
   lastUpdated: true,
@@ -68,7 +68,7 @@ export default defineConfig({
           { text: '歌词', link: '/lyrics' },
           { text: '桌面歌词', link: '/desktop-lyric' },
           { text: '交互与手势', link: '/interactions' },
-          { text: '外观与设置', link: '/settings' },
+          { text: '设置', link: '/settings' },
         ]
       },
         {
@@ -119,7 +119,7 @@ export default defineConfig({
           { text: '歌词', link: '/guide/lyrics' },
           { text: '桌面歌词', link: '/guide/desktop-lyric' },
           { text: '交互与手势', link: '/guide/interactions' },
-          { text: '外观与设置', link: '/guide/settings' }
+          { text: '设置', link: '/guide/settings' }
         ]
       },
       {

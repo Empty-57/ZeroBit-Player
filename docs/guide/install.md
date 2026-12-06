@@ -2,58 +2,38 @@
 
 ## 系统要求
 
-| 项目   | 要求                                 |
-|--------|--------------------------------------|
-| 系统   | **Windows 10 / 11**（官方支持范围）  |
-| 内存   | 建议 4GB 及以上                      |
-| 磁盘   | 约 100MB 可用空间                    |
-| 运行库 | 建议安装最新 Visual C++ 可再发行组件 |
+| 项目 | 要求 |
+| --- | --- |
+| 系统 | Windows 10 / 11（x64） |
+| 内存 | 建议 4 GB 或以上 |
+| 磁盘 | 程序约需 100 MB 可用空间 |
+| 运行库 | 建议安装最新的 Microsoft Visual C++ x64 可再发行组件 |
 
-Windows 7 / 8 等更旧系统**不在支持范围**。本软件基于 Flutter 桌面端，官方工具链本身就不覆盖 Win7/8，一般无法安装或无法稳定运行；请使用 Windows 10 或 11。
+## 首次安装
 
-## 选择发行形态
-有安装版和便携版两种选择。
+从 [下载页](/download) 选择发行包：
 
-- 安装版：下载后按照指引安装完成后即可使用
-- 便携版：下载后解压到任意位置，双击 `zerobit_player.exe` 即可使用
+- **安装版**。运行 `zerobit_player_setup.exe`，跟随向导完成安装。
+- **便携版**。完整解压 `zerobit_player.zip`，再运行解压目录里的 `zerobit_player.exe`。请保留同目录的 DLL 和子文件夹。
 
-所有用户数据和音频数据均保存在 `C:\Users\<用户名>\Documents\zerobit_config` 。
+如果 Windows SmartScreen 在首次运行时弹出提示，先确认文件来自官方发布页，再选择「更多信息 → 仍要运行」。
 
-两者功能一致。从 [下载页](/download) 获取对应文件：安装版 `zerobit_player_setup.exe`，便携版 `zerobit_player.zip`。不要下载 Source code 源码归档。
+## 更新
 
-优先用 **[GitHub Releases](https://github.com/Empty-57/ZeroBit-Player/releases)**。访问慢可到 [Gitee](https://gitee.com/empty-57/ZeroBit-Player/releases) 镜像，但那边自动同步往往很慢，**版本可能暂时对不齐**，以 GitHub / 本站更新日志为准更稳妥。
+先完全退出 ZeroBit Player。如果开启了后台运行，可从系统托盘退出。
 
-## 安装步骤
-见 [下载页](/download)
+- **安装版**。运行新版安装程序，选择原安装目录。
+- **便携版**。将新版完整解压到新目录，运行新版的 `zerobit_player.exe`。
 
-## 更新版本
-### 安装版
-1. 完全退出旧版本
-2. 运行新版安装程序覆盖安装
-3. `C:\Users\<用户名>\Documents\zerobit_config` 内的用户数据不会受影响，新版本会自动读取，除非手动删除
-
-### 便携版
-1. 完全退出旧版本并删除整个程序目录
-2. 将新版本解压到一个新目录
-3.  `C:\Users\<用户名>\Documents\zerobit_config` 内的用户数据不会受影响，新版本会自动读取，除非手动删除
+两种发行版都从 Windows「文档」下的 `zerobit_config` 读取应用数据。迁移电脑时，请同时备份应用数据和存放音乐的原目录。曲库索引保存文件路径，目录位置变更后可重新添加。
 
 ## 卸载
-### 安装版
-1. 完全退出 Pure Music
-2. 运行软件目录下的 `unins000.exe`
-3. 手动删除 `C:\Users\<用户名>\Documents\zerobit_config` ，也可以选择保留至下次安装时读取
 
-### 便携版
-退出后删除整个程序目录即可，手动删除 `C:\Users\<用户名>\Documents\zerobit_config` ，也可以选择保留至下次安装时读取。
+- **安装版**。退出程序，通过 Windows「已安装的应用」卸载，或运行安装目录下的 `unins000.exe`。
+- **便携版**。退出程序后删除解压出来的程序目录。
 
-## SmartScreen 与杀软
-
-::: info 首次运行提示
-Windows 可能弹出 SmartScreen。点击「更多信息」→「仍要运行」即可。
-:::
-
-部分杀软会误报。可将程序目录（安装版为安装目录）加入白名单。
+如需一并清除设置、曲库索引、歌单和播放统计，可在备份后删除「文档」下的 `zerobit_config` 文件夹。日志在「文档」下的 `zerobit_logs` 文件夹。
 
 ## 从源码构建
 
-源码不是发布版程序。开发环境、首次运行和打包方式见 [构建指南](/dev/build)。
+开发环境、原生依赖和打包流程见 [构建指南](/dev/build)。

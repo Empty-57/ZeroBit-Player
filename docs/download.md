@@ -1,46 +1,36 @@
-# 下载
-提供两种 Windows 发行形态：安装版与便携版。
-
+---
+description: 下载 ZeroBit Player 的 Windows 安装版或便携版，查看系统要求和发行渠道。
 ---
 
-::: info 下载地址
+# 下载 ZeroBit Player
 
-| 渠道                                                                       | 说明                       |
-|----------------------------------------------------------------------------|----------------------------|
-| **[GitHub Releases](https://github.com/Empty-57/ZeroBit-Player/releases)** | 推荐；版本与安装包最全     |
-| **[Gitee](https://gitee.com/empty-57/ZeroBit-Player/releases)**            | 访问慢时用；版本更新较滞后 |
+适用于 **Windows 10 / 11（x64）**。在发布页的 **Assets** 中选择安装版或便携版。
 
-进入最新版本后，选择：
+<a class="download-action" href="https://github.com/Empty-57/ZeroBit-Player/releases/latest">前往 GitHub 下载最新版</a>
 
-- 安装版：`zerobit_player_setup.exe`
-- 便携版：`zerobit_player.zip`
+<div class="download-options">
+  <section class="download-option" aria-labelledby="安装版">
+    <h2 id="安装版">安装版</h2>
+    <p><code>zerobit_player_setup.exe</code></p>
+    <p>运行安装程序，按向导选择安装目录和桌面快捷方式。</p>
+  </section>
+  <section class="download-option" aria-labelledby="便携版">
+    <h2 id="便携版">便携版</h2>
+    <p><code>zerobit_player.zip</code></p>
+    <p>完整解压压缩包，再从解压目录运行 <code>zerobit_player.exe</code>。</p>
+  </section>
+</div>
 
-`Source code` 是源码归档，不是可直接运行的程序。
+也可从 [Gitee Releases](https://gitee.com/empty-57/ZeroBit-Player/releases) 下载。镜像发布可能晚于 GitHub，下载前可对照版本号。
+
+::: tip 选择正确的文件
+发布页的 `Source code (zip)` 和 `Source code (tar.gz)` 是供开发者构建的源码。直接使用请选择上面列出的 `.exe` 或 `.zip`。
 :::
 
-## 系统要求
+## 安装之后
 
-- **Windows 10 / 11**（官方支持；Windows 7 / 8 不可用）
-- 建议 4GB 及以上内存
-- 约 100MB 可用磁盘空间
+安装版和便携版都使用 Windows「文档」下的 `zerobit_config` 保存设置、曲库索引和听歌统计。音乐文件保存在你添加的文件夹中。
 
-## 安装版
-
-1. 下载 `zerobit_player_setup.exe` 并运行
-2. 按向导完成安装
-3. 可选创建桌面快捷方式
-4. 启动
-
-## 便携版
-
-1. 下载发布包并完整解压到任意位置
-2. 运行 `zerobit_player.exe`
-
-## 数据位置
-所有用户数据和音频数据均保存在 `C:\Users\<用户名>\Documents\zerobit_config` 
-
-::: info SmartScreen
-首次运行时 Windows 可能弹出 SmartScreen 提示，点击「更多信息」→「仍要运行」即可。
-:::
-
-更多见 [安装指南](/guide/install)、[更新日志](/guide/changelog)、[常见问题](/guide/faq)。
+- 系统要求、更新与卸载见 [安装指南](/guide/install)
+- 导入本地音乐见 [快速上手](/guide/quickstart)
+- 查看本次发行内容见 [更新日志](/guide/changelog)
