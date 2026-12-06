@@ -23,8 +23,6 @@
     <a href="https://empty-57.github.io/ZeroBit-Player/"><b>[ 官方文档 ]</b></a> •
     <a href="https://qm.qq.com/q/vfKdauUU12"><b>[ QQ 交流群 ]</b></a>
   </p>
-
-  <sub>Logo 来源：阿里巴巴矢量图标库</sub>
 </div>
 
 ---
