@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎为 ZeroBit Player 反馈问题、提出建议或提交改进。本项目主要面向 Windows 10 / 11（x64），使用 Flutter + Rust；开发环境和原生依赖配置见 [README 的开发与构建指南](../README.md#开发与构建指南)。
+欢迎为 ZeroBit Player 反馈问题、提出建议或提交改进。参与社区交流与贡献请遵守 [贡献者行为公约](CODE_OF_CONDUCT.md)。本项目主要面向 Windows 10 / 11（x64），使用 Flutter + Rust；开发环境和原生依赖配置见 [README 的开发与构建指南](../README.md#开发与构建指南)。
 
 ## Issue 提交规范
 
