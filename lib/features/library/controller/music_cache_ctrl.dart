@@ -4,16 +4,31 @@ import 'dart:collection';
 import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/core/constants/app_routes.dart';
 import 'package:zerobit_player/core/constants/operate_area.dart';
+import 'package:zerobit_player/core/constants/set_constants.dart';
 import 'package:zerobit_player/core/storage/hive_box.dart';
 import 'package:zerobit_player/core/storage/models/music_cache_model.dart';
 import 'package:zerobit_player/core/utils/details_ctrl_mixin.dart';
 import 'package:zerobit_player/core/utils/func_extension.dart';
 import 'package:zerobit_player/core/utils/fuzzy_search.dart';
 import 'package:zerobit_player/core/utils/get_sort_type.dart';
+import 'package:zerobit_player/features/setting/controller/setting_ctrl.dart';
 import 'package:zerobit_player/src/rust/api/music_tag_tool.dart';
 
-typedef MusicGrouped = ({String name, List<String> paths});
+typedef MusicGrouped = ({
+  String name,
+  List<String> paths,
+  double totalDuration,
+});
 typedef MusicLetterSection = ({String letter, List<MusicGrouped> items});
+
+/// 预聚合的专辑 / 艺术家排序条目，切换排序或分组时仅需内存重排，无需重复扫描或转拼音。
+typedef _GroupEntry = ({
+  MusicGrouped group,
+  String nameKey,
+  String nameRaw,
+  double totalDuration,
+  String letter,
+});
 
 class MusicCacheController._() with DetailsPageControllerBase {
   static final MusicCacheController instance = MusicCacheController._();
@@ -21,11 +36,36 @@ class MusicCacheController._() with DetailsPageControllerBase {
   final Map<String, List<String>> _artistSongs = {};
   final Map<String, List<String>> _albumSongs = {};
 
+  List<_GroupEntry> _artistEntries = const [];
+  List<_GroupEntry> _albumEntries = const [];
+
+  /// 分组聚合结果版本号，歌曲增删改后自增以驱动 [artistSections] / [albumSections] 重算。
+  final groupsVersion = signal(0);
+
   int get artistCount => _artistSongs.length;
   int get albumCount => _albumSongs.length;
 
-  List<MusicLetterSection> artistSections = const [];
-  List<MusicLetterSection> albumSections = const [];
+  late final artistSections = computed<List<MusicLetterSection>>(() {
+    groupsVersion.value;
+    final setting = SettingController.instance;
+    return _buildGroupSections(
+      entries: _artistEntries,
+      sortType: setting.artistSortType.value,
+      reverse: setting.artistSortReverse.value,
+      groupByLetter: setting.artistGroupByLetter.value,
+    );
+  });
+
+  late final albumSections = computed<List<MusicLetterSection>>(() {
+    groupsVersion.value;
+    final setting = SettingController.instance;
+    return _buildGroupSections(
+      entries: _albumEntries,
+      sortType: setting.albumSortType.value,
+      reverse: setting.albumSortReverse.value,
+      groupByLetter: setting.albumGroupByLetter.value,
+    );
+  });
 
   double _artistViewScrollOffset = 0.0;
   double _albumViewScrollOffset = 0.0;
@@ -70,6 +110,9 @@ class MusicCacheController._() with DetailsPageControllerBase {
     searchAlbums.dispose();
     searchResult.dispose();
     songUpdatedSignal.dispose();
+    groupsVersion.dispose();
+    artistSections.dispose();
+    albumSections.dispose();
     items.dispose();
   }
 
@@ -104,58 +147,126 @@ class MusicCacheController._() with DetailsPageControllerBase {
   static Iterable<String> _artistNames(MusicCache song) =>
       song.artist.split('/').map(_groupName);
 
+  static List<_GroupEntry> _buildGroupEntries(
+    Map<String, List<String>> songsMap,
+    Map<String, double> durationsMap,
+  ) {
+    final entries = <_GroupEntry>[];
+    for (final entry in songsMap.entries) {
+      final nameRaw = entry.key.trim();
+      final nameKey = toPinyinSortKey(nameRaw);
+      final totalDuration = durationsMap[entry.key] ?? 0.0;
+      entries.add((
+        group: (
+          name: entry.key,
+          paths: List<String>.unmodifiable(entry.value),
+          totalDuration: totalDuration,
+        ),
+        nameKey: nameKey,
+        nameRaw: nameRaw,
+        totalDuration: totalDuration,
+        letter: _sectionLetterFromPinyinKey(nameKey),
+      ));
+    }
+    return entries;
+  }
+
   void _groupItems() {
     _artistSongs.clear(); // 每次都清除旧数据
     _albumSongs.clear();
+
+    final artistDurations = <String, double>{};
+    final albumDurations = <String, double>{};
 
     for (final v in items) {
       // 处理艺术家
       for (final name in _artistNames(v)) {
         _artistSongs.putIfAbsent(name, () => []).add(v.path);
+        artistDurations[name] = (artistDurations[name] ?? 0.0) + v.duration;
       }
 
       // 处理专辑
       final album = _groupName(v.album);
       _albumSongs.putIfAbsent(album, () => []).add(v.path);
+      albumDurations[album] = (albumDurations[album] ?? 0.0) + v.duration;
     }
 
-    artistSections = _buildSections(_artistSongs);
-    albumSections = _buildSections(_albumSongs);
+    _artistEntries = _buildGroupEntries(_artistSongs, artistDurations);
+    _albumEntries = _buildGroupEntries(_albumSongs, albumDurations);
+
+    groupsVersion.value++;
   }
 
-  List<MusicLetterSection> _buildSections(Map<String, List<String>> source) {
-    final grouped =
-        SplayTreeMap<
-          String,
-          List<({MusicGrouped group, String pinyinKey, String raw})>
-        >((a, b) => a.compareTo(b));
+  static int _compareGroupEntries(
+    _GroupEntry a,
+    _GroupEntry b, {
+    required int sortType,
+    required bool reverse,
+  }) {
+    int cmp = switch (sortType) {
+      GroupSortType.songCount => a.group.paths.length.compareTo(
+        b.group.paths.length,
+      ),
+      GroupSortType.duration => a.totalDuration.compareTo(b.totalDuration),
+      _ => 0,
+    };
 
-    for (final entry in source.entries) {
-      final raw = entry.key.trim();
-      final pinyinKey = toPinyinSortKey(raw);
-      final letter = _sectionLetterFromPinyinKey(pinyinKey);
-      grouped.putIfAbsent(letter, () => []).add((
-        group: (name: entry.key, paths: List.unmodifiable(entry.value)),
-        pinyinKey: pinyinKey,
-        raw: raw,
-      ));
+    if (cmp == 0) {
+      cmp = a.nameKey.compareTo(b.nameKey);
+    }
+    if (cmp == 0) {
+      cmp = a.nameRaw.compareTo(b.nameRaw);
+    }
+    return reverse ? -cmp : cmp;
+  }
+
+  List<MusicLetterSection> _buildGroupSections({
+    required List<_GroupEntry> entries,
+    required int sortType,
+    required bool reverse,
+    required bool groupByLetter,
+  }) {
+    if (entries.isEmpty) return const [];
+
+    // 仅在按名称排序且开启分组时使用首字母分组，其余场景平铺展示
+    if (groupByLetter && sortType == GroupSortType.name) {
+      final grouped = SplayTreeMap<String, List<_GroupEntry>>(
+        (a, b) => reverse ? b.compareTo(a) : a.compareTo(b),
+      );
+      for (final entry in entries) {
+        grouped.putIfAbsent(entry.letter, () => []).add(entry);
+      }
+
+      final sections = <MusicLetterSection>[];
+      for (final entry in grouped.entries) {
+        final bucket = entry.value;
+        bucket.sort(
+          (a, b) =>
+              _compareGroupEntries(a, b, sortType: sortType, reverse: reverse),
+        );
+        sections.add((
+          letter: entry.key,
+          items: List<MusicGrouped>.unmodifiable([
+            for (final e in bucket) e.group,
+          ]),
+        ));
+      }
+      return List.unmodifiable(sections);
     }
 
-    final sections = <MusicLetterSection>[];
-    for (final entry in grouped.entries) {
-      final bucket = entry.value;
-      bucket.sort((a, b) {
-        final cmp = a.pinyinKey.compareTo(b.pinyinKey);
-        return cmp != 0 ? cmp : a.raw.compareTo(b.raw);
-      });
-      sections.add((
-        letter: entry.key,
+    final sorted = [...entries];
+    sorted.sort(
+      (a, b) =>
+          _compareGroupEntries(a, b, sortType: sortType, reverse: reverse),
+    );
+    return List.unmodifiable([
+      (
+        letter: '',
         items: List<MusicGrouped>.unmodifiable([
-          for (final e in bucket) e.group,
+          for (final e in sorted) e.group,
         ]),
-      ));
-    }
-    return List.unmodifiable(sections);
+      ),
+    ]);
   }
 
   Future<void> remove({required MusicCache metadata}) async {

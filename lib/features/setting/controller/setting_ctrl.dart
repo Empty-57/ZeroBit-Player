@@ -151,6 +151,20 @@ class SettingController._() {
   final viewModeMap = mapSignal(<dynamic, dynamic>{});
   final isReverse = signal(false); // 以后将分别应用到每个列表视图
 
+  // 专辑 / 艺术家预览页排序与分组偏好
+  final albumSortType = signal(GroupSortType.name);
+  final albumSortReverse = signal(false);
+  final albumGroupByLetter = signal(true);
+  final artistSortType = signal(GroupSortType.name);
+  final artistSortReverse = signal(false);
+  final artistGroupByLetter = signal(true);
+
+  static const Map<int, String> groupSortTypeMap = {
+    GroupSortType.name: '名称',
+    GroupSortType.songCount: '歌曲数量',
+    GroupSortType.duration: '总时长',
+  };
+
   static const _defaultSortMap = {
     OperateArea.allMusic: SortType.title,
     OperateArea.playListDetails: SortType.title,
@@ -432,6 +446,20 @@ class SettingController._() {
           prefs?.getDouble(SharedPreferencesKey.silenceThresholdDb) ?? -50.0;
       useTilt3DCover.value =
           prefs?.getBool(SharedPreferencesKey.useTilt3DCover) ?? true;
+      albumSortType.value =
+          prefs?.getInt(SharedPreferencesKey.albumSortType) ??
+          GroupSortType.name;
+      albumSortReverse.value =
+          prefs?.getBool(SharedPreferencesKey.albumSortReverse) ?? false;
+      albumGroupByLetter.value =
+          prefs?.getBool(SharedPreferencesKey.albumGroupByLetter) ?? true;
+      artistSortType.value =
+          prefs?.getInt(SharedPreferencesKey.artistSortType) ??
+          GroupSortType.name;
+      artistSortReverse.value =
+          prefs?.getBool(SharedPreferencesKey.artistSortReverse) ?? false;
+      artistGroupByLetter.value =
+          prefs?.getBool(SharedPreferencesKey.artistGroupByLetter) ?? true;
     });
   }
 
@@ -632,6 +660,42 @@ class SettingController._() {
     SharedPreferencesKey.useTilt3DCover,
     useTilt3DCover,
     overrideValue: val,
+  );
+
+  void setAlbumSortType({required int value}) => _setIntPref(
+    SharedPreferencesKey.albumSortType,
+    albumSortType,
+    value,
+  );
+
+  void setAlbumSortReverse({required bool value}) => _setBoolPref(
+    SharedPreferencesKey.albumSortReverse,
+    albumSortReverse,
+    overrideValue: value,
+  );
+
+  void setAlbumGroupByLetter({required bool value}) => _setBoolPref(
+    SharedPreferencesKey.albumGroupByLetter,
+    albumGroupByLetter,
+    overrideValue: value,
+  );
+
+  void setArtistSortType({required int value}) => _setIntPref(
+    SharedPreferencesKey.artistSortType,
+    artistSortType,
+    value,
+  );
+
+  void setArtistSortReverse({required bool value}) => _setBoolPref(
+    SharedPreferencesKey.artistSortReverse,
+    artistSortReverse,
+    overrideValue: value,
+  );
+
+  void setArtistGroupByLetter({required bool value}) => _setBoolPref(
+    SharedPreferencesKey.artistGroupByLetter,
+    artistGroupByLetter,
+    overrideValue: value,
   );
 
   void setUseVolumeFade({required bool value}) {

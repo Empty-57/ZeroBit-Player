@@ -31,6 +31,12 @@ abstract class SharedPreferencesKey() {
   static const useSkipSilence = 'useSkipSilence';
   static const silenceThresholdDb = 'silenceThresholdDb';
   static const useTilt3DCover = 'useTilt3DCover';
+  static const albumSortType = 'albumSortType';
+  static const albumSortReverse = 'albumSortReverse';
+  static const albumGroupByLetter = 'albumGroupByLetter';
+  static const artistSortType = 'artistSortType';
+  static const artistSortReverse = 'artistSortReverse';
+  static const artistGroupByLetter = 'artistGroupByLetter';
 }
 
 abstract class DesktopSharedPreferencesKey() {

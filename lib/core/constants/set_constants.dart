@@ -8,6 +8,13 @@ abstract class SortType() {
   static const int trackNumber = 6;
 }
 
+/// 专辑与艺术家预览页的排序方式
+abstract class GroupSortType() {
+  static const int name = 0;
+  static const int songCount = 1;
+  static const int duration = 2;
+}
+
 abstract class SpectrogramStyleType() {
   static const int none = 0;
   static const int rect = 1;
