@@ -107,7 +107,15 @@ flutter build windows --release
 
 ```powershell
 flutter analyze
-flutter test
 ```
 
-并进行性能和稳定性测试
+并进行对应的功能、性能与稳定性测试（若仓库后续添加了 `test/` 目录，也请一并执行 `flutter test`）。
+
+## 文档站点预览与构建
+
+文档基于 VitePress，在仓库根目录执行：
+
+```powershell
+pnpm docs:dev    # 本地预览
+pnpm docs:build  # 构建静态站点
+```
