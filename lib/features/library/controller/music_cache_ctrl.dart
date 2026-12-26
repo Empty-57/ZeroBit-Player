@@ -1,17 +1,16 @@
 import 'dart:async';
 import 'dart:collection';
 
-import 'package:pinyin/pinyin.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:zerobit_player/core/constants/app_routes.dart';
 import 'package:zerobit_player/core/constants/operate_area.dart';
+import 'package:zerobit_player/core/storage/hive_box.dart';
+import 'package:zerobit_player/core/storage/models/music_cache_model.dart';
+import 'package:zerobit_player/core/utils/details_ctrl_mixin.dart';
+import 'package:zerobit_player/core/utils/func_extension.dart';
+import 'package:zerobit_player/core/utils/fuzzy_search.dart';
+import 'package:zerobit_player/core/utils/get_sort_type.dart';
 import 'package:zerobit_player/src/rust/api/music_tag_tool.dart';
-
-import '../../../core/storage/hive_box.dart';
-import '../../../core/storage/models/music_cache_model.dart';
-import '../../../core/utils/details_ctrl_mixin.dart';
-import '../../../core/utils/func_extension.dart';
-import '../../../core/utils/fuzzy_search.dart';
 
 typedef MusicGrouped = ({String name, List<String> paths});
 typedef MusicLetterSection = ({String letter, List<MusicGrouped> items});
@@ -53,8 +52,6 @@ class MusicCacheController._() with DetailsPageControllerBase {
         .toList(),
   );
 
-  static final _alphaRegex = RegExp(r'[A-Z]');
-
   // 用于通知  DetailsPageBaseController 进行数据更改
   final songUpdatedSignal = signal<MusicCache?>(null);
 
@@ -89,18 +86,14 @@ class MusicCacheController._() with DetailsPageControllerBase {
   List<String> getAlbumSongs(String album) =>
       _albumSongs[_groupName(album)] ?? const [];
 
-  String _getLetter({required String str}) {
-    final trimmedStr = str.trim();
-    if (trimmedStr.isEmpty) return '#';
-
-    final firstChar = trimmedStr[0];
-    final pinyin = PinyinHelper.getFirstWordPinyin(firstChar);
-
-    if (pinyin.isEmpty) {
-      final upperChar = firstChar.toUpperCase();
-      return _alphaRegex.hasMatch(upperChar) ? upperChar : '#';
+  static String _sectionLetterFromPinyinKey(String pinyinKey) {
+    if (pinyinKey.isEmpty) return '#';
+    final code = pinyinKey.codeUnitAt(0);
+    // toPinyinSortKey 已统一转为小写，这里直接映射 'a'..'z' 到 'A'..'Z'。
+    if (code >= 0x61 && code <= 0x7A) {
+      return String.fromCharCode(code - 0x20);
     }
-    return pinyin[0].toUpperCase();
+    return '#';
   }
 
   static String _groupName(String raw) {
@@ -131,27 +124,38 @@ class MusicCacheController._() with DetailsPageControllerBase {
   }
 
   List<MusicLetterSection> _buildSections(Map<String, List<String>> source) {
-    final grouped = SplayTreeMap<String, List<MusicGrouped>>(
-      (a, b) => a.compareTo(b),
-    );
+    final grouped =
+        SplayTreeMap<
+          String,
+          List<({MusicGrouped group, String pinyinKey, String raw})>
+        >((a, b) => a.compareTo(b));
 
     for (final entry in source.entries) {
-      final letter = _getLetter(str: entry.key);
+      final raw = entry.key.trim();
+      final pinyinKey = toPinyinSortKey(raw);
+      final letter = _sectionLetterFromPinyinKey(pinyinKey);
       grouped.putIfAbsent(letter, () => []).add((
-        name: entry.key,
-        paths: List.unmodifiable(entry.value),
+        group: (name: entry.key, paths: List.unmodifiable(entry.value)),
+        pinyinKey: pinyinKey,
+        raw: raw,
       ));
     }
 
-    return List.unmodifiable([
-      for (final entry in grouped.entries)
-        (
-          letter: entry.key,
-          items: List<({String name, List<String> paths})>.unmodifiable(
-            entry.value..sort((a, b) => a.name.compareTo(b.name)),
-          ),
-        ),
-    ]);
+    final sections = <MusicLetterSection>[];
+    for (final entry in grouped.entries) {
+      final bucket = entry.value;
+      bucket.sort((a, b) {
+        final cmp = a.pinyinKey.compareTo(b.pinyinKey);
+        return cmp != 0 ? cmp : a.raw.compareTo(b.raw);
+      });
+      sections.add((
+        letter: entry.key,
+        items: List<MusicGrouped>.unmodifiable([
+          for (final e in bucket) e.group,
+        ]),
+      ));
+    }
+    return List.unmodifiable(sections);
   }
 
   Future<void> remove({required MusicCache metadata}) async {

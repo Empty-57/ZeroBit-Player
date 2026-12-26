@@ -38,10 +38,7 @@ Future<List<MusicCache>> _sortFilesByTime(
 
   // 少于 400 条直接排序，超过才走 Isolate
   if (pairs.length < _audioLimit) {
-    pairs.sort(
-      (a, b) => descending ? b.$2.compareTo(a.$2) : a.$2.compareTo(b.$2),
-    );
-    return [for (final p in pairs) p.$1];
+    return sortMusicPairsByTime(pairs: pairs, descending: descending);
   } else {
     return compute(_sortPairs, (pairs, descending));
   }
@@ -50,22 +47,12 @@ Future<List<MusicCache>> _sortFilesByTime(
 // Isolate的callback
 List<MusicCache> _sortPairs((List<(MusicCache, DateTime)>, bool) args) {
   final (pairs, descending) = args;
-  pairs.sort(
-    (a, b) => descending ? b.$2.compareTo(a.$2) : a.$2.compareTo(b.$2),
-  );
-  return [for (final p in pairs) p.$1];
+  return sortMusicPairsByTime(pairs: pairs, descending: descending);
 }
 
 List<MusicCache> _sortPairs2((List<MusicCache>, int, bool) args) {
   final (list, type, descending) = args;
-  final decorated = [
-    for (final item in list) (item, getSortType(type: type, data: item)),
-  ];
-  decorated.sort(
-    (a, b) => descending ? b.$2.compareTo(a.$2) : a.$2.compareTo(b.$2),
-  );
-
-  return [for (final d in decorated) d.$1];
+  return sortMusicCaches(list: list, type: type, descending: descending);
 }
 
 mixin DetailsPageControllerBase {
@@ -101,11 +88,12 @@ mixin DetailsPageControllerBase {
 
   Future<void> itemReSort({required String operateArea}) async {
     final int type = _settingController.sortMap[operateArea] ?? SortType.title;
+    final bool descending = _settingController.isReverse.value;
 
     if (type == SortType.editTime || type == SortType.createTime) {
       items.value = await _sortFilesByTime(
         items,
-        descending: _settingController.isReverse.value,
+        descending: descending,
         getTime: (File file) async {
           try {
             if (type == SortType.editTime) {
@@ -121,28 +109,14 @@ mixin DetailsPageControllerBase {
       return;
     }
 
-    if (type == SortType.trackNumber) {
-      // 按照音轨排序数据量一般很小，不做处理
-      items.sort(
-        (a, b) => _settingController.isReverse.value
-            ? b.trackNumber.compareTo(a.trackNumber)
-            : a.trackNumber.compareTo(b.trackNumber),
-      );
-      return;
-    }
-
     if (items.length < _audioLimit) {
       // 少于 400 条直接排序，超过才走 Isolate
-      items.value = _sortPairs2((
-        [...items],
-        type,
-        _settingController.isReverse.value,
-      ));
+      items.value = _sortPairs2(([...items], type, descending));
     } else {
       items.value = await compute(_sortPairs2, (
         items.toList(),
         type,
-        _settingController.isReverse.value,
+        descending,
       ));
     }
   }
