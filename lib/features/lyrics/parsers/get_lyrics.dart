@@ -136,7 +136,7 @@ Future<LyricModel?> _getLocalLyrics({required String filePath}) async {
         lyricsTs = krcExtractAndDecodeLanguage(lyrics);
       }
 
-      extractLyricOffset(lyrics);
+      syncLyricOffset(lyrics);
       return LyricModel(lyrics: lyrics, lyricsTs: lyricsTs, type: type);
     }
   }
@@ -149,7 +149,7 @@ Future<LyricModel?> _getEmbeddedLyrics({required String filePath}) async {
   if (embeddedLyrics == null || embeddedLyrics.isEmpty) {
     return null;
   }
-  extractLyricOffset(embeddedLyrics);
+  syncLyricOffset(embeddedLyrics);
   try {
     final data = jsonDecode(embeddedLyrics);
     String type = data['type'];

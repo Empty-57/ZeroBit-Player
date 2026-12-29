@@ -6,15 +6,27 @@ import 'package:zerobit_player/src/rust/api/music_tag_tool.dart';
 
 final _offsetReg = RegExp(r'\[offset:\s*(-?\d+)\s*\]', caseSensitive: false);
 
-int extractLyricOffset(String lyrics) {
+/// 从歌词文本中解析 `[offset:ms]` 标签，未找到或无效时返回 `0`。
+int parseLyricOffsetMs(String lyrics) {
   final match = _offsetReg.firstMatch(lyrics)?.group(1);
-  if (match == null) {
-    LyricController.instance.lyricOffset.value = 0;
-    return 0;
-  }
-  LyricController.instance.lyricOffset.value =
-      (int.tryParse(match) ?? 0) / 1000.0;
+  if (match == null) return 0;
   return int.tryParse(match) ?? 0;
+}
+
+/// 将 `[offset:ms]` 标签写入歌词文本；已存在则替换首处，否则按原换行符插到开头。
+String applyLyricOffsetTag(String lyrics, String newTag) {
+  if (_offsetReg.hasMatch(lyrics)) {
+    return lyrics.replaceFirst(_offsetReg, newTag);
+  }
+  final lineBreak = lyrics.contains('\r\n') ? '\r\n' : '\n';
+  return '$newTag$lineBreak$lyrics';
+}
+
+/// 从歌词文本解析 `[offset:ms]` 并同步到 [LyricController.instance.lyricOffset]（秒），返回毫秒值。
+int syncLyricOffset(String lyrics) {
+  final offsetMs = parseLyricOffsetMs(lyrics);
+  LyricController.instance.lyricOffset.value = offsetMs / 1000.0;
+  return offsetMs;
 }
 
 Future<void> setLyricOffset(double offset, String path) async {
@@ -44,7 +56,7 @@ Future<void> _updateLocalLyric(String path, String newTag) async {
   final localLyrics = await safeReadLyricFile(lyricPath);
   if (localLyrics == null || localLyrics.isEmpty) return;
 
-  final newLyrics = _applyOffsetTag(localLyrics, newTag);
+  final newLyrics = applyLyricOffsetTag(localLyrics, newTag);
   await File(lyricPath).writeAsString(newLyrics);
 }
 
@@ -52,14 +64,6 @@ Future<void> _updateEmbeddedLyric(String path, String newTag) async {
   final embeddedLyrics = await getEmbeddedLyric(path: path);
   if (embeddedLyrics == null || embeddedLyrics.isEmpty) return;
 
-  final newLyrics = _applyOffsetTag(embeddedLyrics, newTag);
+  final newLyrics = applyLyricOffsetTag(embeddedLyrics, newTag);
   await editEmbeddedLyric(path: path, lyric: newLyrics);
-}
-
-String _applyOffsetTag(String lyrics, String newTag) {
-  if (_offsetReg.hasMatch(lyrics)) {
-    return lyrics.replaceFirst(_offsetReg, newTag);
-  }
-  final lineBreak = lyrics.contains('\r\n') ? '\r\n' : '\n';
-  return '$newTag$lineBreak$lyrics';
 }
