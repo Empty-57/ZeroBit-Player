@@ -279,6 +279,8 @@ Future<void> initDependency() async {
   TrayManagerService.instance.init();
 }
 
+// 保留供调试内存泄漏时按需在 initDebugOption 中启用
+// ignore: unused_element
 void _initLeakTracking() {
   //打印保存堆栈信息
   LeakTracking.phase = const PhaseSettings(

@@ -4,6 +4,7 @@ analyzer:
   exclude:
     - build/**
     - lib/src/**
+    - rust_builder/**
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - windows/**
